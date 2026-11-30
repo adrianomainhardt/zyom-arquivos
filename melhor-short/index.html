@@ -109,6 +109,10 @@ h2{font-size:1.05rem;margin:0 0 10px;font-weight:700}
   background:var(--glass);-webkit-backdrop-filter:blur(28px) saturate(180%);backdrop-filter:blur(28px) saturate(180%);
   border:1px solid var(--edge);box-shadow:var(--shadow);transition:opacity .25s,transform .25s}
 #toast.on{opacity:1;transform:translate(-50%,0)}
+.lev{display:flex;align-items:center;gap:14px;background:var(--field);border-radius:18px;padding:12px 14px;margin-bottom:14px}
+.lev small{display:block;color:var(--mut);font-size:.75rem}
+.lev b{font-size:1.7rem;font-weight:800;color:var(--yel);letter-spacing:-.03em;line-height:1.1}
+.levtxt{font-size:.82rem;color:var(--mut);line-height:1.35}
 </style>
 </head>
 <body>
@@ -205,7 +209,8 @@ async function analisar(t){
   const mom = (last / c[n-4] - 1) * 100;                       // últimos 15 min
   const vMed = v.slice(n-21, n-1).reduce((a, b) => a + b, 0) / 20;
   const hi6 = Math.max(...h.slice(n-7, n-1)), lo6 = Math.min(...l.slice(n-7, n-1));
-  const base = { symbol: t.symbol, preco: +t.lastPrice, ch24: +t.priceChangePercent, rsi: R };
+  let vol = 0; for(let i = n - 12; i < n; i++) vol += (h[i] - l[i]) / c[i] * 100; vol /= 12;   // oscilação média por vela de 5 min, em %
+  const base = { symbol: t.symbol, preco: +t.lastPrice, ch24: +t.priceChangePercent, rsi: R, vol };
   const out = [];
 
   // SHORT: exige tendência de queda + confirmação (porta de entrada)
@@ -261,6 +266,15 @@ async function rodar(){
 
 const LADO = { short: "Short", long: "Long" };
 
+// Alavancagem sugerida (2x a 10x): menor quanto mais a moeda oscila, limitada para a liquidação ficar bem mais longe que o SL
+function levSug(m, sl){
+  let lev = 3 / Math.max(m.vol, 0.05);
+  lev = Math.min(lev, 100 / (Math.max(sl, 0.1) * 5));
+  if(m.score < 75) lev -= 1;
+  return clamp(Math.round(lev), 2, 10);
+}
+const liqDist = lev => Math.max(100 / lev - 0.5, 0);   // distância aproximada até a liquidação (margem isolada)
+
 function mostrar(cands, reg){
   const tp = +$("tp").value, sl = +$("sl").value;
   const nome = { baixa: "Em queda", alta: "Em alta", lateral: "Lateral" }[reg.tipo];
@@ -276,7 +290,8 @@ function mostrar(cands, reg){
     const lg = m.side === "long";
     const alvo = m.preco * (1 + (lg ? tp : -tp) / 100), stop = m.preco * (1 + (lg ? -sl : sl) / 100);
     const base = m.symbol.replace("USDT", "");
-    window._ultimo = { symbol: m.symbol, side: m.side, entrada: m.preco, tp, sl, t: Date.now(), score: m.score };
+    const lev = levSug(m, sl);
+    window._ultimo = { symbol: m.symbol, side: m.side, lev, entrada: m.preco, tp, sl, t: Date.now(), score: m.score };
     html += `
     <section class="glass">
       <div class="top">
@@ -288,6 +303,10 @@ function mostrar(cands, reg){
         <div><small>Entrada</small><b>${fmt(m.preco)}</b></div>
         <div><small>TP ${tp}%</small><b class="g">${fmt(alvo)}</b></div>
         <div><small>SL ${sl}%</small><b class="r">${fmt(stop)}</b></div>
+      </div>
+      <div class="lev">
+        <div><small>Alavancagem sugerida</small><b>${lev}x</b></div>
+        <div class="levtxt">Liquidação a cerca de ${liqDist(lev).toFixed(0)}% do preço contra você, bem além do SL de ${sl}%. A moeda oscila ${m.vol.toFixed(2)}% por vela de 5 min.</div>
       </div>
       <div class="chips">${m.motivos.map(x => `<span>${x}</span>`).join("")}</div>
       <div class="actions">
@@ -309,7 +328,7 @@ function mostrar(cands, reg){
       resto.map(x => { const b = x.symbol.replace("USDT", ""); return `
         <a class="item bin" data-sym="${x.symbol}" target="_blank" rel="noopener" href="${link(x.symbol)}">
           <div class="coin">${b.slice(0,2)}</div>
-          <div class="t"><b>${b} · ${LADO[x.side]}</b><small>RSI 5m ${x.rsi.toFixed(0)} · 24h ${x.ch24.toFixed(1)}%</small></div>
+          <div class="t"><b>${b} · ${LADO[x.side]}</b><small>${levSug(x, sl)}x · RSI 5m ${x.rsi.toFixed(0)} · 24h ${x.ch24.toFixed(1)}%</small></div>
           <span class="pill ${x.side === "long" ? "long" : ""}">${x.score}</span><span class="chev">›</span>
         </a>`; }).join("") + `</section>`;
   }
