@@ -1,0 +1,24 @@
+name: Posicionamento 3 anos
+on:
+  push:
+    paths: ['jobs/posicionamento3anos/**', '.github/workflows/posicionamento3anos.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  rodar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install numpy
+      - name: Rodar o teste
+        run: python jobs/posicionamento3anos/pos.py 2>&1 | tee /tmp/log.txt
+      - name: Gravar resultado no repositorio
+        if: always()
+        run: |
+          mkdir -p resultados && cp /tmp/log.txt resultados/posicionamento_3anos_log.txt || true
+          git config user.name "github-actions[bot]"; git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add resultados
+          git commit -m "Resultado do posicionamento de 3 anos" || exit 0
+          git pull --rebase origin main && git push
