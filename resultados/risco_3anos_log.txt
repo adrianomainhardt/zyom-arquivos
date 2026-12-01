@@ -1,0 +1,24 @@
+long 14 dias MAE p50/90/99/99.9/max [10.8, 28.4, 54.3, 78.6] 84.6 liq% {'2x': 1.24, '3x': 6.68, '4x': 14.72, '5x': 23.96, '6x': 32.2, '8x': 45.49, '10x': 55.07}
+long 3 dias MAE p50/90/99/99.9/max [4.8, 13.5, 29.6, 64.9] 84.0 liq% {'2x': 0.22, '3x': 0.69, '4x': 1.88, '5x': 3.74, '6x': 6.29, '8x': 13.16, '10x': 21.04}
+long 30 dias MAE p50/90/99/99.9/max [15.9, 40.1, 67.2, 82.7] 86.1 liq% {'2x': 3.99, '3x': 18.0, '4x': 31.22, '5x': 41.37, '6x': 49.22, '8x': 61.0, '10x': 68.74}
+long 7 dias MAE p50/90/99/99.9/max [7.5, 20.4, 41.2, 73.2] 84.6 liq% {'2x': 0.53, '3x': 2.35, '4x': 6.04, '5x': 11.26, '6x': 17.38, '8x': 29.72, '10x': 39.89}
+short 14 dias MAE p50/90/99/99.9/max [9.7, 34.0, 99.1, 220.6] 727.9 liq% {'2x': 4.73, '3x': 10.64, '4x': 17.61, '5x': 24.64, '6x': 31.15, '8x': 42.06, '10x': 50.69}
+short 3 dias MAE p50/90/99/99.9/max [4.2, 14.0, 36.4, 82.5] 584.6 liq% {'2x': 0.43, '3x': 1.29, '4x': 2.77, '5x': 4.92, '6x': 7.49, '8x': 13.5, '10x': 20.19}
+short 30 dias MAE p50/90/99/99.9/max [14.4, 55.8, 179.3, 499.0] 825.8 liq% {'2x': 12.23, '3x': 22.37, '4x': 31.69, '5x': 39.49, '6x': 46.0, '8x': 56.34, '10x': 63.81}
+short 7 dias MAE p50/90/99/99.9/max [6.6, 22.8, 60.8, 143.2] 696.0 liq% {'2x': 1.7, '3x': 4.56, '4x': 8.68, '5x': 13.31, '6x': 18.19, '8x': 27.97, '10x': 36.71}
+{'direcao': 'long', 'ficou_contra_pct': 5, 'entradas': 245944, 'terminou_30d_no_lucro_pct': 34.07686302572944, 'retorno_medio_30d_pct': -3.8276293697542685}
+{'direcao': 'long', 'ficou_contra_pct': 10, 'entradas': 141837, 'terminou_30d_no_lucro_pct': 25.24517580039059, 'retorno_medio_30d_pct': -9.32259000512}
+{'direcao': 'long', 'ficou_contra_pct': 20, 'entradas': 40600, 'terminou_30d_no_lucro_pct': 11.963054187192117, 'retorno_medio_30d_pct': -19.039389008226742}
+{'direcao': 'short', 'ficou_contra_pct': 5, 'entradas': 228340, 'terminou_30d_no_lucro_pct': 49.09958833318735, 'retorno_medio_30d_pct': -7.384956665756135}
+{'direcao': 'short', 'ficou_contra_pct': 10, 'entradas': 133440, 'terminou_30d_no_lucro_pct': 42.398830935251794, 'retorno_medio_30d_pct': -13.147882047733}
+{'direcao': 'short', 'ficou_contra_pct': 20, 'entradas': 48999, 'terminou_30d_no_lucro_pct': 30.19449376517888, 'retorno_medio_30d_pct': -26.823875234769645}
+{'mae_pct': 696.0426179604262, 'moeda': 'ONEUSDT', 'direcao': 'short', 'data': '2026-09-16'}
+{'mae_pct': 689.7916037450921, 'moeda': 'ONEUSDT', 'direcao': 'short', 'data': '2026-09-16'}
+{'mae_pct': 689.433962264151, 'moeda': 'ONEUSDT', 'direcao': 'short', 'data': '2026-09-16'}
+{'mae_pct': 283.6916622968012, 'moeda': 'ENJUSDT', 'direcao': 'short', 'data': '2026-04-07'}
+{'mae_pct': 280.6971904266389, 'moeda': 'ENJUSDT', 'direcao': 'short', 'data': '2026-04-07'}
+{'mae_pct': 278.02559414990856, 'moeda': 'ENJUSDT', 'direcao': 'short', 'data': '2026-04-11'}
+{'mae_pct': 259.9712023038157, 'moeda': 'DASHUSDT', 'direcao': 'short', 'data': '2025-10-30'}
+{'mae_pct': 247.94711203897006, 'moeda': 'DASHUSDT', 'direcao': 'short', 'data': '2025-10-30'}
+{'mae_pct': 241.4523104939677, 'moeda': 'DASHUSDT', 'direcao': 'short', 'data': '2025-10-30'}
+{'mae_pct': 234.54726995638237, 'moeda': 'XLMUSDT', 'direcao': 'short', 'data': '2024-11-17'}
