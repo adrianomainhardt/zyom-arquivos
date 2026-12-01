@@ -15,3 +15,7 @@ Todas testadas em 60 (ou 30) contratos USDT-M da Binance, 2023-11 a 2026-10 (exc
 | Modelo ML (Ridge+HGB) com todas as variáveis, walk-forward | 729 dias OOS | +0,06% ±0,12 bruto; líquido negativo |
 
 Variantes testadas até aqui (aprox.): 230. Qualquer achado novo precisa vencer esse volume de testes.
+
+## Ideias vivas (não descartadas)
+- Carry de funding delta-neutral (compra spot + vende perpétuo, top-5 por funding, troca semanal): 3 anos, 60 moedas: +9,0% ao ano sobre o valor (4,5% sobre o capital total, margem 1x), 7,6%–11,6% em cada ano, 17% das semanas negativas, pior semana −0,45%. BTC sozinho: 7,3% ao ano (caiu de 15,9% em 2023 para 3,3% em 2026). Não mede risco de base/corretora; viés de sobrevivência. Real, mas pequeno.
+- Cascata de liquidação (compra após queda violenta): teste ao vivo sem dinheiro em andamento (monitor).
