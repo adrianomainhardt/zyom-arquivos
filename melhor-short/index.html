@@ -154,7 +154,7 @@ details summary::after{content:" ›";color:var(--mut)}
 details[open] summary::after{content:" ⌄"}
 details p{margin:6px 4px;line-height:1.4}
 .controls select{width:100%;padding:12px 14px;border:1px solid transparent;border-radius:16px;background:var(--field);color:var(--tx);font:inherit;font-size:1.05rem;font-weight:600;appearance:none}
-.metab{margin-bottom:6px}.chk{flex:0 0 auto;min-width:84px;align-items:flex-start}.chk input{width:26px;height:26px;padding:0}.controls label.chk span{font-size:.8rem}</style>
+.metab{margin-bottom:6px}.chk{flex:0 0 auto;min-width:84px;align-items:flex-start}.chk input{width:26px;height:26px;padding:0}.controls label.chk span{font-size:.8rem}.sec{background:transparent;border:1px solid var(--ln,#555);color:inherit;width:100%;padding:12px;border-radius:12px;font-size:1rem}</style>
 </head>
 <body>
 <main>
@@ -174,13 +174,14 @@ details p{margin:6px 4px;line-height:1.4}
     <div class="controls" style="margin-top:10px">
       <label>Capital (USDT)<input id="cap" type="number" step="1" min="0" inputmode="decimal" placeholder="ex.: 50"></label>
       <label>Margem por entrada (%)<input id="mg" type="number" step="1" min="1" max="100" value="10" inputmode="decimal"></label>
-      <label>Alavancagem<select id="lv"><option>2</option><option>3</option><option>4</option><option selected>5</option><option>6</option><option>7</option><option>8</option><option>9</option><option>10</option></select></label>
+      <label>Alavancagem<select id="lv"><option>2</option><option>3</option><option>4</option><option selected>5</option><option>6</option><option>7</option><option>8</option><option>9</option><option>10</option><option>15</option><option>20</option><option>25</option></select></label>
     </div>
     <div class="controls" style="margin-top:10px">
       <label>Meta do dia (% do capital)<input id="mt" type="number" step="0.5" min="0.5" value="4" inputmode="decimal"></label>
       <label>Operações no dia<select id="no"><option>1</option><option selected>2</option><option>3</option></select></label>
       <label class="chk"><span>Modo meta</span><input id="mm" type="checkbox"></label>
     </div>
+    <div style="margin-top:10px"><button id="ap" type="button" class="sec">🚀 Aposta alta: 20x all-in, 1 operação</button></div>
     <div style="margin-top:14px"><button id="go" class="primary" style="width:100%">Analisar agora</button></div>
     <div id="msg"></div>
   </section>
@@ -350,6 +351,7 @@ async function rodar(){
   btn.disabled = false;
 }
 
+$("ap").onclick = () => { $("lv").value = 20; $("mg").value = 100; $("no").value = 1; $("mt").value = 40; $("mm").checked = true; salvarCfg(); rodar(); };
 const LADO = { short: "Short", long: "Long" };
 let META = false;
 
@@ -382,7 +384,7 @@ function cfg(){
 function salvarCfg(){
   try { localStorage.setItem("cfg", JSON.stringify({ cap: +$("cap").value || 0, mg: +$("mg").value || 10, lv: +$("lv").value || 5, mt: +$("mt").value || 4, no: +$("no").value || 2, mm: $("mm").checked })); } catch(e){}
 }
-function levSug(m, sl){ return clamp(+($("lv") && $("lv").value) || cfg().lv, 2, 10); }
+function levSug(m, sl){ return clamp(+($("lv") && $("lv").value) || cfg().lv, 2, 25); }
 function pLiq(m, lev, dias){
   const t = RISCO[GRANDES.includes(m.symbol) ? "grandes" : "outras"][m.side][dias];
   let a = LEVS[0];
@@ -432,8 +434,8 @@ function planoHTML(m, lev, tp, sl){ lev = +lev;
       <div class="gv"><small>${liqAntes ? "Se for liquidado" : "Se bater o stop"}</small><b class="r">${perde}</b><span>${un}</span></div>
     </div>
     ${regua(m, tp, sl, dLiq)}
-    <div class="rh"><div><small>Chance de liquidar em 14 dias</small><b>${f1(chance(14))}</b></div><div class="rs">${lev}x · 7 dias ${f1(chance(7))} · 30 dias ${f1(chance(30))}</div></div>
-    <div class="barras" role="group" aria-label="Escolha a alavancagem">${barras}</div>
+    ${lev > 10 ? `<p class="dica r">Com ${lev}x a liquidação fica a ~${dLiq.toFixed(1)}% do preço de entrada. Para esta alavancagem não há tabela de 3 anos; vale só a medição de 30 dias acima.</p>` : `<div class="rh"><div><small>Chance de liquidar em 14 dias</small><b>${f1(chance(14))}</b></div><div class="rs">${lev}x · 7 dias ${f1(chance(7))} · 30 dias ${f1(chance(30))}</div></div>
+    <div class="barras" role="group" aria-label="Escolha a alavancagem">${barras}</div>`}
     <div class="fatos">
       <div><small>Margem</small><b>${tem ? u2(margem) : "—"}</b></div>
       <div><small>Posição</small><b>${tem ? u2(pos) : "—"}</b></div>
@@ -574,7 +576,7 @@ placar(); conferir();
 
 (function(){ const c = cfg(); if(c.cap) $("cap").value = c.cap; $("mg").value = c.mg; $("lv").value = c.lv; $("mt").value = c.mt; $("no").value = c.no; $("mm").checked = !!c.mm;
   ["cap", "mg", "lv", "mt", "no", "mm"].forEach(id => $(id).addEventListener("change", salvarCfg)); })();
-const VERSAO = "v13 · 01/12/2026";
+const VERSAO = "v14 · 01/12/2026";
 $("versao").textContent = "Versão " + VERSAO;
 
 // ---- Instalação (PWA) ----
