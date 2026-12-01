@@ -1,0 +1,6 @@
+moedas 30 com metricas 30
+ridge dias 729 bruto 0.063 ± 0.122 liq [-0.017, -0.097, -0.177] meses+ 71 regimes {'subindo': 0.034, 'lateral': 0.03, 'caindo': 0.183} nao
+hgb dias 729 bruto -0.002 ± 0.116 liq [-0.082, -0.162, -0.242] meses+ 67 regimes {'subindo': -0.108, 'lateral': 0.022, 'caindo': 0.071} nao
+conjunto dias 729 bruto 0.007 ± 0.121 liq [-0.073, -0.153, -0.233] meses+ 67 regimes {'subindo': -0.064, 'lateral': 0.003, 'caindo': 0.107} nao
+placebo dias 729 bruto -0.027 ± 0.077 liq [-0.107, -0.187, -0.267] meses+ 38 regimes {'subindo': -0.008, 'lateral': -0.057, 'caindo': 0.024} nao
+pesos: [('vol7d', -0.0582), ('funding', -0.0286), ('ret14d', 0.0216), ('ret3d', -0.021), ('vol_rel', -0.0201), ('ret30d', -0.0163), ('fluxo_7d', 0.0083), ('oi_1d', -0.0068)]
