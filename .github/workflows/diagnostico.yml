@@ -39,7 +39,15 @@ jobs:
               "https://data.binance.vision/data/futures/um/daily/metrics/BTCUSDT/BTCUSDT-metrics-2023-12-10.zip" \
               "https://data.binance.vision/?prefix=data/futures/um/daily/metrics/BTCUSDT/&delimiter=/" \
               "https://s3-ap-northeast-1.amazonaws.com/data.binance.vision?delimiter=/&prefix=data/futures/um/daily/metrics/BTCUSDT/" \
-              "https://data.binance.vision/data/futures/um/monthly/premiumIndexKlines/BTCUSDT/4h/BTCUSDT-4h-2026-10.zip" ; do
+              "https://www.okx.com/api/v5/market/candles?instId=BTC-USDT-SWAP&bar=1m&limit=3" \
+              "https://api.gateio.ws/api/v4/futures/usdt/candlesticks?contract=BTC_USDT&interval=1m&limit=3" \
+              "https://api.kucoin.com/api/v1/timestamp" \
+              "https://api.bitget.com/api/v2/public/time" \
+              "https://api.kraken.com/0/public/Time" \
+              "https://api.exchange.coinbase.com/time" \
+              "https://api.mexc.com/api/v3/time" \
+              "https://contract.mexc.com/api/v1/contract/ping" \
+              "https://fapi.binance.com/fapi/v1/ping" ; do
               code=$(curl -s -m 25 -L -o /tmp/body -w '%{http_code} %{size_download}B' "$u" || echo "erro-de-rede")
               echo "$u"
               echo "  -> $code"
