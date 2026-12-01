@@ -157,6 +157,21 @@ const clamp = (x, a, b) => Math.max(a, Math.min(b, x));
 const fmt = n => n >= 100 ? n.toFixed(2) : n >= 1 ? n.toFixed(4) : n.toPrecision(4);
 const pct = n => (n >= 0 ? "+" : "") + n.toFixed(2) + "%";
 const link = s => `https://www.binance.com/pt-BR/futures/${s}`;
+const TRADFI_CONHECIDOS = ["XAUUSDT", "XAGUSDT", "SOXLUSDT", "KORUUSDT", "SPCXUSDT"];
+let _tradfi = null;
+// Contratos TradFi (ouro, prata, ações/ETFs) seguem o mercado tradicional, não o BTC: ficam fora da análise
+async function tradfiSet(){
+  if(_tradfi) return _tradfi;
+  const set = new Set(TRADFI_CONHECIDOS);
+  try{
+    const info = await get("/fapi/v1/exchangeInfo");
+    const extra = info.symbols.filter(s =>
+      JSON.stringify(s.underlyingSubType || "").toLowerCase().includes("tradfi") ||
+      (s.underlyingType && s.underlyingType !== "COIN")).map(s => s.symbol);
+    if(extra.length < info.symbols.length * 0.5) extra.forEach(x => set.add(x));   // trava de segurança
+  }catch(e){}
+  return (_tradfi = set);
+}
 const IOS = /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
 
 function load(){ try { return JSON.parse(localStorage.getItem("sinais") || "[]"); } catch(e){ return []; } }
@@ -200,7 +215,8 @@ async function regimeBTC(){
 
 // Analisa uma moeda usando só velas de 5 min já fechadas. Devolve até 2 candidatas (short e/ou long)
 async function analisar(t){
-  const k = await get(`/fapi/v1/klines?symbol=${t.symbol}&interval=5m&limit=96`);
+  const [k, k1] = await Promise.all([get(`/fapi/v1/klines?symbol=${t.symbol}&interval=5m&limit=96`),
+                                    get(`/fapi/v1/klines?symbol=${t.symbol}&interval=1h&limit=40`)]);
   const f = k.slice(0, -1);
   const o = f.map(x => +x[1]), h = f.map(x => +x[2]), l = f.map(x => +x[3]), c = f.map(x => +x[4]), v = f.map(x => +x[7]);
   const n = c.length, last = c[n-1];
@@ -210,28 +226,32 @@ async function analisar(t){
   const vMed = v.slice(n-21, n-1).reduce((a, b) => a + b, 0) / 20;
   const hi6 = Math.max(...h.slice(n-7, n-1)), lo6 = Math.min(...l.slice(n-7, n-1));
   let vol = 0; for(let i = n - 12; i < n; i++) vol += (h[i] - l[i]) / c[i] * 100; vol /= 12;   // oscilação média por vela de 5 min, em %
+  const c1 = k1.slice(0, -1).map(x => +x[4]), e1 = ema(c1, 20), n1 = c1.length;
+  const sobe1h = last > e1[n1-1] && e1[n1-1] > e1[n1-4], cai1h = last < e1[n1-1] && e1[n1-1] < e1[n1-4];   // tendência da moeda em 1h
   const base = { symbol: t.symbol, preco: +t.lastPrice, ch24: +t.priceChangePercent, rsi: R, vol };
   const out = [];
 
   // SHORT: exige tendência de queda + confirmação (porta de entrada)
-  if(last < e50 && e9 < e21 && last < e9){
+  if(last < e50 && e9 < e21 && last < e9 && !sobe1h && base.ch24 < 5){
     let s = 45; const m = ["abaixo da média de 4h e média curta virada para baixo", "fechou abaixo da média curta"];
     if(c[n-1] < c[n-2] && c[n-2] < c[n-3]){ s += 10; m.push("2 velas seguidas de queda"); }
     if(last < lo6){ s += 10; m.push("rompeu a mínima dos últimos 30 min"); }
-    if(mom < 0 && mom > -0.5){ s += 15; m.push(`queda de ${mom.toFixed(2)}% em 15 min, sem exagero`); }
-    else if(mom <= -0.5 && mom > -1){ s += 8; m.push(`queda de ${mom.toFixed(2)}% em 15 min`); }
+    if(mom < 0 && mom > -0.5){ s += 15; m.push(`queda de ${Math.abs(mom).toFixed(2)}% em 15 min, sem exagero`); }
+    else if(mom <= -0.5 && mom > -1){ s += 8; m.push(`queda de ${Math.abs(mom).toFixed(2)}% em 15 min`); }
     if(c[n-1] < o[n-1] && v[n-1] > vMed){ s += 10; m.push("volume acima da média na queda"); }
+    if(cai1h) m.push("tendência de 1h também é de baixa");
     if(R >= 35 && R <= 55){ s += 10; m.push(`RSI ${R.toFixed(0)}, com espaço para cair`); }
     out.push({ ...base, side: "short", score: Math.min(100, Math.round(s)), motivos: m });
   }
   // LONG: espelho
-  if(last > e50 && e9 > e21 && last > e9){
+  if(last > e50 && e9 > e21 && last > e9 && !cai1h && base.ch24 > -5){
     let s = 45; const m = ["acima da média de 4h e média curta virada para cima", "fechou acima da média curta"];
     if(c[n-1] > c[n-2] && c[n-2] > c[n-3]){ s += 10; m.push("2 velas seguidas de alta"); }
     if(last > hi6){ s += 10; m.push("rompeu a máxima dos últimos 30 min"); }
     if(mom > 0 && mom < 0.5){ s += 15; m.push(`alta de ${mom.toFixed(2)}% em 15 min, sem exagero`); }
     else if(mom >= 0.5 && mom < 1){ s += 8; m.push(`alta de ${mom.toFixed(2)}% em 15 min`); }
     if(c[n-1] > o[n-1] && v[n-1] > vMed){ s += 10; m.push("volume acima da média na alta"); }
+    if(sobe1h) m.push("tendência de 1h também é de alta");
     if(R >= 45 && R <= 65){ s += 10; m.push(`RSI ${R.toFixed(0)}, com espaço para subir`); }
     out.push({ ...base, side: "long", score: Math.min(100, Math.round(s)), motivos: m });
   }
@@ -245,8 +265,8 @@ async function rodar(){
     msg.textContent = "Lendo a tendência do BTC…";
     const reg = await regimeBTC();
     msg.textContent = "Buscando moedas…";
-    const tk = await get("/fapi/v1/ticker/24hr");
-    const lista = tk.filter(t => t.symbol.endsWith("USDT") && !t.symbol.includes("_") && +t.quoteVolume > MIN_VOL)
+    const [tk, tradfi] = await Promise.all([get("/fapi/v1/ticker/24hr"), tradfiSet()]);
+    const lista = tk.filter(t => t.symbol.endsWith("USDT") && !t.symbol.includes("_") && !tradfi.has(t.symbol) && +t.quoteVolume > MIN_VOL)
                     .sort((a, b) => b.quoteVolume - a.quoteVolume).slice(0, 40);
     const res = [];
     for(let i = 0; i < lista.length; i += 10){
