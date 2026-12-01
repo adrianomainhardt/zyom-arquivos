@@ -10,6 +10,7 @@ Todas testadas em 60 (ou 30) contratos USDT-M da Binance, 2023-11 a 2026-10 (exc
 | Funding extremo (vende alto, compra baixo) | 3 anos, 60 e 30 moedas | +0,24% (60) ou +0,04% (30) no holdout; instável; não confirma |
 | Posicionamento: OI, fluxo taker 4h, long/short grandes vs multidão | 3 anos, holdout | 0/16 confirmadas |
 | Fluxo taker minuto a minuto (segue e contra) | 2 anos, 12 combinações | ±0,01% bruto contra custo 0,08–0,16% |
+| Cascata de liquidação (proxy 1 min): compra após flush, vende após squeeze; 18 combinações, taxa 0,10% | 2 anos, 197 mil eventos | squeeze (vender depois de alta violenta): perde em todas. flush (comprar depois de queda violenta): exploração negativa, holdout positivo (+0,15% a +0,33% bruto em 4h); 1 combinação passou no holdout sozinha (σ≥5, 4h), mas com exploração negativa e sem correção por 18 testes: NÃO confirmada. Hipótese pré-registrada para teste ao vivo. |
 | Modelo ML (Ridge+HGB) com todas as variáveis, walk-forward | 729 dias OOS | +0,06% ±0,12 bruto; líquido negativo |
 
 Variantes testadas até aqui (aprox.): 180. Qualquer achado novo precisa vencer esse volume de testes.
