@@ -1,0 +1,436 @@
+{
+ "versao": "fluxo 2 anos v1",
+ "gerado_em": "2026-12-01T18:01:06.286425+00:00",
+ "periodo": {
+  "ini": "2024-11-03T00:00:00+00:00",
+  "corte": "2026-03-23T05:15:00+00:00",
+  "fim": "2026-11-30T19:45:00+00:00"
+ },
+ "custos_pct": [
+  0.08,
+  0.16
+ ],
+ "resultados": [
+  {
+   "estrategia": "FLUXO_CONTRA",
+   "olhar_min": 60,
+   "segura_min": 240,
+   "exploracao": {
+    "n_independente": 3031,
+    "bruto_pct": -0.00850711164808438,
+    "ic95_pct": 0.027589299051114045,
+    "liquido_pct": [
+     -0.08850711164808438,
+     -0.16850711164808438
+    ],
+    "por_regime_btc": {
+     "subindo": -0.007587225062653825,
+     "lateral": -0.005421415860884345,
+     "caindo": -0.016589589729400455
+    }
+   },
+   "holdout": {
+    "n_independente": 1336,
+    "bruto_pct": 0.010069171674987235,
+    "ic95_pct": 0.02568475473242681,
+    "liquido_pct": [
+     -0.06993082832501277,
+     -0.14993082832501275
+    ],
+    "por_regime_btc": {
+     "subindo": 0.028994137446192066,
+     "lateral": 0.013106572048846394,
+     "caindo": -0.027441904421465085
+    }
+   },
+   "achou_na_exploracao": false,
+   "confirmou_no_holdout": false
+  },
+  {
+   "estrategia": "FLUXO_CONTRA",
+   "olhar_min": 15,
+   "segura_min": 240,
+   "exploracao": {
+    "n_independente": 3031,
+    "bruto_pct": -0.006768334238686444,
+    "ic95_pct": 0.027598600363680094,
+    "liquido_pct": [
+     -0.08676833423868645,
+     -0.16676833423868645
+    ],
+    "por_regime_btc": {
+     "subindo": -0.010928049243061715,
+     "lateral": -0.003542103089999264,
+     "caindo": -0.009797081568226628
+    }
+   },
+   "holdout": {
+    "n_independente": 1336,
+    "bruto_pct": 0.006724471301923571,
+    "ic95_pct": 0.02544689304513299,
+    "liquido_pct": [
+     -0.07327552869807644,
+     -0.15327552869807642
+    ],
+    "por_regime_btc": {
+     "subindo": 0.020571664627265125,
+     "lateral": 0.0039580299070718725,
+     "caindo": -0.0050750539489113015
+    }
+   },
+   "achou_na_exploracao": false,
+   "confirmou_no_holdout": false
+  },
+  {
+   "estrategia": "FLUXO_CONTRA",
+   "olhar_min": 60,
+   "segura_min": 60,
+   "exploracao": {
+    "n_independente": 12125,
+    "bruto_pct": -0.0038115534795665146,
+    "ic95_pct": 0.006998522438974766,
+    "liquido_pct": [
+     -0.08381155347956652,
+     -0.16381155347956652
+    ],
+    "por_regime_btc": {
+     "subindo": -0.0065542156570432275,
+     "lateral": -0.00161233997886696,
+     "caindo": -0.005974471411255375
+    }
+   },
+   "holdout": {
+    "n_independente": 5346,
+    "bruto_pct": 0.004846886181793802,
+    "ic95_pct": 0.00640692568150771,
+    "liquido_pct": [
+     -0.0751531138182062,
+     -0.1551531138182062
+    ],
+    "por_regime_btc": {
+     "subindo": 0.015083347419831411,
+     "lateral": 0.004149516109507462,
+     "caindo": -0.008087685559470077
+    }
+   },
+   "achou_na_exploracao": false,
+   "confirmou_no_holdout": false
+  },
+  {
+   "estrategia": "FLUXO_CONTRA",
+   "olhar_min": 15,
+   "segura_min": 60,
+   "exploracao": {
+    "n_independente": 12125,
+    "bruto_pct": -0.002652253524538054,
+    "ic95_pct": 0.006901919686706455,
+    "liquido_pct": [
+     -0.08265225352453806,
+     -0.16265225352453805
+    ],
+    "por_regime_btc": {
+     "subindo": -0.001756115857775451,
+     "lateral": -0.0014408827106516002,
+     "caindo": -0.006391629400942944
+    }
+   },
+   "holdout": {
+    "n_independente": 5346,
+    "bruto_pct": 0.003517171170691193,
+    "ic95_pct": 0.006228300280663183,
+    "liquido_pct": [
+     -0.0764828288293088,
+     -0.1564828288293088
+    ],
+    "por_regime_btc": {
+     "subindo": 0.012241340221032569,
+     "lateral": 0.0006007328126945657,
+     "caindo": -0.0002263372883774572
+    }
+   },
+   "achou_na_exploracao": false,
+   "confirmou_no_holdout": false
+  },
+  {
+   "estrategia": "FLUXO_CONTRA",
+   "olhar_min": 15,
+   "segura_min": 15,
+   "exploracao": {
+    "n_independente": 48501,
+    "bruto_pct": 0.0006102992548985061,
+    "ic95_pct": 0.00180885256067537,
+    "liquido_pct": [
+     -0.0793897007451015,
+     -0.1593897007451015
+    ],
+    "por_regime_btc": {
+     "subindo": 0.002865651971984943,
+     "lateral": 0.000863275350101501,
+     "caindo": -0.0023601071317305355
+    }
+   },
+   "holdout": {
+    "n_independente": 21386,
+    "bruto_pct": 0.0020862783553111303,
+    "ic95_pct": 0.0015749149323972106,
+    "liquido_pct": [
+     -0.07791372164468888,
+     -0.15791372164468886
+    ],
+    "por_regime_btc": {
+     "subindo": 0.004833069177805739,
+     "lateral": 0.0011031388762184383,
+     "caindo": 0.0011118982364659398
+    }
+   },
+   "achou_na_exploracao": false,
+   "confirmou_no_holdout": false
+  },
+  {
+   "estrategia": "FLUXO_CONTRA",
+   "olhar_min": 60,
+   "segura_min": 15,
+   "exploracao": {
+    "n_independente": 48501,
+    "bruto_pct": -0.0003875293215311134,
+    "ic95_pct": 0.001776838161450705,
+    "liquido_pct": [
+     -0.08038752932153112,
+     -0.1603875293215311
+    ],
+    "por_regime_btc": {
+     "subindo": -0.00042780113668046556,
+     "lateral": -0.000311246617241203,
+     "caindo": -0.0005206314658618918
+    }
+   },
+   "holdout": {
+    "n_independente": 21386,
+    "bruto_pct": 0.0017157357730654323,
+    "ic95_pct": 0.001609677653457191,
+    "liquido_pct": [
+     -0.07828426422693457,
+     -0.15828426422693456
+    ],
+    "por_regime_btc": {
+     "subindo": 0.004239674605746555,
+     "lateral": 0.0005375531805353852,
+     "caindo": 0.0016821919056690126
+    }
+   },
+   "achou_na_exploracao": false,
+   "confirmou_no_holdout": false
+  },
+  {
+   "estrategia": "FLUXO_SEGUE",
+   "olhar_min": 60,
+   "segura_min": 15,
+   "exploracao": {
+    "n_independente": 48501,
+    "bruto_pct": 0.0003875293215311134,
+    "ic95_pct": 0.001776838161450705,
+    "liquido_pct": [
+     -0.07961247067846888,
+     -0.1596124706784689
+    ],
+    "por_regime_btc": {
+     "subindo": 0.00042780113668046556,
+     "lateral": 0.000311246617241203,
+     "caindo": 0.0005206314658618918
+    }
+   },
+   "holdout": {
+    "n_independente": 21386,
+    "bruto_pct": -0.0017157357730654323,
+    "ic95_pct": 0.001609677653457191,
+    "liquido_pct": [
+     -0.08171573577306543,
+     -0.16171573577306544
+    ],
+    "por_regime_btc": {
+     "subindo": -0.004239674605746555,
+     "lateral": -0.0005375531805353852,
+     "caindo": -0.0016821919056690126
+    }
+   },
+   "achou_na_exploracao": false,
+   "confirmou_no_holdout": false
+  },
+  {
+   "estrategia": "FLUXO_SEGUE",
+   "olhar_min": 15,
+   "segura_min": 15,
+   "exploracao": {
+    "n_independente": 48501,
+    "bruto_pct": -0.0006102992548985061,
+    "ic95_pct": 0.00180885256067537,
+    "liquido_pct": [
+     -0.0806102992548985,
+     -0.1606102992548985
+    ],
+    "por_regime_btc": {
+     "subindo": -0.002865651971984943,
+     "lateral": -0.000863275350101501,
+     "caindo": 0.0023601071317305355
+    }
+   },
+   "holdout": {
+    "n_independente": 21386,
+    "bruto_pct": -0.0020862783553111303,
+    "ic95_pct": 0.0015749149323972106,
+    "liquido_pct": [
+     -0.08208627835531113,
+     -0.16208627835531114
+    ],
+    "por_regime_btc": {
+     "subindo": -0.004833069177805739,
+     "lateral": -0.0011031388762184383,
+     "caindo": -0.0011118982364659398
+    }
+   },
+   "achou_na_exploracao": false,
+   "confirmou_no_holdout": false
+  },
+  {
+   "estrategia": "FLUXO_SEGUE",
+   "olhar_min": 15,
+   "segura_min": 60,
+   "exploracao": {
+    "n_independente": 12125,
+    "bruto_pct": 0.002652253524538054,
+    "ic95_pct": 0.006901919686706455,
+    "liquido_pct": [
+     -0.07734774647546194,
+     -0.15734774647546196
+    ],
+    "por_regime_btc": {
+     "subindo": 0.001756115857775451,
+     "lateral": 0.0014408827106516002,
+     "caindo": 0.006391629400942944
+    }
+   },
+   "holdout": {
+    "n_independente": 5346,
+    "bruto_pct": -0.003517171170691193,
+    "ic95_pct": 0.006228300280663183,
+    "liquido_pct": [
+     -0.0835171711706912,
+     -0.1635171711706912
+    ],
+    "por_regime_btc": {
+     "subindo": -0.012241340221032569,
+     "lateral": -0.0006007328126945657,
+     "caindo": 0.0002263372883774572
+    }
+   },
+   "achou_na_exploracao": false,
+   "confirmou_no_holdout": false
+  },
+  {
+   "estrategia": "FLUXO_SEGUE",
+   "olhar_min": 60,
+   "segura_min": 60,
+   "exploracao": {
+    "n_independente": 12125,
+    "bruto_pct": 0.0038115534795665146,
+    "ic95_pct": 0.006998522438974766,
+    "liquido_pct": [
+     -0.07618844652043348,
+     -0.15618844652043348
+    ],
+    "por_regime_btc": {
+     "subindo": 0.0065542156570432275,
+     "lateral": 0.00161233997886696,
+     "caindo": 0.005974471411255375
+    }
+   },
+   "holdout": {
+    "n_independente": 5346,
+    "bruto_pct": -0.004846886181793802,
+    "ic95_pct": 0.00640692568150771,
+    "liquido_pct": [
+     -0.0848468861817938,
+     -0.1648468861817938
+    ],
+    "por_regime_btc": {
+     "subindo": -0.015083347419831411,
+     "lateral": -0.004149516109507462,
+     "caindo": 0.008087685559470077
+    }
+   },
+   "achou_na_exploracao": false,
+   "confirmou_no_holdout": false
+  },
+  {
+   "estrategia": "FLUXO_SEGUE",
+   "olhar_min": 15,
+   "segura_min": 240,
+   "exploracao": {
+    "n_independente": 3031,
+    "bruto_pct": 0.006768334238686444,
+    "ic95_pct": 0.027598600363680094,
+    "liquido_pct": [
+     -0.07323166576131356,
+     -0.15323166576131356
+    ],
+    "por_regime_btc": {
+     "subindo": 0.010928049243061715,
+     "lateral": 0.003542103089999264,
+     "caindo": 0.009797081568226628
+    }
+   },
+   "holdout": {
+    "n_independente": 1336,
+    "bruto_pct": -0.006724471301923571,
+    "ic95_pct": 0.02544689304513299,
+    "liquido_pct": [
+     -0.08672447130192357,
+     -0.16672447130192358
+    ],
+    "por_regime_btc": {
+     "subindo": -0.020571664627265125,
+     "lateral": -0.0039580299070718725,
+     "caindo": 0.0050750539489113015
+    }
+   },
+   "achou_na_exploracao": false,
+   "confirmou_no_holdout": false
+  },
+  {
+   "estrategia": "FLUXO_SEGUE",
+   "olhar_min": 60,
+   "segura_min": 240,
+   "exploracao": {
+    "n_independente": 3031,
+    "bruto_pct": 0.00850711164808438,
+    "ic95_pct": 0.027589299051114045,
+    "liquido_pct": [
+     -0.07149288835191563,
+     -0.15149288835191563
+    ],
+    "por_regime_btc": {
+     "subindo": 0.007587225062653825,
+     "lateral": 0.005421415860884345,
+     "caindo": 0.016589589729400455
+    }
+   },
+   "holdout": {
+    "n_independente": 1336,
+    "bruto_pct": -0.010069171674987235,
+    "ic95_pct": 0.02568475473242681,
+    "liquido_pct": [
+     -0.09006917167498724,
+     -0.17006917167498725
+    ],
+    "por_regime_btc": {
+     "subindo": -0.028994137446192066,
+     "lateral": -0.013106572048846394,
+     "caindo": 0.027441904421465085
+    }
+   },
+   "achou_na_exploracao": false,
+   "confirmou_no_holdout": false
+  }
+ ],
+ "aviso": "30 moedas grandes atuais; decis\u00e3o a cada 15 min; entrada 1 min depois do sinal; sem funding; explora\u00e7\u00e3o=primeiros 2/3 (z=3,0), holdout=\u00faltimo 1/3 (z=1,96)"
+}
