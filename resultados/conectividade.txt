@@ -1,0 +1,24 @@
+Gerado em (UTC): 2026-12-01T16:57:35Z
+IP de saida: 3.42.157.193
+
+https://fapi.binance.com/fapi/v1/ping
+  -> 451 224B
+  -> {   "code": 0,   "msg": "Service unavailable from a restricted location according to 'b. Eligibility' in https://www.binance.com/en/terms. Please contact custom
+https://fapi.binance.com/fapi/v1/klines?symbol=BTCUSDT&interval=4h&limit=3
+  -> 451 224B
+  -> {   "code": 0,   "msg": "Service unavailable from a restricted location according to 'b. Eligibility' in https://www.binance.com/en/terms. Please contact custom
+https://api.binance.com/api/v3/ping
+  -> 451 224B
+  -> {   "code": 0,   "msg": "Service unavailable from a restricted location according to 'b. Eligibility' in https://www.binance.com/en/terms. Please contact custom
+https://data-api.binance.vision/api/v3/ping
+  -> 200 2B
+  -> {}
+https://api.bybit.com/v5/market/time
+  -> 403 96B
+  -> {     error:The Amazon CloudFront distribution is configured to block access from your country }
+https://data.binance.vision/data/futures/um/monthly/klines/BTCUSDT/4h/BTCUSDT-4h-2026-10.zip
+  -> 200 10498B
+  -> PK........"Fk]...p@(..o[......BTCUSDT-4h-2026-10.csvUT....,.j.,.jux.............U.i.4;r..k-...a5 ....j...n......d.. ....2.d....?......?..?.x....................
+https://data.binance.vision/data/futures/um/daily/klines/BTCUSDT/4h/BTCUSDT-4h-2026-11-29.zip
+  -> 200 631B
+  -> PK........%3~]........e.......BTCUSDT-4h-2026-11-29.csvUT..... k.. kux.............U.]n.1...s.A )..&h.#1.f..N..w.....,%J.8Cm?O.....S......k{...oo..S....H..u..u.
