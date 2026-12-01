@@ -1,0 +1,24 @@
+name: Modelo walk-forward
+on:
+  push:
+    paths: ['jobs/modelo3anos/**', '.github/workflows/modelo3anos.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  rodar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install numpy pandas scikit-learn
+      - name: Rodar o modelo
+        run: python jobs/modelo3anos/modelo.py 2>&1 | tee /tmp/log.txt
+      - name: Gravar resultado no repositorio
+        if: always()
+        run: |
+          mkdir -p resultados && cp /tmp/log.txt resultados/modelo_3anos_log.txt || true
+          git config user.name "github-actions[bot]"; git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add resultados
+          git commit -m "Resultado do modelo walk-forward" || exit 0
+          git pull --rebase origin main && git push
