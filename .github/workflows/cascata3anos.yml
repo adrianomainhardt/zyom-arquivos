@@ -1,0 +1,24 @@
+name: Cascata de liquidacao
+on:
+  push:
+    paths: ['jobs/cascata3anos/**', '.github/workflows/cascata3anos.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  rodar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install numpy pandas
+      - name: Rodar o teste
+        run: python jobs/cascata3anos/cascata.py 2>&1 | tee /tmp/log.txt
+      - name: Gravar resultado no repositorio
+        if: always()
+        run: |
+          mkdir -p resultados && cp /tmp/log.txt resultados/cascata_2anos_log.txt || true
+          git config user.name "github-actions[bot]"; git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add resultados
+          git commit -m "Resultado do cascata de liquidacao" || exit 0
+          git pull --rebase origin main && git push

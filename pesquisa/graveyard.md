@@ -1,0 +1,15 @@
+# Cemitério de ideias (não reutilizar sem mudança de regime)
+
+Todas testadas em 60 (ou 30) contratos USDT-M da Binance, 2023-11 a 2026-10 (exceto fluxo: 2024-11 a 2026-11). Moedas = lista atual (viés de sobrevivência).
+
+| Ideia | Teste | Resultado |
+|---|---|---|
+| Regra do app (EMA/RSI/volume, BTC 1h) | backtest 14d e lab 90d | sem vantagem |
+| Momentum cross-section 14d, segura 24h (8L/8S) | 3 anos | +0,106% bruto ±0,08; líquido taxa +0,03; com deslizamento negativo; só funciona com BTC subindo |
+| Reversão 1/3/7 dias | 3 anos, holdout | negativa |
+| Funding extremo (vende alto, compra baixo) | 3 anos, 60 e 30 moedas | +0,24% (60) ou +0,04% (30) no holdout; instável; não confirma |
+| Posicionamento: OI, fluxo taker 4h, long/short grandes vs multidão | 3 anos, holdout | 0/16 confirmadas |
+| Fluxo taker minuto a minuto (segue e contra) | 2 anos, 12 combinações | ±0,01% bruto contra custo 0,08–0,16% |
+| Modelo ML (Ridge+HGB) com todas as variáveis, walk-forward | 729 dias OOS | +0,06% ±0,12 bruto; líquido negativo |
+
+Variantes testadas até aqui (aprox.): 180. Qualquer achado novo precisa vencer esse volume de testes.
