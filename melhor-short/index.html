@@ -361,10 +361,10 @@ async function rodar(){
       const top = lista.slice().sort((a, b) => amp(b) - amp(a)).slice(0, 12);
       msg.textContent = "Modo meta: medindo as 12 moedas mais voláteis nos últimos 30 dias…";
       const ks = await Promise.all(top.map(t => get(`/fapi/v1/klines?symbol=${t.symbol}&interval=${fino ? "15m&limit=1500" : "1h&limit=720"}`).then(k => k.slice(0, -1)).catch(() => null)));
-      const pool = [];
-      top.forEach((t, i) => { if(!ks[i]) return; const ja = res.find(x => x.symbol === t.symbol);
-        perm.forEach(side => { const md = (fino ? chanceMeta(ks[i], side, tpEff, dl, 96, 2) : chanceMeta(ks[i], side, tpEff, dl)); if(!md) return;
-          pool.push(Object.assign({ symbol: t.symbol, preco: +t.lastPrice, ch24: +t.priceChangePercent, rsi: ja ? ja.rsi : 50, score: (ja && ja.side === side) ? ja.score : 55, side, motivos: ja && ja.side === side ? ja.motivos : ["Moeda entre as mais voláteis do dia"] }, md, { evCap: md.hit / 100 * ganhoCap - md.liq / 100 * mg })); }); });
+      const cm = (k, sd) => fino ? chanceMeta(k, sd, tpEff, dl, 96, 2) : chanceMeta(k, sd, tpEff, dl), pool = [];
+      top.forEach((t, i) => { if(!ks[i]) return; const ja = res.find(x => x.symbol === t.symbol); if(!ja || !perm.includes(ja.side)) return;
+        const side = ja.side, opp = side === "long" ? "short" : "long", md = cm(ks[i], side), mo = cm(ks[i], opp); if(!md) return;
+        pool.push(Object.assign({}, ja, md, { oppHit: mo ? mo.hit : undefined, evCap: md.hit / 100 * ganhoCap - md.liq / 100 * mg })); });
       lista2 = pool.sort((a, b) => b.evCap - a.evCap);
     }
     msg.textContent = "Atualizado às " + new Date().toLocaleTimeString("pt-BR");
@@ -451,6 +451,7 @@ function planoHTML(m, lev, tp, sl){ lev = +lev;
       <div><small>Meta no preço</small><b>${lg ? "+" : "−"}${tp.toFixed(2)}%</b></div>
       <div><small>Bate a meta em 24h</small><b class="g">${f1(m.hit)}</b></div>
       <div><small>Liquida antes</small><b class="r">${f1(m.liq)}</b></div></div>
+      ${m.oppHit !== undefined ? `<p class="dica">Do lado oposto (${lg ? "Short" : "Long"}) o preço bateu a mesma meta em ${f1(m.oppHit)} das vezes. ${Math.abs(m.hit - m.oppHit) < 15 ? "A diferença é pequena: o histórico não mostra vantagem para este lado." : "A diferença vem da tendência dos últimos dias e pode não se repetir."}</p>` : ""}
       <p class="dica">Medido ${lev > 20 ? "nos últimos 15 dias (velas de 15 min)" : "nos últimos 30 dias"} desta moeda, ${lg ? "Long" : "Short"}, com ${lev}x. A moeda oscila ${m.vol1h.toFixed(2)}% por hora.</p>`;
   return `<div class="plano">
     ${metaHTML}
@@ -636,7 +637,7 @@ placar(); conferir(); vivo();
 
 (function(){ const c = cfg(); if(c.cap) $("cap").value = c.cap; $("mg").value = c.mg; $("lv").value = c.lv; $("mt").value = c.mt; $("no").value = c.no; $("mm").checked = !!c.mm;
   ["cap", "mg", "lv", "mt", "no", "mm"].forEach(id => $(id).addEventListener("change", salvarCfg)); })();
-const VERSAO = "v19 · 01/12/2026";
+const VERSAO = "v20 · 01/12/2026";
 $("versao").textContent = "Versão " + VERSAO;
 
 // ---- Instalação (PWA) ----
