@@ -1,0 +1,24 @@
+name: Martingale 2
+on:
+  push:
+    paths: ['jobs/martingale2/**', '.github/workflows/martingale2.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  rodar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install numpy
+      - name: Rodar a simulacao
+        run: python jobs/martingale2/mart2.py 2>&1 | tee /tmp/log.txt
+      - name: Gravar resultado no repositorio
+        if: always()
+        run: |
+          mkdir -p resultados && cp /tmp/log.txt resultados/martingale2_3anos_log.txt || true
+          git config user.name "github-actions[bot]"; git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add resultados
+          git commit -m "Resultado do martingale conservador" || exit 0
+          git pull --rebase origin main && git push
