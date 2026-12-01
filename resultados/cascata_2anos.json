@@ -1,0 +1,823 @@
+{
+ "versao": "cascata v1",
+ "gerado_em": "2026-12-01T18:24:34.086529+00:00",
+ "custos_pct": [
+  0.1,
+  0.2
+ ],
+ "alavancagem": 10,
+ "liquida_a_pct": 9.5,
+ "resultados": [
+  {
+   "limiar_sigma": 5.0,
+   "tipo": "flush",
+   "segura_min": 240,
+   "exploracao": {
+    "eventos": 3408,
+    "n_independente": 629,
+    "bruto_pct": -0.1999423972711154,
+    "ic95_pct": 0.3406050214055376,
+    "liquido_pct": [
+     -0.2999423972711154,
+     -0.3999423972711154
+    ],
+    "pct_liquidadas_10x": 3.961267605633803,
+    "retorno_margem_10x_pct": -3.619815172213584,
+    "com_stop2_liquido_pct": -0.2186907473607588,
+    "por_regime_btc": {
+     "subindo": -0.7007466442511635,
+     "lateral": -0.09593205822185297,
+     "caindo": -0.047711276545336974
+    },
+    "continuacao_bruto_pct": 0.1999423972711154
+   },
+   "holdout": {
+    "eventos": 1653,
+    "n_independente": 367,
+    "bruto_pct": 0.3328839213424014,
+    "ic95_pct": 0.20468860497379052,
+    "liquido_pct": [
+     0.2328839213424014,
+     0.1328839213424014
+    ],
+    "pct_liquidadas_10x": 0.5444646098003629,
+    "retorno_margem_10x_pct": 1.9699954192832705,
+    "com_stop2_liquido_pct": -0.03522562187724497,
+    "por_regime_btc": {
+     "subindo": 0.3232880478911035,
+     "lateral": 0.16477754415097462,
+     "caindo": 0.8819325512356816
+    },
+    "continuacao_bruto_pct": -0.3328839213424014
+   },
+   "achou": false,
+   "confirmou": true
+  },
+  {
+   "limiar_sigma": 5.0,
+   "tipo": "flush",
+   "segura_min": 60,
+   "exploracao": {
+    "eventos": 3408,
+    "n_independente": 629,
+    "bruto_pct": -0.040786308056326895,
+    "ic95_pct": 0.21981233494804692,
+    "liquido_pct": [
+     -0.14078630805632691,
+     -0.2407863080563269
+    ],
+    "pct_liquidadas_10x": 2.523474178403756,
+    "retorno_margem_10x_pct": -1.5520909599748651,
+    "com_stop2_liquido_pct": -0.19988397289550064,
+    "por_regime_btc": {
+     "subindo": -0.6654756466693318,
+     "lateral": -0.05716086188398073,
+     "caindo": 0.3975686365361902
+    },
+    "continuacao_bruto_pct": 0.040786308056326895
+   },
+   "holdout": {
+    "eventos": 1654,
+    "n_independente": 368,
+    "bruto_pct": 0.20781053657091642,
+    "ic95_pct": 0.12788589253492902,
+    "liquido_pct": [
+     0.10781053657091641,
+     0.007810536570916404
+    ],
+    "pct_liquidadas_10x": 0.42321644498186217,
+    "retorno_margem_10x_pct": 0.7209174115257739,
+    "com_stop2_liquido_pct": -0.07268088322750671,
+    "por_regime_btc": {
+     "subindo": 0.4954993895307557,
+     "lateral": 0.010347747758644974,
+     "caindo": 0.5207689202420748
+    },
+    "continuacao_bruto_pct": -0.20781053657091642
+   },
+   "achou": false,
+   "confirmou": false
+  },
+  {
+   "limiar_sigma": 4.0,
+   "tipo": "flush",
+   "segura_min": 240,
+   "exploracao": {
+    "eventos": 6885,
+    "n_independente": 1084,
+    "bruto_pct": -0.09377303998717393,
+    "ic95_pct": 0.23176075146790112,
+    "liquido_pct": [
+     -0.19377303998717393,
+     -0.29377303998717397
+    ],
+    "pct_liquidadas_10x": 2.832244008714597,
+    "retorno_margem_10x_pct": -2.1811473805914945,
+    "com_stop2_liquido_pct": -0.10799507819201641,
+    "por_regime_btc": {
+     "subindo": -0.5261397618872877,
+     "lateral": 0.023605568280194042,
+     "caindo": 0.02584411414128441
+    },
+    "continuacao_bruto_pct": 0.09377303998717393
+   },
+   "holdout": {
+    "eventos": 3175,
+    "n_independente": 623,
+    "bruto_pct": 0.18013831490564935,
+    "ic95_pct": 0.14403204340370018,
+    "liquido_pct": [
+     0.08013831490564935,
+     -0.019861685094350656
+    ],
+    "pct_liquidadas_10x": 0.5039370078740157,
+    "retorno_margem_10x_pct": 0.45844260599555586,
+    "com_stop2_liquido_pct": -0.11379618513995117,
+    "por_regime_btc": {
+     "subindo": 0.2452935857485271,
+     "lateral": 0.02745098729817735,
+     "caindo": 0.6282587425174726
+    },
+    "continuacao_bruto_pct": -0.18013831490564935
+   },
+   "achou": false,
+   "confirmou": false
+  },
+  {
+   "limiar_sigma": 3.0,
+   "tipo": "flush",
+   "segura_min": 240,
+   "exploracao": {
+    "eventos": 13016,
+    "n_independente": 1750,
+    "bruto_pct": -0.0576186087527114,
+    "ic95_pct": 0.14931566253360165,
+    "liquido_pct": [
+     -0.15761860875271141,
+     -0.2576186087527114
+    ],
+    "pct_liquidadas_10x": 1.936078672403196,
+    "retorno_margem_10x_pct": -1.6750062984642087,
+    "com_stop2_liquido_pct": -0.12125029717489766,
+    "por_regime_btc": {
+     "subindo": -0.3300940610850679,
+     "lateral": 0.0306256357674156,
+     "caindo": -0.0020814444736107396
+    },
+    "continuacao_bruto_pct": 0.0576186087527114
+   },
+   "holdout": {
+    "eventos": 5892,
+    "n_independente": 923,
+    "bruto_pct": 0.1501329912315854,
+    "ic95_pct": 0.11202697327643946,
+    "liquido_pct": [
+     0.050132991231585405,
+     -0.0498670087684146
+    ],
+    "pct_liquidadas_10x": 0.4243041412084182,
+    "retorno_margem_10x_pct": 0.26837925215878133,
+    "com_stop2_liquido_pct": -0.08989880881895429,
+    "por_regime_btc": {
+     "subindo": 0.13883768818268735,
+     "lateral": 0.01668253838479057,
+     "caindo": 0.6072339442579431
+    },
+    "continuacao_bruto_pct": -0.1501329912315854
+   },
+   "achou": false,
+   "confirmou": false
+  },
+  {
+   "limiar_sigma": 5.0,
+   "tipo": "flush",
+   "segura_min": 15,
+   "exploracao": {
+    "eventos": 3408,
+    "n_independente": 629,
+    "bruto_pct": 0.011635640726777408,
+    "ic95_pct": 0.10444223150888841,
+    "liquido_pct": [
+     -0.0883643592732226,
+     -0.1883643592732226
+    ],
+    "pct_liquidadas_10x": 1.056338028169014,
+    "retorno_margem_10x_pct": -1.0462778828744357,
+    "com_stop2_liquido_pct": -0.15028967813434785,
+    "por_regime_btc": {
+     "subindo": -0.08558626606275246,
+     "lateral": 0.018656977095509293,
+     "caindo": 0.06358459171809287
+    },
+    "continuacao_bruto_pct": -0.011635640726777408
+   },
+   "holdout": {
+    "eventos": 1654,
+    "n_independente": 368,
+    "bruto_pct": 0.08701341166054491,
+    "ic95_pct": 0.07650977072826746,
+    "liquido_pct": [
+     -0.012986588339455096,
+     -0.1129865883394551
+    ],
+    "pct_liquidadas_10x": 0.36275695284159615,
+    "retorno_margem_10x_pct": -0.4354496829542661,
+    "com_stop2_liquido_pct": -0.12497067350799045,
+    "por_regime_btc": {
+     "subindo": 0.20607824003748984,
+     "lateral": -0.008050269135386402,
+     "caindo": 0.25930299087315123
+    },
+    "continuacao_bruto_pct": -0.08701341166054491
+   },
+   "achou": false,
+   "confirmou": false
+  },
+  {
+   "limiar_sigma": 4.0,
+   "tipo": "flush",
+   "segura_min": 60,
+   "exploracao": {
+    "eventos": 6885,
+    "n_independente": 1084,
+    "bruto_pct": 0.04939171630824024,
+    "ic95_pct": 0.13817949432625806,
+    "liquido_pct": [
+     -0.050608283691759764,
+     -0.15060828369175977
+    ],
+    "pct_liquidadas_10x": 1.4814814814814816,
+    "retorno_margem_10x_pct": -0.5611639649617495,
+    "com_stop2_liquido_pct": -0.09591139619369529,
+    "por_regime_btc": {
+     "subindo": -0.3253417636389186,
+     "lateral": 0.057340225831887685,
+     "caindo": 0.31892675546196403
+    },
+    "continuacao_bruto_pct": -0.04939171630824024
+   },
+   "holdout": {
+    "eventos": 3176,
+    "n_independente": 624,
+    "bruto_pct": 0.07223702140872097,
+    "ic95_pct": 0.09012090824648736,
+    "liquido_pct": [
+     -0.027762978591279033,
+     -0.12776297859127905
+    ],
+    "pct_liquidadas_10x": 0.3778337531486146,
+    "retorno_margem_10x_pct": -0.5503966239775007,
+    "com_stop2_liquido_pct": -0.12906016179932128,
+    "por_regime_btc": {
+     "subindo": 0.3192470069386651,
+     "lateral": -0.06028394910080774,
+     "caindo": 0.21325893361101636
+    },
+    "continuacao_bruto_pct": -0.07223702140872097
+   },
+   "achou": false,
+   "confirmou": false
+  },
+  {
+   "limiar_sigma": 3.0,
+   "tipo": "flush",
+   "segura_min": 60,
+   "exploracao": {
+    "eventos": 13016,
+    "n_independente": 1750,
+    "bruto_pct": 0.041410488000218876,
+    "ic95_pct": 0.08552161961283962,
+    "liquido_pct": [
+     -0.05858951199978113,
+     -0.15858951199978114
+    ],
+    "pct_liquidadas_10x": 0.8527965580823601,
+    "retorno_margem_10x_pct": -0.6166978434017022,
+    "com_stop2_liquido_pct": -0.09536837461974988,
+    "por_regime_btc": {
+     "subindo": -0.1634189053171677,
+     "lateral": 0.04617958553512626,
+     "caindo": 0.19701760708789245
+    },
+    "continuacao_bruto_pct": -0.041410488000218876
+   },
+   "holdout": {
+    "eventos": 5893,
+    "n_independente": 924,
+    "bruto_pct": 0.07043638567467853,
+    "ic95_pct": 0.06275119979720868,
+    "liquido_pct": [
+     -0.02956361432532148,
+     -0.12956361432532149
+    ],
+    "pct_liquidadas_10x": 0.2206007127099949,
+    "retorno_margem_10x_pct": -0.4520341535891539,
+    "com_stop2_liquido_pct": -0.09135200410107969,
+    "por_regime_btc": {
+     "subindo": 0.22317041036672594,
+     "lateral": -0.042695426531005734,
+     "caindo": 0.23815150148744946
+    },
+    "continuacao_bruto_pct": -0.07043638567467853
+   },
+   "achou": false,
+   "confirmou": false
+  },
+  {
+   "limiar_sigma": 4.0,
+   "tipo": "flush",
+   "segura_min": 15,
+   "exploracao": {
+    "eventos": 6885,
+    "n_independente": 1084,
+    "bruto_pct": 0.029629643295507387,
+    "ic95_pct": 0.06629293474568329,
+    "liquido_pct": [
+     -0.07037035670449263,
+     -0.17037035670449263
+    ],
+    "pct_liquidadas_10x": 0.5083514887436456,
+    "retorno_margem_10x_pct": -0.8029193475053887,
+    "com_stop2_liquido_pct": -0.11058649802284817,
+    "por_regime_btc": {
+     "subindo": -0.04540575536607026,
+     "lateral": 0.05410856964627743,
+     "caindo": 0.04312278595103837
+    },
+    "continuacao_bruto_pct": -0.029629643295507387
+   },
+   "holdout": {
+    "eventos": 3176,
+    "n_independente": 624,
+    "bruto_pct": 0.03147732933205789,
+    "ic95_pct": 0.050071772644205745,
+    "liquido_pct": [
+     -0.06852267066794211,
+     -0.16852267066794213
+    ],
+    "pct_liquidadas_10x": 0.28337531486146095,
+    "retorno_margem_10x_pct": -0.9096186962375541,
+    "com_stop2_liquido_pct": -0.12645556382371168,
+    "por_regime_btc": {
+     "subindo": 0.088232260946424,
+     "lateral": -0.015533576899435554,
+     "caindo": 0.12172523691311819
+    },
+    "continuacao_bruto_pct": -0.03147732933205789
+   },
+   "achou": false,
+   "confirmou": false
+  },
+  {
+   "limiar_sigma": 3.0,
+   "tipo": "flush",
+   "segura_min": 15,
+   "exploracao": {
+    "eventos": 13016,
+    "n_independente": 1750,
+    "bruto_pct": 0.015763084808904277,
+    "ic95_pct": 0.042031447379410065,
+    "liquido_pct": [
+     -0.08423691519109573,
+     -0.18423691519109572
+    ],
+    "pct_liquidadas_10x": 0.2535341118623233,
+    "retorno_margem_10x_pct": -0.8983371658475788,
+    "com_stop2_liquido_pct": -0.11066289458108618,
+    "por_regime_btc": {
+     "subindo": -0.0019274640162264588,
+     "lateral": 0.001972423650172681,
+     "caindo": 0.055467604417742365
+    },
+    "continuacao_bruto_pct": -0.015763084808904277
+   },
+   "holdout": {
+    "eventos": 5893,
+    "n_independente": 924,
+    "bruto_pct": 0.024828941247211318,
+    "ic95_pct": 0.03399527013011697,
+    "liquido_pct": [
+     -0.07517105875278869,
+     -0.17517105875278868
+    ],
+    "pct_liquidadas_10x": 0.18666214152384183,
+    "retorno_margem_10x_pct": -0.8824745839354954,
+    "com_stop2_liquido_pct": -0.10719344959616069,
+    "por_regime_btc": {
+     "subindo": 0.06219193873251007,
+     "lateral": -0.02201779549517753,
+     "caindo": 0.1293440353664433
+    },
+    "continuacao_bruto_pct": -0.024828941247211318
+   },
+   "achou": false,
+   "confirmou": false
+  },
+  {
+   "limiar_sigma": 3.0,
+   "tipo": "squeeze",
+   "segura_min": 15,
+   "exploracao": {
+    "eventos": 11846,
+    "n_independente": 1891,
+    "bruto_pct": -0.08190526631879677,
+    "ic95_pct": 0.053046417404707016,
+    "liquido_pct": [
+     -0.18190526631879678,
+     -0.28190526631879675
+    ],
+    "pct_liquidadas_10x": 0.22792503798750632,
+    "retorno_margem_10x_pct": -1.6964376014408895,
+    "com_stop2_liquido_pct": -0.14640139738628621,
+    "por_regime_btc": {
+     "subindo": -0.05727861266914969,
+     "lateral": -0.09410733353585256,
+     "caindo": -0.08136812319214166
+    },
+    "continuacao_bruto_pct": 0.08190526631879677
+   },
+   "holdout": {
+    "eventos": 5366,
+    "n_independente": 958,
+    "bruto_pct": -0.018768044132235952,
+    "ic95_pct": 0.037490893271342314,
+    "liquido_pct": [
+     -0.11876804413223596,
+     -0.21876804413223597
+    ],
+    "pct_liquidadas_10x": 0.018635855385762207,
+    "retorno_margem_10x_pct": -1.186348320789215,
+    "com_stop2_liquido_pct": -0.11960409198970164,
+    "por_regime_btc": {
+     "subindo": -0.009005488703131925,
+     "lateral": -0.030056996157318182,
+     "caindo": 0.0006647542456603302
+    },
+    "continuacao_bruto_pct": 0.018768044132235952
+   },
+   "achou": false,
+   "confirmou": false
+  },
+  {
+   "limiar_sigma": 4.0,
+   "tipo": "squeeze",
+   "segura_min": 15,
+   "exploracao": {
+    "eventos": 6578,
+    "n_independente": 1365,
+    "bruto_pct": -0.14079542347070018,
+    "ic95_pct": 0.08239325452822154,
+    "liquido_pct": [
+     -0.24079542347070018,
+     -0.3407954234707002
+    ],
+    "pct_liquidadas_10x": 0.486470051687443,
+    "retorno_margem_10x_pct": -2.2115574489070178,
+    "com_stop2_liquido_pct": -0.18276746758417864,
+    "por_regime_btc": {
+     "subindo": -0.08613171451387516,
+     "lateral": -0.17358019382576548,
+     "caindo": -0.12460025399880137
+    },
+    "continuacao_bruto_pct": 0.14079542347070018
+   },
+   "holdout": {
+    "eventos": 3040,
+    "n_independente": 700,
+    "bruto_pct": -0.02668040819019999,
+    "ic95_pct": 0.05293735826254293,
+    "liquido_pct": [
+     -0.1266804081902,
+     -0.2266804081902
+    ],
+    "pct_liquidadas_10x": 0.06578947368421052,
+    "retorno_margem_10x_pct": -1.2528978851303751,
+    "com_stop2_liquido_pct": -0.12651725960630342,
+    "por_regime_btc": {
+     "subindo": -0.02299989186682308,
+     "lateral": -0.04399493205251194,
+     "caindo": 0.020484390977381754
+    },
+    "continuacao_bruto_pct": 0.02668040819019999
+   },
+   "achou": false,
+   "confirmou": false
+  },
+  {
+   "limiar_sigma": 5.0,
+   "tipo": "squeeze",
+   "segura_min": 15,
+   "exploracao": {
+    "eventos": 3433,
+    "n_independente": 893,
+    "bruto_pct": -0.25770506350746464,
+    "ic95_pct": 0.1250849084881819,
+    "liquido_pct": [
+     -0.35770506350746467,
+     -0.45770506350746465
+    ],
+    "pct_liquidadas_10x": 0.8447422079813574,
+    "retorno_margem_10x_pct": -3.1363906987805352,
+    "com_stop2_liquido_pct": -0.2541283728607743,
+    "por_regime_btc": {
+     "subindo": -0.055095612056148095,
+     "lateral": -0.3304397131807365,
+     "caindo": -0.3034599822625675
+    },
+    "continuacao_bruto_pct": 0.25770506350746464
+   },
+   "holdout": {
+    "eventos": 1519,
+    "n_independente": 454,
+    "bruto_pct": -0.04010146522050056,
+    "ic95_pct": 0.08357883604928572,
+    "liquido_pct": [
+     -0.14010146522050057,
+     -0.24010146522050058
+    ],
+    "pct_liquidadas_10x": 0.13166556945358787,
+    "retorno_margem_10x_pct": -1.3808488693150862,
+    "com_stop2_liquido_pct": -0.13660638042524328,
+    "por_regime_btc": {
+     "subindo": -0.11167709443419419,
+     "lateral": -0.03702219249405492,
+     "caindo": 0.06613219587334457
+    },
+    "continuacao_bruto_pct": 0.04010146522050056
+   },
+   "achou": false,
+   "confirmou": false
+  },
+  {
+   "limiar_sigma": 3.0,
+   "tipo": "squeeze",
+   "segura_min": 60,
+   "exploracao": {
+    "eventos": 11846,
+    "n_independente": 1891,
+    "bruto_pct": -0.11534807632614177,
+    "ic95_pct": 0.07870035320976526,
+    "liquido_pct": [
+     -0.21534807632614178,
+     -0.3153480763261418
+    ],
+    "pct_liquidadas_10x": 0.5909167651527941,
+    "retorno_margem_10x_pct": -2.123343672698986,
+    "com_stop2_liquido_pct": -0.1695435525936803,
+    "por_regime_btc": {
+     "subindo": -0.030959102850020733,
+     "lateral": -0.13242096015784896,
+     "caindo": -0.16809880369772737
+    },
+    "continuacao_bruto_pct": 0.11534807632614177
+   },
+   "holdout": {
+    "eventos": 5366,
+    "n_independente": 958,
+    "bruto_pct": -0.057331518030490775,
+    "ic95_pct": 0.05959191275920491,
+    "liquido_pct": [
+     -0.15733151803049078,
+     -0.2573315180304908
+    ],
+    "pct_liquidadas_10x": 0.20499440924338427,
+    "retorno_margem_10x_pct": -1.5719840588269989,
+    "com_stop2_liquido_pct": -0.1526951513587071,
+    "por_regime_btc": {
+     "subindo": -0.021076112306762144,
+     "lateral": -0.06685230065218475,
+     "caindo": -0.09513582581549038
+    },
+    "continuacao_bruto_pct": 0.057331518030490775
+   },
+   "achou": false,
+   "confirmou": false
+  },
+  {
+   "limiar_sigma": 4.0,
+   "tipo": "squeeze",
+   "segura_min": 60,
+   "exploracao": {
+    "eventos": 6578,
+    "n_independente": 1365,
+    "bruto_pct": -0.1953747218577563,
+    "ic95_pct": 0.115454555332898,
+    "liquido_pct": [
+     -0.2953747218577563,
+     -0.39537472185775635
+    ],
+    "pct_liquidadas_10x": 1.0337488598358164,
+    "retorno_margem_10x_pct": -2.9863007418907226,
+    "com_stop2_liquido_pct": -0.21844484948982662,
+    "por_regime_btc": {
+     "subindo": -0.041151841958112,
+     "lateral": -0.22368846459026268,
+     "caindo": -0.2899738373029449
+    },
+    "continuacao_bruto_pct": 0.1953747218577563
+   },
+   "holdout": {
+    "eventos": 3040,
+    "n_independente": 700,
+    "bruto_pct": -0.07085361159473146,
+    "ic95_pct": 0.0820790210591624,
+    "liquido_pct": [
+     -0.17085361159473145,
+     -0.2708536115947315
+    ],
+    "pct_liquidadas_10x": 0.2302631578947368,
+    "retorno_margem_10x_pct": -1.673476616093862,
+    "com_stop2_liquido_pct": -0.1791581118196271,
+    "por_regime_btc": {
+     "subindo": -0.05099104051570599,
+     "lateral": -0.0736339306526685,
+     "caindo": -0.09440269166613956
+    },
+    "continuacao_bruto_pct": 0.07085361159473146
+   },
+   "achou": false,
+   "confirmou": false
+  },
+  {
+   "limiar_sigma": 5.0,
+   "tipo": "squeeze",
+   "segura_min": 60,
+   "exploracao": {
+    "eventos": 3433,
+    "n_independente": 893,
+    "bruto_pct": -0.28336830366601073,
+    "ic95_pct": 0.16634160576167087,
+    "liquido_pct": [
+     -0.3833683036660107,
+     -0.48336830366601075
+    ],
+    "pct_liquidadas_10x": 1.5147101660355373,
+    "retorno_margem_10x_pct": -3.765328707759919,
+    "com_stop2_liquido_pct": -0.27931561949933487,
+    "por_regime_btc": {
+     "subindo": 0.02719680811701761,
+     "lateral": -0.33472880946808764,
+     "caindo": -0.48563907857772187
+    },
+    "continuacao_bruto_pct": 0.28336830366601073
+   },
+   "holdout": {
+    "eventos": 1519,
+    "n_independente": 454,
+    "bruto_pct": -0.0847917764291992,
+    "ic95_pct": 0.11346364442778123,
+    "liquido_pct": [
+     -0.1847917764291992,
+     -0.28479177642919923
+    ],
+    "pct_liquidadas_10x": 0.32916392363396973,
+    "retorno_margem_10x_pct": -1.784932758949311,
+    "com_stop2_liquido_pct": -0.1983501033941315,
+    "por_regime_btc": {
+     "subindo": -0.23172995889311446,
+     "lateral": -0.03263944164468619,
+     "caindo": -0.019293684309696028
+    },
+    "continuacao_bruto_pct": 0.0847917764291992
+   },
+   "achou": false,
+   "confirmou": false
+  },
+  {
+   "limiar_sigma": 3.0,
+   "tipo": "squeeze",
+   "segura_min": 240,
+   "exploracao": {
+    "eventos": 11846,
+    "n_independente": 1891,
+    "bruto_pct": -0.11185296034701372,
+    "ic95_pct": 0.16375551436198393,
+    "liquido_pct": [
+     -0.21185296034701373,
+     -0.3118529603470137
+    ],
+    "pct_liquidadas_10x": 2.2539253756542292,
+    "retorno_margem_10x_pct": -1.8777749650996962,
+    "com_stop2_liquido_pct": -0.11076315444985611,
+    "por_regime_btc": {
+     "subindo": 0.013524486162980104,
+     "lateral": -0.1672138102253052,
+     "caindo": -0.12403789752245276
+    },
+    "continuacao_bruto_pct": 0.11185296034701372
+   },
+   "holdout": {
+    "eventos": 5364,
+    "n_independente": 957,
+    "bruto_pct": -0.15061584302671926,
+    "ic95_pct": 0.11033109140932454,
+    "liquido_pct": [
+     -0.25061584302671924,
+     -0.3506158430267193
+    ],
+    "pct_liquidadas_10x": 1.5659955257270695,
+    "retorno_margem_10x_pct": -2.4496280375876514,
+    "com_stop2_liquido_pct": -0.20589905429356858,
+    "por_regime_btc": {
+     "subindo": -0.060006024518193195,
+     "lateral": -0.12019092930562525,
+     "caindo": -0.42903819469635274
+    },
+    "continuacao_bruto_pct": 0.15061584302671926
+   },
+   "achou": false,
+   "confirmou": false
+  },
+  {
+   "limiar_sigma": 4.0,
+   "tipo": "squeeze",
+   "segura_min": 240,
+   "exploracao": {
+    "eventos": 6578,
+    "n_independente": 1365,
+    "bruto_pct": -0.22058059679987083,
+    "ic95_pct": 0.22771304243696305,
+    "liquido_pct": [
+     -0.32058059679987083,
+     -0.4205805967998708
+    ],
+    "pct_liquidadas_10x": 3.025235633931286,
+    "retorno_margem_10x_pct": -2.866500625832636,
+    "com_stop2_liquido_pct": -0.16237259029513665,
+    "por_regime_btc": {
+     "subindo": -0.03223154156010641,
+     "lateral": -0.28285251686783414,
+     "caindo": -0.2755805114763378
+    },
+    "continuacao_bruto_pct": 0.22058059679987083
+   },
+   "holdout": {
+    "eventos": 3038,
+    "n_independente": 699,
+    "bruto_pct": -0.16188298706502643,
+    "ic95_pct": 0.1584235626563395,
+    "liquido_pct": [
+     -0.26188298706502644,
+     -0.3618829870650264
+    ],
+    "pct_liquidadas_10x": 1.7774851876234363,
+    "retorno_margem_10x_pct": -2.4795375511556412,
+    "com_stop2_liquido_pct": -0.23941142385774797,
+    "por_regime_btc": {
+     "subindo": -0.02894941831450839,
+     "lateral": -0.1180506179665723,
+     "caindo": -0.5108472045469216
+    },
+    "continuacao_bruto_pct": 0.16188298706502643
+   },
+   "achou": false,
+   "confirmou": false
+  },
+  {
+   "limiar_sigma": 5.0,
+   "tipo": "squeeze",
+   "segura_min": 240,
+   "exploracao": {
+    "eventos": 3433,
+    "n_independente": 893,
+    "bruto_pct": -0.4248745039394824,
+    "ic95_pct": 0.28275289503061257,
+    "liquido_pct": [
+     -0.5248745039394824,
+     -0.6248745039394824
+    ],
+    "pct_liquidadas_10x": 3.728517331779784,
+    "retorno_margem_10x_pct": -4.571064568633674,
+    "com_stop2_liquido_pct": -0.26846987367743336,
+    "por_regime_btc": {
+     "subindo": 0.02928178727985989,
+     "lateral": -0.4836358931758397,
+     "caindo": -0.7565869023641209
+    },
+    "continuacao_bruto_pct": 0.4248745039394824
+   },
+   "holdout": {
+    "eventos": 1518,
+    "n_independente": 453,
+    "bruto_pct": -0.2184778312524583,
+    "ic95_pct": 0.22685671158729367,
+    "liquido_pct": [
+     -0.3184778312524583,
+     -0.4184778312524583
+    ],
+    "pct_liquidadas_10x": 2.30566534914361,
+    "retorno_margem_10x_pct": -3.0957255949121216,
+    "com_stop2_liquido_pct": -0.2889910991394386,
+    "por_regime_btc": {
+     "subindo": -0.257956341284963,
+     "lateral": -0.05591442524440748,
+     "caindo": -0.6948315043165276
+    },
+    "continuacao_bruto_pct": 0.2184778312524583
+   },
+   "achou": false,
+   "confirmou": false
+  }
+ ],
+ "aviso": "proxy por velas de 1 min (n\u00e3o usa o feed de liquida\u00e7\u00f5es); 30 moedas atuais; explora\u00e7\u00e3o=2/3 (z=3,0), holdout=1/3 (z=1,96); erro por buckets de 4h; entrada 1 min ap\u00f3s o sinal; 18 combina\u00e7\u00f5es"
+}

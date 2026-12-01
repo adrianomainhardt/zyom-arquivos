@@ -1,0 +1,20 @@
+moedas: 30
+eventos: 197434
+flush sigma 5.0 segura 240 n(hold) 1653 neff 367 expl -0.2 hold 0.333 liq.10 0.233 ± 0.205 liquidadas10x% 0.5 margem10x% 1.97 stop2 -0.035 achou False conf True
+flush sigma 5.0 segura 60 n(hold) 1654 neff 368 expl -0.041 hold 0.208 liq.10 0.108 ± 0.128 liquidadas10x% 0.4 margem10x% 0.72 stop2 -0.073 achou False conf False
+flush sigma 4.0 segura 240 n(hold) 3175 neff 623 expl -0.094 hold 0.18 liq.10 0.08 ± 0.144 liquidadas10x% 0.5 margem10x% 0.46 stop2 -0.114 achou False conf False
+flush sigma 3.0 segura 240 n(hold) 5892 neff 923 expl -0.058 hold 0.15 liq.10 0.05 ± 0.112 liquidadas10x% 0.4 margem10x% 0.27 stop2 -0.09 achou False conf False
+flush sigma 5.0 segura 15 n(hold) 1654 neff 368 expl 0.012 hold 0.087 liq.10 -0.013 ± 0.077 liquidadas10x% 0.4 margem10x% -0.44 stop2 -0.125 achou False conf False
+flush sigma 4.0 segura 60 n(hold) 3176 neff 624 expl 0.049 hold 0.072 liq.10 -0.028 ± 0.09 liquidadas10x% 0.4 margem10x% -0.55 stop2 -0.129 achou False conf False
+flush sigma 3.0 segura 60 n(hold) 5893 neff 924 expl 0.041 hold 0.07 liq.10 -0.03 ± 0.063 liquidadas10x% 0.2 margem10x% -0.45 stop2 -0.091 achou False conf False
+flush sigma 4.0 segura 15 n(hold) 3176 neff 624 expl 0.03 hold 0.031 liq.10 -0.069 ± 0.05 liquidadas10x% 0.3 margem10x% -0.91 stop2 -0.126 achou False conf False
+flush sigma 3.0 segura 15 n(hold) 5893 neff 924 expl 0.016 hold 0.025 liq.10 -0.075 ± 0.034 liquidadas10x% 0.2 margem10x% -0.88 stop2 -0.107 achou False conf False
+squeeze sigma 3.0 segura 15 n(hold) 5366 neff 958 expl -0.082 hold -0.019 liq.10 -0.119 ± 0.037 liquidadas10x% 0.0 margem10x% -1.19 stop2 -0.12 achou False conf False
+squeeze sigma 4.0 segura 15 n(hold) 3040 neff 700 expl -0.141 hold -0.027 liq.10 -0.127 ± 0.053 liquidadas10x% 0.1 margem10x% -1.25 stop2 -0.127 achou False conf False
+squeeze sigma 5.0 segura 15 n(hold) 1519 neff 454 expl -0.258 hold -0.04 liq.10 -0.14 ± 0.084 liquidadas10x% 0.1 margem10x% -1.38 stop2 -0.137 achou False conf False
+squeeze sigma 3.0 segura 60 n(hold) 5366 neff 958 expl -0.115 hold -0.057 liq.10 -0.157 ± 0.06 liquidadas10x% 0.2 margem10x% -1.57 stop2 -0.153 achou False conf False
+squeeze sigma 4.0 segura 60 n(hold) 3040 neff 700 expl -0.195 hold -0.071 liq.10 -0.171 ± 0.082 liquidadas10x% 0.2 margem10x% -1.67 stop2 -0.179 achou False conf False
+squeeze sigma 5.0 segura 60 n(hold) 1519 neff 454 expl -0.283 hold -0.085 liq.10 -0.185 ± 0.113 liquidadas10x% 0.3 margem10x% -1.78 stop2 -0.198 achou False conf False
+squeeze sigma 3.0 segura 240 n(hold) 5364 neff 957 expl -0.112 hold -0.151 liq.10 -0.251 ± 0.11 liquidadas10x% 1.6 margem10x% -2.45 stop2 -0.206 achou False conf False
+squeeze sigma 4.0 segura 240 n(hold) 3038 neff 699 expl -0.221 hold -0.162 liq.10 -0.262 ± 0.158 liquidadas10x% 1.8 margem10x% -2.48 stop2 -0.239 achou False conf False
+squeeze sigma 5.0 segura 240 n(hold) 1518 neff 453 expl -0.425 hold -0.218 liq.10 -0.318 ± 0.227 liquidadas10x% 2.3 margem10x% -3.1 stop2 -0.289 achou False conf False
