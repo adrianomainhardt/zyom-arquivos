@@ -75,8 +75,12 @@ def main(velas_fn=velas):
         if any(r["moeda"] == m and agora - int(r["ts_entrada"]) < COOL_MIN * 60000 for r in rows): continue
         rows.append(dict(id=f"{m}-{ts}", moeda=m, t_sinal=dt.datetime.fromtimestamp(ts / 1000, dt.UTC).isoformat(), ts_entrada=ts, preco_entrada=p, z=round(z, 2), vol_x=round(vr, 2),
                          primaria=int(z <= -Z_PRIM), status="aberta")); novos += 1
-    fechar(rows, cache, agora); gravar(rows)
-    json.dump(resumo(rows), open(RESUMO, "w"), indent=1); print("novos sinais:", novos, "| total:", len(rows))
+    antes = json.dumps([r.get("status") for r in rows]); fechar(rows, cache, agora)
+    mudou = novos > 0 or antes != json.dumps([r.get("status") for r in rows]) or not os.path.exists(LEDGER)
+    agora_dt = dt.datetime.now(dt.UTC); bate = agora_dt.hour % 6 == 0 and agora_dt.minute < 5     # sinal de vida a cada 6 h
+    if mudou or bate:
+        gravar(rows); json.dump(resumo(rows), open(RESUMO, "w"), indent=1)
+    print("novos sinais:", novos, "| total:", len(rows), "| gravou:", mudou or bate)
 
 if __name__ == "__main__":
     if sys.argv[1:] == ["teste"]:
