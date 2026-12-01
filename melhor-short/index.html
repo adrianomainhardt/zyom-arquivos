@@ -201,7 +201,7 @@ details p{margin:6px 4px;line-height:1.4}
 
 <script>
 const API = "https://fapi.binance.com";
-const FEE = 0.08;           // % ida e volta (estimativa)
+const FEE = 0.10;           // % ida e volta (estimativa)
 const MIN_VOL = 50e6;       // volume mínimo em USDT nas 24h
 const MIN_SCORE = 70;       // nota mínima para indicar entrada
 const $ = id => document.getElementById(id);
@@ -593,7 +593,7 @@ placar(); conferir(); vivo();
 
 (function(){ const c = cfg(); if(c.cap) $("cap").value = c.cap; $("mg").value = c.mg; $("lv").value = c.lv; $("mt").value = c.mt; $("no").value = c.no; $("mm").checked = !!c.mm;
   ["cap", "mg", "lv", "mt", "no", "mm"].forEach(id => $(id).addEventListener("change", salvarCfg)); })();
-const VERSAO = "v15 · 01/12/2026";
+const VERSAO = "v16 · 01/12/2026";
 $("versao").textContent = "Versão " + VERSAO;
 
 // ---- Instalação (PWA) ----
