@@ -1,0 +1,2 @@
+Teste de conexão (gratuito): o GitHub tenta alcançar a Binance e grava o resultado em resultados/conectividade.txt.
+Não altera o site. Para rodar de novo, edite este arquivo.

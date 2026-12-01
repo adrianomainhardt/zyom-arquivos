@@ -1,0 +1,51 @@
+name: Diagnostico de conectividade
+
+on:
+  push:
+    paths:
+      - 'jobs/diagnostico/**'
+      - '.github/workflows/diagnostico.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  testar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Testar acesso as fontes de dados
+        run: |
+          mkdir -p resultados
+          out=resultados/conectividade.txt
+          {
+            echo "Gerado em (UTC): $(date -u +%FT%TZ)"
+            echo "IP de saida: $(curl -s -m 10 https://api.ipify.org || echo indisponivel)"
+            echo
+            for u in \
+              "https://fapi.binance.com/fapi/v1/ping" \
+              "https://fapi.binance.com/fapi/v1/klines?symbol=BTCUSDT&interval=4h&limit=3" \
+              "https://api.binance.com/api/v3/ping" \
+              "https://data-api.binance.vision/api/v3/ping" \
+              "https://api.bybit.com/v5/market/time" \
+              "https://data.binance.vision/data/futures/um/monthly/klines/BTCUSDT/4h/BTCUSDT-4h-2026-10.zip" \
+              "https://data.binance.vision/data/futures/um/daily/klines/BTCUSDT/4h/BTCUSDT-4h-2026-11-29.zip" ; do
+              code=$(curl -s -m 25 -L -o /tmp/body -w '%{http_code} %{size_download}B' "$u" || echo "erro-de-rede")
+              echo "$u"
+              echo "  -> $code"
+              echo "  -> $(head -c 160 /tmp/body | tr '\n\r' '  ' | tr -c '[:print:]' '.')"
+            done
+          } > "$out"
+          cat "$out"
+
+      - name: Gravar resultado no repositorio
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add resultados
+          git commit -m "Resultado do diagnostico de conectividade" || exit 0
+          git pull --rebase
+          git push
