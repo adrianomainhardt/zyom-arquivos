@@ -1,0 +1,13 @@
+{
+ "atualizado": "2026-12-01T19:11:39.303698+00:00",
+ "regra": "queda de 15 min >= 5 desvios + volume >= 3x, compra, segura 4h, taxa 0,10%, 10x",
+ "primaria": {
+  "fechadas": 0,
+  "abertas": 0
+ },
+ "todas_z3": {
+  "fechadas": 0,
+  "abertas": 0
+ },
+ "aviso": "TESTE SEM DINHEIRO. Veredito s\u00f3 com 20+ fechadas da primaria."
+}
