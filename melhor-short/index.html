@@ -109,11 +109,52 @@ h2{font-size:1.05rem;margin:0 0 10px;font-weight:700}
   background:var(--glass);-webkit-backdrop-filter:blur(28px) saturate(180%);backdrop-filter:blur(28px) saturate(180%);
   border:1px solid var(--edge);box-shadow:var(--shadow);transition:opacity .25s,transform .25s}
 #toast.on{opacity:1;transform:translate(-50%,0)}
-.lev{display:flex;align-items:center;gap:14px;background:var(--field);border-radius:18px;padding:12px 14px;margin-bottom:14px}
-.lev small{display:block;color:var(--mut);font-size:.75rem}
-.lev b{font-size:1.7rem;font-weight:800;color:var(--yel);letter-spacing:-.03em;line-height:1.1}
-.levtxt{font-size:.82rem;color:var(--mut);line-height:1.35}
-.rk{width:100%;border-collapse:collapse;margin:8px 0;font-size:13px}.rk th,.rk td{padding:4px 6px;text-align:center;border-bottom:1px solid rgba(255,255,255,.1)}.rk th{opacity:.7;font-weight:500}.rk tr.me{background:rgba(252,213,53,.14)}.controls select{background:rgba(255,255,255,.08);color:inherit;border:1px solid rgba(255,255,255,.18);border-radius:12px;padding:10px;font-size:16px}</style>
+.plano{margin:2px 0 16px}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.gv{border-radius:22px;padding:14px 16px;background:var(--field);position:relative;overflow:hidden}
+.gv::after{content:"";position:absolute;inset:auto -30% -60% -30%;height:90%;filter:blur(30px);opacity:.35;pointer-events:none}
+.gv:first-child::after{background:var(--grn)}.gv:last-child::after{background:var(--red)}
+.gv small{display:block;color:var(--mut);font-size:.74rem;position:relative}
+.gv b{display:block;font-size:2rem;font-weight:800;letter-spacing:-.04em;line-height:1.1;font-variant-numeric:tabular-nums;position:relative}
+.gv span{color:var(--mut);font-size:.74rem;position:relative}
+.regua{margin:22px 4px 8px;padding:30px 0 34px}
+.trilho{position:relative;height:10px;border-radius:99px;background:var(--field)}
+.trilho i{position:absolute;top:0;bottom:0;display:block}
+.trilho .z3{background:linear-gradient(90deg,rgba(246,70,93,.75),rgba(246,70,93,.45))}
+.trilho .z2{background:rgba(246,70,93,.22)}
+.trilho .z1{background:linear-gradient(90deg,rgba(14,203,129,.45),rgba(14,203,129,.85))}
+.mk{position:absolute;top:50%;width:0;height:0}
+.mk b{position:absolute;left:-7px;top:-7px;width:14px;height:14px;border-radius:50%;background:var(--bg);border:3px solid var(--tx)}
+.mk.tp b{border-color:var(--grn)}.mk.sl b,.mk.liq b{border-color:var(--red)}.mk.ent b{border-color:var(--yel);background:var(--yel)}
+.mk em{position:absolute;left:0;transform:translateX(-50%);font-style:normal;font-size:.7rem;font-weight:700;white-space:nowrap;text-align:center;line-height:1.15}
+.mk em.up{bottom:14px}.mk em.dn{top:14px}
+.mk em small{display:block;font-weight:600;color:var(--mut);font-size:.66rem}
+.mk.tp em{color:var(--grn)}.mk.sl em,.mk.liq em{color:var(--red)}.mk.ent em{color:var(--yel)}
+.rh{display:flex;align-items:flex-end;justify-content:space-between;gap:10px;margin:6px 2px 8px}
+.rh small{display:block;color:var(--mut);font-size:.74rem}
+.rh b{font-size:1.9rem;font-weight:800;letter-spacing:-.04em;line-height:1.1}
+.rs{color:var(--mut);font-size:.76rem;text-align:right}
+.barras{display:grid;grid-template-columns:repeat(9,1fr);gap:6px;height:112px;align-items:end;margin-bottom:12px}
+.barras button.rb{all:unset;box-sizing:border-box;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:4px;height:100%;
+  border-radius:14px;padding:4px 0;position:relative;-webkit-tap-highlight-color:transparent}
+.rb .v{font-size:.62rem;color:var(--mut);font-variant-numeric:tabular-nums}
+.rb i{display:block;width:62%;max-height:62px;border-radius:8px 8px 4px 4px;background:var(--grn);opacity:.55;transition:opacity .2s,transform .2s}
+.rb.md i{background:var(--yel)}.rb.al i{background:var(--red)}
+.rb .l{font-size:.78rem;font-weight:700;color:var(--mut)}
+.rb.on{background:var(--field);box-shadow:inset 0 0 0 1.5px var(--tx)}
+.rb.on i{opacity:1}.rb.on .l,.rb.on .v{color:var(--tx)}
+.rb:focus-visible{outline:3px solid var(--yel);outline-offset:1px}
+.fatos{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.fatos div{background:var(--field);border-radius:16px;padding:10px 12px}
+.fatos small{display:block;color:var(--mut);font-size:.7rem}.fatos b{font-size:1rem;font-variant-numeric:tabular-nums}
+.dica{font-size:.8rem;color:var(--mut);margin:10px 4px 0}
+details{margin-top:12px;font-size:.84rem;color:var(--mut)}
+details summary{cursor:pointer;font-weight:700;color:var(--tx);list-style:none;padding:6px 4px}
+details summary::after{content:" ›";color:var(--mut)}
+details[open] summary::after{content:" ⌄"}
+details p{margin:6px 4px;line-height:1.4}
+.controls select{width:100%;padding:12px 14px;border:1px solid transparent;border-radius:16px;background:var(--field);color:var(--tx);font:inherit;font-size:1.05rem;font-weight:600;appearance:none}
+</style>
 </head>
 <body>
 <main>
@@ -313,26 +354,56 @@ function pLiq(m, lev, dias){
   return a === b ? t[a] : t[a] + (t[b] - t[a]) * (lev - a) / (b - a);
 }
 const f1 = v => (v < 1 ? v.toFixed(1) : Math.round(v)) + "%";
-function tabelaRisco(m, lev){
-  let h = `<table class="rk"><tr><th>Alavancagem</th><th>7 dias</th><th>14 dias</th><th>30 dias</th></tr>`;
-  [2, 3, 5, 10].concat([2, 3, 5, 10].includes(lev) ? [] : [lev]).sort((x, y) => x - y).forEach(l => {
-    h += `<tr${l === lev ? ' class="me"' : ""}><td><b>${l}x</b></td><td>${f1(pLiq(m, l, 7))}</td><td>${f1(pLiq(m, l, 14))}</td><td>${f1(pLiq(m, l, 30))}</td></tr>`;
-  });
-  return h + `</table>`;
+const u2 = x => x.toFixed(2);
+// Régua de preço: escala comprimida (raiz) para o alvo e a liquidação caberem juntos. Esquerda = preço mais baixo.
+function regua(m, tp, sl, dLiq){
+  const lg = m.side === "long", sg = lg ? 1 : -1;
+  const pts = [
+    { k: "liq", p: -sg * dLiq, t: "Liquidação", up: true },  { k: "sl", p: -sg * sl, t: "SL", up: false },
+    { k: "ent", p: 0, t: "Entrada", up: false },             { k: "tp", p: sg * tp, t: "Alvo", up: true }
+  ].map(o => ({ ...o, x: Math.sign(o.p) * Math.sqrt(Math.abs(o.p)) }));
+  const lo = Math.min(...pts.map(o => o.x)), hi = Math.max(...pts.map(o => o.x)), pad = (hi - lo) * 0.08;
+  const X = v => 4 + (v - lo + pad) / (hi - lo + 2 * pad) * 92, g = k => X(pts.find(o => o.k === k).x);
+  const seg = (from, to, cls) => `<i class="${cls}" style="left:${Math.min(from, to)}%;width:${Math.abs(to - from)}%"></i>`;
+  return `<div class="regua" aria-label="Régua de preço: liquidação, stop, entrada e alvo">
+    <div class="trilho">${seg(g("liq"), g("sl"), "z3")}${seg(g("sl"), g("ent"), "z2")}${seg(g("ent"), g("tp"), "z1")}
+      ${pts.map(o => `<span class="mk ${o.k}" style="left:${X(o.x)}%"><b></b><em class="${o.up ? "up" : "dn"}">${o.t}<small>${o.k === "ent" ? "" : (o.p > 0 ? "+" : "−") + Math.abs(o.p).toFixed(o.k === "tp" ? 1 : 0) + "%"}</small></em></span>`).join("")}
+    </div></div>`;
 }
-function painelCapital(m, lev, tp, sl){
-  const c = cfg(), cap = +($("cap").value) || c.cap, mg = +($("mg").value) || c.mg;
-  if(!(cap > 0)) return `<div class="levtxt"><b>Seu capital:</b> digite o capital em USDT lá em cima para eu calcular a margem, o tamanho da posição, o lucro e a perda desta entrada.</div>`;
-  const margem = cap * mg / 100, pos = margem * lev, dLiq = liqDist(lev);
-  const lucro = pos * (tp - FEE) / 100, perdaSL = Math.min(pos * (sl + FEE) / 100, margem), liquidaAntes = sl >= dLiq;
-  const n = Math.max(1, Math.floor(100 / mg)), u = x => x.toFixed(2);
-  return `<div class="levtxt"><b>Sua entrada com ${u(cap)} USDT:</b>
-    <table class="rk"><tr><td>Margem (${mg}% do capital)</td><td><b>${u(margem)} USDT</b></td></tr>
-    <tr><td>Tamanho da posição (${lev}x)</td><td><b>${u(pos)} USDT</b>${pos < 5 ? ' <span class="r">abaixo do mínimo comum de ~5 USDT por ordem</span>' : ""}</td></tr>
-    <tr><td>Se bater o TP (${tp}%)</td><td><b class="g">+${u(lucro)} USDT</b></td></tr>
-    <tr><td>${liquidaAntes ? "Liquidação vem antes do SL" : "Se bater o SL (" + sl + "%)"}</td><td><b class="r">−${u(liquidaAntes ? margem : perdaSL)} USDT</b></td></tr>
-    <tr><td>Chance de liquidar em 7 / 14 / 30 dias</td><td><b>${f1(pLiq(m, lev, 7))} / ${f1(pLiq(m, lev, 14))} / ${f1(pLiq(m, lev, 30))}</b></td></tr></table>
-    Com margem isolada, o máximo que você perde numa entrada é a margem (${u(margem)} USDT). Mantenha no máximo <b>${n}</b> entrada(s) abertas ao mesmo tempo: as criptos caem juntas, e ${n} liquidações seguidas zeram o capital. Quanto maior a alavancagem, menor deve ser a margem.</div>`;
+function planoHTML(m, lev, tp, sl){
+  const c = cfg(), cap = +($("cap").value) || c.cap, mg = +($("mg").value) || c.mg, lg = m.side === "long";
+  const dLiq = liqDist(lev), liqAntes = sl >= dLiq, tem = cap > 0;
+  const margem = cap * mg / 100, pos = margem * lev, n = Math.max(1, Math.floor(100 / mg));
+  const ganha = tem ? "+" + u2(pos * (tp - FEE) / 100) : "+" + ((tp - FEE) * lev).toFixed(1) + "%";
+  const perde = tem ? "−" + u2(liqAntes ? margem : Math.min(pos * (sl + FEE) / 100, margem)) : "−" + (liqAntes ? 100 : Math.min((sl + FEE) * lev, 100)).toFixed(0) + "%";
+  const un = tem ? "USDT" : "da margem";
+  const chance = d => pLiq(m, lev, d);
+  const barras = [2, 3, 4, 5, 6, 7, 8, 9, 10].map(l => {
+    const v = pLiq(m, l, 14), h = Math.max(6, Math.min(100, v / 60 * 100)), cor = v < 5 ? "ok" : v < 20 ? "md" : "al";
+    return `<button type="button" class="rb ${cor}${l === lev ? " on" : ""}" data-lv="${l}" aria-label="${l}x: ${f1(v)} de chance de liquidar em 14 dias"><span class="v">${f1(v)}</span><i style="height:${h}%"></i><span class="l">${l}x</span></button>`;
+  }).join("");
+  const grupo = GRANDES.includes(m.symbol) ? "moedas grandes" : "outras moedas";
+  return `<div class="plano">
+    <div class="duo">
+      <div class="gv"><small>Se acertar o alvo</small><b class="g">${ganha}</b><span>${un}</span></div>
+      <div class="gv"><small>${liqAntes ? "Se for liquidado" : "Se bater o stop"}</small><b class="r">${perde}</b><span>${un}</span></div>
+    </div>
+    ${regua(m, tp, sl, dLiq)}
+    <div class="rh"><div><small>Chance de liquidar em 14 dias</small><b>${f1(chance(14))}</b></div><div class="rs">${lev}x · 7 dias ${f1(chance(7))} · 30 dias ${f1(chance(30))}</div></div>
+    <div class="barras" role="group" aria-label="Escolha a alavancagem">${barras}</div>
+    <div class="fatos">
+      <div><small>Margem</small><b>${tem ? u2(margem) : "—"}</b></div>
+      <div><small>Posição</small><b>${tem ? u2(pos) : "—"}</b></div>
+      <div><small>Máx. abertas</small><b>${n}</b></div>
+    </div>
+    ${tem ? "" : `<p class="dica">Digite seu capital lá em cima para ver os valores em USDT.</p>`}
+    ${tem && pos < 5 ? `<p class="dica r">Posição abaixo do mínimo comum de ~5 USDT por ordem.</p>` : ""}
+    <details><summary>Entenda o risco</summary>
+      <p>Toque numa barra para trocar a alavancagem. As barras mostram, para ${grupo} em ${lg ? "Long" : "Short"}, em quantas entradas feitas em qualquer momento nos últimos 3 anos o preço teria liquidado a posição em até 14 dias.</p>
+      <p>Com margem isolada, o máximo que você perde numa entrada é a margem. Mantenha no máximo ${n} entrada(s) abertas: as criptos andam juntas e ${n} liquidações seguidas zeram o capital.</p>
+      <p>Se ficar contra, não conte com a volta: depois de 10% contra, só ${lg ? "25%" : "42%"} das posições ${lg ? "Long" : "Short"} terminaram no lucro em 30 dias (média ${lg ? "−9%" : "−13%"}). Adicionar margem baixa a alavancagem real.</p>
+    </details>
+  </div>`;
 }
 const liqDist = lev => Math.max(100 / lev - 0.5, 0);   // distância aproximada até a liquidação (margem isolada)
 
@@ -365,12 +436,7 @@ function mostrar(cands, reg){
         <div><small>TP ${tp}%</small><b class="g">${fmt(alvo)}</b></div>
         <div><small>SL ${sl}%</small><b class="r">${fmt(stop)}</b></div>
       </div>
-      <div class="lev">
-        <div><small>Sua alavancagem</small><b>${lev}x</b></div>
-        <div class="levtxt">Liquidação a cerca de ${liqDist(lev).toFixed(0)}% do preço contra você. Chance histórica de ter sido liquidado (${GRANDES.includes(m.symbol) ? "moedas grandes" : "outras moedas"}, ${lg ? "Long" : "Short"}):${tabelaRisco(m, lev)}
-          Se ficar contra, não conte com a volta: nos 3 anos, depois de 10% contra, só ${lg ? "25%" : "42%"} das posições ${lg ? "Long" : "Short"} terminaram no lucro em 30 dias (média ${lg ? "−9%" : "−13%"}). Adicionar margem baixa a alavancagem real.</div>
-      ${painelCapital(m, lev, tp, sl)}
-      </div>
+      ${planoHTML(m, lev, tp, sl)}
       <div class="chips">${m.motivos.map(x => `<span>${x}</span>`).join("")}</div>
       <div class="actions">
         <a class="btn primary bin" data-sym="${m.symbol}" target="_blank" rel="noopener" href="${link(m.symbol)}">Abrir ${base} na Binance</a>
@@ -396,6 +462,10 @@ function mostrar(cands, reg){
         </a>`; }).join("") + `</section>`;
   }
   $("out").innerHTML = html;
+  window._args = [cands, reg];
+  document.querySelectorAll(".rb").forEach(b => b.addEventListener("click", () => {
+    $("lv").value = b.dataset.lv; salvarCfg(); const y = window.scrollY; mostrar(...window._args); window.scrollTo(0, y);
+  }));
   document.querySelectorAll("a.bin").forEach(a => a.addEventListener("click", e => abrirBinance(e, a.dataset.sym)));
   if($("reg")) $("reg").onclick = () => {
     const a = load(); a.push({ ...window._ultimo, res: null }); save(a);
@@ -461,7 +531,7 @@ placar(); conferir();
 
 (function(){ const c = cfg(); if(c.cap) $("cap").value = c.cap; $("mg").value = c.mg; $("lv").value = c.lv;
   ["cap", "mg", "lv"].forEach(id => $(id).addEventListener("change", salvarCfg)); })();
-const VERSAO = "v11 · 01/12/2026";
+const VERSAO = "v12 · 01/12/2026";
 $("versao").textContent = "Versão " + VERSAO;
 
 // ---- Instalação (PWA) ----
