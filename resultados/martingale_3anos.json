@@ -1,0 +1,535 @@
+{
+ "versao": "martingale v1",
+ "gerado_em": "2026-12-01T19:23:52.437897+00:00",
+ "moedas": 60,
+ "resultados": [
+  {
+   "lado": "long",
+   "niveis": 4,
+   "distancia_dobrar_pct": 1.0,
+   "alvo_pct": 0.5,
+   "ciclos": 65112,
+   "pct_alvo": 98.1693082688291,
+   "pct_liquidada": 0.1766187492320924,
+   "pct_tempo": 1.6540729819388131,
+   "media_pct_capital_por_ciclo": 0.7420129622803536,
+   "ic95": 0.14703200641598324,
+   "mediana_pct": 0.266499999999999,
+   "pior_pct": -100.0,
+   "duracao_media_dias": 0.693863394356391,
+   "por_ano": {
+    "2023": {
+     "liquidada_pct": 0.0,
+     "media_pct": 0.9893994535518863
+    },
+    "2024": {
+     "liquidada_pct": 0.16393442622950818,
+     "media_pct": 0.7984266848815773
+    },
+    "2025": {
+     "liquidada_pct": 0.14302851342622497,
+     "media_pct": 0.7873935898618678
+    },
+    "2026": {
+     "liquidada_pct": 0.2693905039847345,
+     "media_pct": 0.5664680285853032
+    }
+   }
+  },
+  {
+   "lado": "long",
+   "niveis": 4,
+   "distancia_dobrar_pct": 1.0,
+   "alvo_pct": 1.0,
+   "ciclos": 65112,
+   "pct_alvo": 97.84525125936847,
+   "pct_liquidada": 0.49606831306057253,
+   "pct_tempo": 1.6586804275709546,
+   "media_pct_capital_por_ciclo": 2.0887504165224913,
+   "ic95": 0.20250626770855193,
+   "mediana_pct": 1.7989999999999935,
+   "pior_pct": -100.0,
+   "duracao_media_dias": 0.8190220952614982,
+   "por_ano": {
+    "2023": {
+     "liquidada_pct": 0.0546448087431694,
+     "media_pct": 2.504260655737707
+    },
+    "2024": {
+     "liquidada_pct": 0.5100182149362478,
+     "media_pct": 2.170297117736342
+    },
+    "2025": {
+     "liquidada_pct": 0.4429270093199225,
+     "media_pct": 2.1262939774230283
+    },
+    "2026": {
+     "liquidada_pct": 0.6341901447973959,
+     "media_pct": 1.8572287994418926
+    }
+   }
+  },
+  {
+   "lado": "long",
+   "niveis": 4,
+   "distancia_dobrar_pct": 2.0,
+   "alvo_pct": 0.5,
+   "ciclos": 65112,
+   "pct_alvo": 98.22613343162551,
+   "pct_liquidada": 0.11672195601425236,
+   "pct_tempo": 1.657144612360241,
+   "media_pct_capital_por_ciclo": 0.39968547406021937,
+   "ic95": 0.08464218757653169,
+   "mediana_pct": 0.2664999999999948,
+   "pior_pct": -100.0,
+   "duracao_media_dias": 0.7484897817094648,
+   "por_ano": {
+    "2023": {
+     "liquidada_pct": 0.0,
+     "media_pct": 0.4948453551912439
+    },
+    "2024": {
+     "liquidada_pct": 0.10473588342440802,
+     "media_pct": 0.4295360905066457
+    },
+    "2025": {
+     "liquidada_pct": 0.05997969917873951,
+     "media_pct": 0.4717457186559937
+    },
+    "2026": {
+     "liquidada_pct": 0.22449208665394543,
+     "media_pct": 0.2556940921165733
+    }
+   }
+  },
+  {
+   "lado": "long",
+   "niveis": 4,
+   "distancia_dobrar_pct": 2.0,
+   "alvo_pct": 1.0,
+   "ciclos": 65112,
+   "pct_alvo": 98.0372281607077,
+   "pct_liquidada": 0.30101978129991397,
+   "pct_tempo": 1.6617520579923823,
+   "media_pct_capital_por_ciclo": 1.1510170439529364,
+   "ic95": 0.11088832687024143,
+   "mediana_pct": 0.5996666666666703,
+   "pior_pct": -100.0,
+   "duracao_media_dias": 0.8957719007249048,
+   "por_ano": {
+    "2023": {
+     "liquidada_pct": 0.0273224043715847,
+     "media_pct": 1.2999725865209482
+    },
+    "2024": {
+     "liquidada_pct": 0.3551912568306011,
+     "media_pct": 1.1306442113324051
+    },
+    "2025": {
+     "liquidada_pct": 0.23530497370120884,
+     "media_pct": 1.249552637852589
+    },
+    "2026": {
+     "liquidada_pct": 0.37041194297901,
+     "media_pct": 1.0256690619328939
+    }
+   }
+  },
+  {
+   "lado": "long",
+   "niveis": 6,
+   "distancia_dobrar_pct": 1.0,
+   "alvo_pct": 0.5,
+   "ciclos": 65112,
+   "pct_alvo": 98.24302739894335,
+   "pct_liquidada": 0.10289961911782773,
+   "pct_tempo": 1.6540729819388131,
+   "media_pct_capital_por_ciclo": 0.20962477840379695,
+   "ic95": 0.09628956529510022,
+   "mediana_pct": 0.06345238095238075,
+   "pior_pct": -100.0,
+   "duracao_media_dias": 0.6926065855756236,
+   "por_ano": {
+    "2023": {
+     "liquidada_pct": 0.0,
+     "media_pct": 0.30436338797813417
+    },
+    "2024": {
+     "liquidada_pct": 0.09562841530054644,
+     "media_pct": 0.22236452099053702
+    },
+    "2025": {
+     "liquidada_pct": 0.050752053151241115,
+     "media_pct": 0.29461367654316806
+    },
+    "2026": {
+     "liquidada_pct": 0.1964305758222023,
+     "media_pct": 0.07108187591644613
+    }
+   }
+  },
+  {
+   "lado": "long",
+   "niveis": 6,
+   "distancia_dobrar_pct": 1.0,
+   "alvo_pct": 1.0,
+   "ciclos": 65112,
+   "pct_alvo": 98.19848875783266,
+   "pct_liquidada": 0.14590244501781544,
+   "pct_tempo": 1.655608797149527,
+   "media_pct_capital_por_ciclo": 0.7804723315551512,
+   "ic95": 0.11066405209170731,
+   "mediana_pct": 0.42833333333333196,
+   "pior_pct": -100.0,
+   "duracao_media_dias": 0.7951324896588443,
+   "por_ano": {
+    "2023": {
+     "liquidada_pct": 0.0,
+     "media_pct": 0.8139113539769287
+    },
+    "2024": {
+     "liquidada_pct": 0.1320582877959927,
+     "media_pct": 0.8183127009351742
+    },
+    "2025": {
+     "liquidada_pct": 0.08304881424748548,
+     "media_pct": 0.8833553954632215
+    },
+    "2026": {
+     "liquidada_pct": 0.2693905039847345,
+     "media_pct": 0.601818786780624
+    }
+   }
+  },
+  {
+   "lado": "long",
+   "niveis": 6,
+   "distancia_dobrar_pct": 2.0,
+   "alvo_pct": 0.5,
+   "ciclos": 65112,
+   "pct_alvo": 98.31213908342549,
+   "pct_liquidada": 0.03225211942499079,
+   "pct_tempo": 1.655608797149527,
+   "media_pct_capital_por_ciclo": 0.10425474215667455,
+   "ic95": 0.028533861723725965,
+   "mediana_pct": 0.06345238095237973,
+   "pior_pct": -100.0,
+   "duracao_media_dias": 0.747040996027358,
+   "por_ano": {
+    "2023": {
+     "liquidada_pct": 0.0,
+     "media_pct": 0.11948464741087379
+    },
+    "2024": {
+     "liquidada_pct": 0.01366120218579235,
+     "media_pct": 0.12784974303928845
+    },
+    "2025": {
+     "liquidada_pct": 0.01845529205499677,
+     "media_pct": 0.12357727501186375
+    },
+    "2026": {
+     "liquidada_pct": 0.07857223032888092,
+     "media_pct": 0.04854230250486508
+    }
+   }
+  },
+  {
+   "lado": "long",
+   "niveis": 6,
+   "distancia_dobrar_pct": 2.0,
+   "alvo_pct": 1.0,
+   "ciclos": 65112,
+   "pct_alvo": 98.2706720727362,
+   "pct_liquidada": 0.07064749969283696,
+   "pct_tempo": 1.6586804275709546,
+   "media_pct_capital_por_ciclo": 0.32638340936334875,
+   "ic95": 0.04115432689669186,
+   "mediana_pct": 0.14277777777777864,
+   "pior_pct": -100.0,
+   "duracao_media_dias": 0.8895390506614245,
+   "por_ano": {
+    "2023": {
+     "liquidada_pct": 0.0273224043715847,
+     "media_pct": 0.2968143594414089
+    },
+    "2024": {
+     "liquidada_pct": 0.08196721311475409,
+     "media_pct": 0.3278102104837082
+    },
+    "2025": {
+     "liquidada_pct": 0.03691058410999354,
+     "media_pct": 0.3729435993768082
+    },
+    "2026": {
+     "liquidada_pct": 0.1066337411606241,
+     "media_pct": 0.2740624200132245
+    }
+   }
+  },
+  {
+   "lado": "short",
+   "niveis": 4,
+   "distancia_dobrar_pct": 1.0,
+   "alvo_pct": 0.5,
+   "ciclos": 65112,
+   "pct_alvo": 98.08637424745055,
+   "pct_liquidada": 0.2580169553999263,
+   "pct_tempo": 1.655608797149527,
+   "media_pct_capital_por_ciclo": 0.6646857913777794,
+   "ic95": 0.058574956940454975,
+   "mediana_pct": 0.26683333333333886,
+   "pior_pct": -100.0,
+   "duracao_media_dias": 0.6986858541180325,
+   "por_ano": {
+    "2023": {
+     "liquidada_pct": 0.3825136612021858,
+     "media_pct": 0.6641145719489991
+    },
+    "2024": {
+     "liquidada_pct": 0.24590163934426232,
+     "media_pct": 0.7659507741347918
+    },
+    "2025": {
+     "liquidada_pct": 0.2676017347974532,
+     "media_pct": 0.6406561855987215
+    },
+    "2026": {
+     "liquidada_pct": 0.23571669098664275,
+     "media_pct": 0.5692277892125895
+    }
+   }
+  },
+  {
+   "lado": "short",
+   "niveis": 4,
+   "distancia_dobrar_pct": 1.0,
+   "alvo_pct": 1.0,
+   "ciclos": 65112,
+   "pct_alvo": 97.70702789040423,
+   "pct_liquidada": 0.6250767907605357,
+   "pct_tempo": 1.667895318835238,
+   "media_pct_capital_por_ciclo": 1.9152177957559886,
+   "ic95": 0.14494588810308529,
+   "mediana_pct": 1.8009999999999915,
+   "pior_pct": -100.0,
+   "duracao_media_dias": 0.834195949543351,
+   "por_ano": {
+    "2023": {
+     "liquidada_pct": 0.7103825136612022,
+     "media_pct": 2.121353734061934
+    },
+    "2024": {
+     "liquidada_pct": 0.6284153005464481,
+     "media_pct": 2.0809383722105825
+    },
+    "2025": {
+     "liquidada_pct": 0.6274799298698902,
+     "media_pct": 1.8638306573159875
+    },
+    "2026": {
+     "liquidada_pct": 0.6005163317993041,
+     "media_pct": 1.7311389679080784
+    }
+   }
+  },
+  {
+   "lado": "short",
+   "niveis": 4,
+   "distancia_dobrar_pct": 2.0,
+   "alvo_pct": 0.5,
+   "ciclos": 65112,
+   "pct_alvo": 98.19080968177909,
+   "pct_liquidada": 0.15358152107138467,
+   "pct_tempo": 1.655608797149527,
+   "media_pct_capital_por_ciclo": 0.3668047177867008,
+   "ic95": 0.03817912315087024,
+   "mediana_pct": 0.26683333333333537,
+   "pior_pct": -100.0,
+   "duracao_media_dias": 0.754046873080231,
+   "por_ano": {
+    "2023": {
+     "liquidada_pct": 0.1912568306010929,
+     "media_pct": 0.38374713114754155
+    },
+    "2024": {
+     "liquidada_pct": 0.12295081967213116,
+     "media_pct": 0.44273341681845835
+    },
+    "2025": {
+     "liquidada_pct": 0.19839438959121528,
+     "media_pct": 0.3108446525791275
+    },
+    "2026": {
+     "liquidada_pct": 0.12908294982601864,
+     "media_pct": 0.3378157734422666
+    }
+   }
+  },
+  {
+   "lado": "short",
+   "niveis": 4,
+   "distancia_dobrar_pct": 2.0,
+   "alvo_pct": 1.0,
+   "ciclos": 65112,
+   "pct_alvo": 97.94200761764344,
+   "pct_liquidada": 0.3870254330998894,
+   "pct_tempo": 1.6709669492566654,
+   "media_pct_capital_por_ciclo": 1.0331554937524374,
+   "ic95": 0.10028844288557491,
+   "mediana_pct": 0.6003333333333366,
+   "pior_pct": -100.0,
+   "duracao_media_dias": 0.9143987795388459,
+   "por_ano": {
+    "2023": {
+     "liquidada_pct": 0.3825136612021858,
+     "media_pct": 1.2111581056466316
+    },
+    "2024": {
+     "liquidada_pct": 0.41438979963570133,
+     "media_pct": 1.098342434328044
+    },
+    "2025": {
+     "liquidada_pct": 0.4429270093199225,
+     "media_pct": 0.9327927039662393
+    },
+    "2026": {
+     "liquidada_pct": 0.2862274104837804,
+     "media_pct": 1.0383338713062018
+    }
+   }
+  },
+  {
+   "lado": "short",
+   "niveis": 6,
+   "distancia_dobrar_pct": 1.0,
+   "alvo_pct": 0.5,
+   "ciclos": 65112,
+   "pct_alvo": 98.21845435557194,
+   "pct_liquidada": 0.12593684727853546,
+   "pct_tempo": 1.655608797149527,
+   "media_pct_capital_por_ciclo": 0.19762721936013267,
+   "ic95": 0.03281594159794224,
+   "mediana_pct": 0.06353174603174737,
+   "pior_pct": -100.0,
+   "duracao_media_dias": 0.6957012532252119,
+   "por_ano": {
+    "2023": {
+     "liquidada_pct": 0.1912568306010929,
+     "media_pct": 0.19113137522768706
+    },
+    "2024": {
+     "liquidada_pct": 0.1092896174863388,
+     "media_pct": 0.27046011145806265
+    },
+    "2025": {
+     "liquidada_pct": 0.15686998246747255,
+     "media_pct": 0.14570112716428604
+    },
+    "2026": {
+     "liquidada_pct": 0.09540913682792682,
+     "media_pct": 0.17236122998461287
+    }
+   }
+  },
+  {
+   "lado": "short",
+   "niveis": 6,
+   "distancia_dobrar_pct": 1.0,
+   "alvo_pct": 1.0,
+   "ciclos": 65112,
+   "pct_alvo": 98.14627104066838,
+   "pct_liquidada": 0.19658434697137242,
+   "pct_tempo": 1.657144612360241,
+   "media_pct_capital_por_ciclo": 0.7476281979477607,
+   "ic95": 0.0639339621179216,
+   "mediana_pct": 0.4288095238095219,
+   "pior_pct": -100.0,
+   "duracao_media_dias": 0.8095230781832331,
+   "por_ano": {
+    "2023": {
+     "liquidada_pct": 0.2185792349726776,
+     "media_pct": 0.8735962789487391
+    },
+    "2024": {
+     "liquidada_pct": 0.20947176684881605,
+     "media_pct": 0.8418535866076859
+    },
+    "2025": {
+     "liquidada_pct": 0.23991879671495803,
+     "media_pct": 0.6562699840786498
+    },
+    "2026": {
+     "liquidada_pct": 0.12347064765967,
+     "media_pct": 0.7167529715454466
+    }
+   }
+  },
+  {
+   "lado": "short",
+   "niveis": 6,
+   "distancia_dobrar_pct": 2.0,
+   "alvo_pct": 0.5,
+   "ciclos": 65112,
+   "pct_alvo": 98.27527951836835,
+   "pct_liquidada": 0.07064749969283696,
+   "pct_tempo": 1.6540729819388131,
+   "media_pct_capital_por_ciclo": 0.07270865573263759,
+   "ic95": 0.02345864310927707,
+   "mediana_pct": 0.06353174603174652,
+   "pior_pct": -100.0,
+   "duracao_media_dias": 0.7517098742679281,
+   "por_ano": {
+    "2023": {
+     "liquidada_pct": 0.0546448087431694,
+     "media_pct": 0.10689246682279484
+    },
+    "2024": {
+     "liquidada_pct": 0.04553734061930783,
+     "media_pct": 0.1090565747246076
+    },
+    "2025": {
+     "liquidada_pct": 0.09227646027498385,
+     "media_pct": 0.049164259056641756
+    },
+    "2026": {
+     "liquidada_pct": 0.07857223032888092,
+     "media_pct": 0.04952918575294836
+    }
+   }
+  },
+  {
+   "lado": "short",
+   "niveis": 6,
+   "distancia_dobrar_pct": 2.0,
+   "alvo_pct": 1.0,
+   "ciclos": 65112,
+   "pct_alvo": 98.20923946430766,
+   "pct_liquidada": 0.13208010812139084,
+   "pct_tempo": 1.6586804275709546,
+   "media_pct_capital_por_ciclo": 0.2792786722198036,
+   "ic95": 0.038452456169368036,
+   "mediana_pct": 0.14293650793650872,
+   "pior_pct": -100.0,
+   "duracao_media_dias": 0.9036685505999918,
+   "por_ano": {
+    "2023": {
+     "liquidada_pct": 0.1366120218579235,
+     "media_pct": 0.32996242085176564
+    },
+    "2024": {
+     "liquidada_pct": 0.09562841530054644,
+     "media_pct": 0.3428435125208487
+    },
+    "2025": {
+     "liquidada_pct": 0.16609762849497095,
+     "media_pct": 0.23220730053271388
+    },
+    "2026": {
+     "liquidada_pct": 0.13469525199236726,
+     "media_pct": 0.2477845930269678
+    }
+   }
+  }
+ ]
+}

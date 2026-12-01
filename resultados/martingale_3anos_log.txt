@@ -1,0 +1,16 @@
+long N 4 dobra 1.0 alvo 0.5 | alvo% 98.2 liquidada% 0.18 tempo% 1.7 | media/ciclo 0.742 ± 0.147 mediana 0.266 pior -100.0 dur(d) 0.7
+long N 4 dobra 1.0 alvo 1.0 | alvo% 97.8 liquidada% 0.5 tempo% 1.7 | media/ciclo 2.089 ± 0.203 mediana 1.799 pior -100.0 dur(d) 0.8
+long N 4 dobra 2.0 alvo 0.5 | alvo% 98.2 liquidada% 0.12 tempo% 1.7 | media/ciclo 0.4 ± 0.085 mediana 0.266 pior -100.0 dur(d) 0.7
+long N 4 dobra 2.0 alvo 1.0 | alvo% 98.0 liquidada% 0.3 tempo% 1.7 | media/ciclo 1.151 ± 0.111 mediana 0.6 pior -100.0 dur(d) 0.9
+long N 6 dobra 1.0 alvo 0.5 | alvo% 98.2 liquidada% 0.1 tempo% 1.7 | media/ciclo 0.21 ± 0.096 mediana 0.063 pior -100.0 dur(d) 0.7
+long N 6 dobra 1.0 alvo 1.0 | alvo% 98.2 liquidada% 0.15 tempo% 1.7 | media/ciclo 0.78 ± 0.111 mediana 0.428 pior -100.0 dur(d) 0.8
+long N 6 dobra 2.0 alvo 0.5 | alvo% 98.3 liquidada% 0.03 tempo% 1.7 | media/ciclo 0.104 ± 0.029 mediana 0.063 pior -100.0 dur(d) 0.7
+long N 6 dobra 2.0 alvo 1.0 | alvo% 98.3 liquidada% 0.07 tempo% 1.7 | media/ciclo 0.326 ± 0.041 mediana 0.143 pior -100.0 dur(d) 0.9
+short N 4 dobra 1.0 alvo 0.5 | alvo% 98.1 liquidada% 0.26 tempo% 1.7 | media/ciclo 0.665 ± 0.059 mediana 0.267 pior -100.0 dur(d) 0.7
+short N 4 dobra 1.0 alvo 1.0 | alvo% 97.7 liquidada% 0.63 tempo% 1.7 | media/ciclo 1.915 ± 0.145 mediana 1.801 pior -100.0 dur(d) 0.8
+short N 4 dobra 2.0 alvo 0.5 | alvo% 98.2 liquidada% 0.15 tempo% 1.7 | media/ciclo 0.367 ± 0.038 mediana 0.267 pior -100.0 dur(d) 0.8
+short N 4 dobra 2.0 alvo 1.0 | alvo% 97.9 liquidada% 0.39 tempo% 1.7 | media/ciclo 1.033 ± 0.1 mediana 0.6 pior -100.0 dur(d) 0.9
+short N 6 dobra 1.0 alvo 0.5 | alvo% 98.2 liquidada% 0.13 tempo% 1.7 | media/ciclo 0.198 ± 0.033 mediana 0.064 pior -100.0 dur(d) 0.7
+short N 6 dobra 1.0 alvo 1.0 | alvo% 98.1 liquidada% 0.2 tempo% 1.7 | media/ciclo 0.748 ± 0.064 mediana 0.429 pior -100.0 dur(d) 0.8
+short N 6 dobra 2.0 alvo 0.5 | alvo% 98.3 liquidada% 0.07 tempo% 1.7 | media/ciclo 0.073 ± 0.023 mediana 0.064 pior -100.0 dur(d) 0.8
+short N 6 dobra 2.0 alvo 1.0 | alvo% 98.2 liquidada% 0.13 tempo% 1.7 | media/ciclo 0.279 ± 0.038 mediana 0.143 pior -100.0 dur(d) 0.9
