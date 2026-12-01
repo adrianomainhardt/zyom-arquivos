@@ -278,6 +278,15 @@ async function regimeBTC(){
 }
 
 // Analisa uma moeda usando só velas de 5 min já fechadas. Devolve até 2 candidatas (short e/ou long)
+function kdj(h, l, c, n = 9){
+  let K = 50, D = 50, J = 50, pK = 50, pD = 50;
+  for(let i = 0; i < c.length; i++){
+    const a = Math.max(0, i - n + 1), hh = Math.max(...h.slice(a, i + 1)), ll = Math.min(...l.slice(a, i + 1));
+    const rsv = hh === ll ? 50 : (c[i] - ll) / (hh - ll) * 100;
+    pK = K; pD = D; K = 2 / 3 * K + rsv / 3; D = 2 / 3 * D + K / 3; J = 3 * K - 2 * D;
+  }
+  return { K, D, J, pK, pD };
+}
 async function analisar(t){
   const [k, k1] = await Promise.all([get(`/fapi/v1/klines?symbol=${t.symbol}&interval=5m&limit=96`),
                                     get(`/fapi/v1/klines?symbol=${t.symbol}&interval=1h&limit=40`)]);
@@ -285,7 +294,7 @@ async function analisar(t){
   const o = f.map(x => +x[1]), h = f.map(x => +x[2]), l = f.map(x => +x[3]), c = f.map(x => +x[4]), v = f.map(x => +x[7]);
   const n = c.length, last = c[n-1];
   const e9 = ema(c, 9)[n-1], e21 = ema(c, 21)[n-1], e50 = ema(c, 50)[n-1];
-  const R = rsi(c);
+  const R = rsi(c), KD = kdj(h, l, c);
   const mom = (last / c[n-4] - 1) * 100;                       // últimos 15 min
   const vMed = v.slice(n-21, n-1).reduce((a, b) => a + b, 0) / 20;
   const hi6 = Math.max(...h.slice(n-7, n-1)), lo6 = Math.min(...l.slice(n-7, n-1));
@@ -305,6 +314,7 @@ async function analisar(t){
     if(c[n-1] < o[n-1] && v[n-1] > vMed){ s += 10; m.push("volume acima da média na queda"); }
     if(cai1h) m.push("tendência de 1h também é de baixa");
     if(R >= 35 && R <= 55){ s += 10; m.push(`RSI ${R.toFixed(0)}, com espaço para cair`); }
+    if(KD.K < KD.D && KD.K > 20){ s += 10; m.push(`KDJ virado para baixo (K ${KD.K.toFixed(0)}, D ${KD.D.toFixed(0)}, J ${KD.J.toFixed(0)})`); }
     out.push({ ...base, side: "short", score: Math.min(100, Math.round(s)), motivos: m });
   }
   // LONG: espelho
@@ -317,6 +327,7 @@ async function analisar(t){
     if(c[n-1] > o[n-1] && v[n-1] > vMed){ s += 10; m.push("volume acima da média na alta"); }
     if(sobe1h) m.push("tendência de 1h também é de alta");
     if(R >= 45 && R <= 65){ s += 10; m.push(`RSI ${R.toFixed(0)}, com espaço para subir`); }
+    if(KD.K > KD.D && KD.K < 80){ s += 10; m.push(`KDJ virado para cima (K ${KD.K.toFixed(0)}, D ${KD.D.toFixed(0)}, J ${KD.J.toFixed(0)})`); }
     out.push({ ...base, side: "long", score: Math.min(100, Math.round(s)), motivos: m });
   }
   return out;
@@ -625,7 +636,7 @@ placar(); conferir(); vivo();
 
 (function(){ const c = cfg(); if(c.cap) $("cap").value = c.cap; $("mg").value = c.mg; $("lv").value = c.lv; $("mt").value = c.mt; $("no").value = c.no; $("mm").checked = !!c.mm;
   ["cap", "mg", "lv", "mt", "no", "mm"].forEach(id => $(id).addEventListener("change", salvarCfg)); })();
-const VERSAO = "v18 · 01/12/2026";
+const VERSAO = "v19 · 01/12/2026";
 $("versao").textContent = "Versão " + VERSAO;
 
 // ---- Instalação (PWA) ----
