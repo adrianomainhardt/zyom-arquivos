@@ -1,0 +1,40 @@
+/home/runner/work/zyom-arquivos/zyom-arquivos/jobs/confirmacao3anos/confirmacao.py:112: DeprecationWarning: datetime.datetime.utcfromtimestamp() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.fromtimestamp(timestamp, datetime.UTC).
+  periodo=dict(ini=dt.datetime.utcfromtimestamp(t0 / 1000).isoformat(), fim=dt.datetime.utcfromtimestamp(tEnd / 1000).isoformat()))
+/home/runner/work/zyom-arquivos/zyom-arquivos/jobs/confirmacao3anos/confirmacao.py:124: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  res.update(versao="confirmacao 3 anos v1", gerado_em=dt.datetime.utcnow().isoformat(), regra_primaria=dict(janela_dias=14, segura_h=24, longs=8, shorts=8),
+moedas com dados: 60
+{
+ "janela_dias": 14,
+ "segura_h": 24,
+ "primaria": true,
+ "n_independente": 1065,
+ "bruto_pct": 0.10612012744498313,
+ "ic95_pct": 0.08177677777424788,
+ "liquido_pct": [
+  0.026120127444983127,
+  -0.053879872555016875,
+  -0.13387987255501688
+ ],
+ "tercos_bruto_pct": [
+  0.06811713749701893,
+  0.18643564635541834,
+  0.060740571092175615
+ ],
+ "por_regime_btc": {
+  "subindo": {
+   "n": 319,
+   "media_bruta_pct": 0.2361837592039707
+  },
+  "lateral": {
+   "n": 521,
+   "media_bruta_pct": 0.12124289412218318
+  },
+  "caindo": {
+   "n": 225,
+   "media_bruta_pct": -0.11301773388330419
+  }
+ },
+ "veredito_so_taxa": "Inconclusivo",
+ "veredito_deslizamento_leve": "Inconclusivo"
+}
+placebo {'n': 6388, 'bruto_pct': 0.011050861153867145, 'ic95_pct': 0.049624063594496746}
