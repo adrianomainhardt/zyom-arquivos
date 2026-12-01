@@ -1,0 +1,16 @@
+long N 4 dobra 1.0 alvo 0.5 | quebraram% 100.0 | capital final mediana 0.0 media 0.0 p25 0.0 max 0.0 | quebras/ano {2024: 5, 2023: 55}
+long N 4 dobra 1.0 alvo 1.0 | quebraram% 100.0 | capital final mediana 0.0 media 0.0 p25 0.0 max 0.0 | quebras/ano {2024: 6, 2023: 54}
+long N 4 dobra 2.0 alvo 0.5 | quebraram% 100.0 | capital final mediana 0.0 media 0.0 p25 0.0 max 0.0 | quebras/ano {2024: 15, 2023: 45}
+long N 4 dobra 2.0 alvo 1.0 | quebraram% 100.0 | capital final mediana 0.0 media 0.0 p25 0.0 max 0.0 | quebras/ano {2024: 17, 2023: 43}
+long N 6 dobra 1.0 alvo 0.5 | quebraram% 100.0 | capital final mediana 0.0 media 0.0 p25 0.0 max 0.0 | quebras/ano {2024: 13, 2023: 47}
+long N 6 dobra 1.0 alvo 1.0 | quebraram% 100.0 | capital final mediana 0.0 media 0.0 p25 0.0 max 0.0 | quebras/ano {2024: 13, 2023: 47}
+long N 6 dobra 2.0 alvo 0.5 | quebraram% 100.0 | capital final mediana 0.0 media 0.0 p25 0.0 max 0.0 | quebras/ano {2025: 1, 2024: 37, 2023: 22}
+long N 6 dobra 2.0 alvo 1.0 | quebraram% 100.0 | capital final mediana 0.0 media 0.0 p25 0.0 max 0.0 | quebras/ano {2024: 35, 2023: 25}
+short N 4 dobra 1.0 alvo 0.5 | quebraram% 100.0 | capital final mediana 0.0 media 0.0 p25 0.0 max 0.0 | quebras/ano {2023: 58, 2024: 2}
+short N 4 dobra 1.0 alvo 1.0 | quebraram% 100.0 | capital final mediana 0.0 media 0.0 p25 0.0 max 0.0 | quebras/ano {2023: 59, 2024: 1}
+short N 4 dobra 2.0 alvo 0.5 | quebraram% 100.0 | capital final mediana 0.0 media 0.0 p25 0.0 max 0.0 | quebras/ano {2023: 54, 2024: 6}
+short N 4 dobra 2.0 alvo 1.0 | quebraram% 100.0 | capital final mediana 0.0 media 0.0 p25 0.0 max 0.0 | quebras/ano {2023: 56, 2024: 4}
+short N 6 dobra 1.0 alvo 0.5 | quebraram% 100.0 | capital final mediana 0.0 media 0.0 p25 0.0 max 0.0 | quebras/ano {2023: 51, 2024: 9}
+short N 6 dobra 1.0 alvo 1.0 | quebraram% 100.0 | capital final mediana 0.0 media 0.0 p25 0.0 max 0.0 | quebras/ano {2023: 53, 2024: 7}
+short N 6 dobra 2.0 alvo 0.5 | quebraram% 100.0 | capital final mediana 0.0 media 0.0 p25 0.0 max 0.0 | quebras/ano {2023: 39, 2024: 21}
+short N 6 dobra 2.0 alvo 1.0 | quebraram% 100.0 | capital final mediana 0.0 media 0.0 p25 0.0 max 0.0 | quebras/ano {2023: 42, 2024: 18}

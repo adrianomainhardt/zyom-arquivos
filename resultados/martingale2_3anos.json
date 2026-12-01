@@ -1,0 +1,280 @@
+{
+ "versao": "martingale v2 (conservador, sequencial, com derrapagem)",
+ "gerado_em": "2026-12-01T19:25:53.797303+00:00",
+ "moedas": 60,
+ "resultados": [
+  {
+   "lado": "long",
+   "niveis": 4,
+   "distancia_dobrar_pct": 1.0,
+   "alvo_pct": 0.5,
+   "moedas": 60,
+   "quebraram_pct": 100.0,
+   "quebras_por_ano": {
+    "2024": 5,
+    "2023": 55
+   },
+   "capital_final_mediana": 0.0,
+   "capital_final_media": 0.0,
+   "capital_final_p25": 0.0,
+   "capital_final_max": 0.0,
+   "ciclos": 2119
+  },
+  {
+   "lado": "long",
+   "niveis": 4,
+   "distancia_dobrar_pct": 1.0,
+   "alvo_pct": 1.0,
+   "moedas": 60,
+   "quebraram_pct": 100.0,
+   "quebras_por_ano": {
+    "2024": 6,
+    "2023": 54
+   },
+   "capital_final_mediana": 0.0,
+   "capital_final_media": 0.0,
+   "capital_final_p25": 0.0,
+   "capital_final_max": 0.0,
+   "ciclos": 1874
+  },
+  {
+   "lado": "long",
+   "niveis": 4,
+   "distancia_dobrar_pct": 2.0,
+   "alvo_pct": 0.5,
+   "moedas": 60,
+   "quebraram_pct": 100.0,
+   "quebras_por_ano": {
+    "2024": 15,
+    "2023": 45
+   },
+   "capital_final_mediana": 0.0,
+   "capital_final_media": 0.0,
+   "capital_final_p25": 0.0,
+   "capital_final_max": 0.0,
+   "ciclos": 3604
+  },
+  {
+   "lado": "long",
+   "niveis": 4,
+   "distancia_dobrar_pct": 2.0,
+   "alvo_pct": 1.0,
+   "moedas": 60,
+   "quebraram_pct": 100.0,
+   "quebras_por_ano": {
+    "2024": 17,
+    "2023": 43
+   },
+   "capital_final_mediana": 0.0,
+   "capital_final_media": 0.0,
+   "capital_final_p25": 0.0,
+   "capital_final_max": 0.0,
+   "ciclos": 3201
+  },
+  {
+   "lado": "long",
+   "niveis": 6,
+   "distancia_dobrar_pct": 1.0,
+   "alvo_pct": 0.5,
+   "moedas": 60,
+   "quebraram_pct": 100.0,
+   "quebras_por_ano": {
+    "2024": 13,
+    "2023": 47
+   },
+   "capital_final_mediana": 0.0,
+   "capital_final_media": 0.0,
+   "capital_final_p25": 0.0,
+   "capital_final_max": 0.0,
+   "ciclos": 3250
+  },
+  {
+   "lado": "long",
+   "niveis": 6,
+   "distancia_dobrar_pct": 1.0,
+   "alvo_pct": 1.0,
+   "moedas": 60,
+   "quebraram_pct": 100.0,
+   "quebras_por_ano": {
+    "2024": 13,
+    "2023": 47
+   },
+   "capital_final_mediana": 0.0,
+   "capital_final_media": 0.0,
+   "capital_final_p25": 0.0,
+   "capital_final_max": 0.0,
+   "ciclos": 2788
+  },
+  {
+   "lado": "long",
+   "niveis": 6,
+   "distancia_dobrar_pct": 2.0,
+   "alvo_pct": 0.5,
+   "moedas": 60,
+   "quebraram_pct": 100.0,
+   "quebras_por_ano": {
+    "2025": 1,
+    "2024": 37,
+    "2023": 22
+   },
+   "capital_final_mediana": 0.0,
+   "capital_final_media": 0.0,
+   "capital_final_p25": 0.0,
+   "capital_final_max": 0.0,
+   "ciclos": 7863
+  },
+  {
+   "lado": "long",
+   "niveis": 6,
+   "distancia_dobrar_pct": 2.0,
+   "alvo_pct": 1.0,
+   "moedas": 60,
+   "quebraram_pct": 100.0,
+   "quebras_por_ano": {
+    "2024": 35,
+    "2023": 25
+   },
+   "capital_final_mediana": 0.0,
+   "capital_final_media": 0.0,
+   "capital_final_p25": 0.0,
+   "capital_final_max": 0.0,
+   "ciclos": 5952
+  },
+  {
+   "lado": "short",
+   "niveis": 4,
+   "distancia_dobrar_pct": 1.0,
+   "alvo_pct": 0.5,
+   "moedas": 60,
+   "quebraram_pct": 100.0,
+   "quebras_por_ano": {
+    "2023": 58,
+    "2024": 2
+   },
+   "capital_final_mediana": 0.0,
+   "capital_final_media": 0.0,
+   "capital_final_p25": 0.0,
+   "capital_final_max": 0.0,
+   "ciclos": 1139
+  },
+  {
+   "lado": "short",
+   "niveis": 4,
+   "distancia_dobrar_pct": 1.0,
+   "alvo_pct": 1.0,
+   "moedas": 60,
+   "quebraram_pct": 100.0,
+   "quebras_por_ano": {
+    "2023": 59,
+    "2024": 1
+   },
+   "capital_final_mediana": 0.0,
+   "capital_final_media": 0.0,
+   "capital_final_p25": 0.0,
+   "capital_final_max": 0.0,
+   "ciclos": 654
+  },
+  {
+   "lado": "short",
+   "niveis": 4,
+   "distancia_dobrar_pct": 2.0,
+   "alvo_pct": 0.5,
+   "moedas": 60,
+   "quebraram_pct": 100.0,
+   "quebras_por_ano": {
+    "2023": 54,
+    "2024": 6
+   },
+   "capital_final_mediana": 0.0,
+   "capital_final_media": 0.0,
+   "capital_final_p25": 0.0,
+   "capital_final_max": 0.0,
+   "ciclos": 3010
+  },
+  {
+   "lado": "short",
+   "niveis": 4,
+   "distancia_dobrar_pct": 2.0,
+   "alvo_pct": 1.0,
+   "moedas": 60,
+   "quebraram_pct": 100.0,
+   "quebras_por_ano": {
+    "2023": 56,
+    "2024": 4
+   },
+   "capital_final_mediana": 0.0,
+   "capital_final_media": 0.0,
+   "capital_final_p25": 0.0,
+   "capital_final_max": 0.0,
+   "ciclos": 1635
+  },
+  {
+   "lado": "short",
+   "niveis": 6,
+   "distancia_dobrar_pct": 1.0,
+   "alvo_pct": 0.5,
+   "moedas": 60,
+   "quebraram_pct": 100.0,
+   "quebras_por_ano": {
+    "2023": 51,
+    "2024": 9
+   },
+   "capital_final_mediana": 0.0,
+   "capital_final_media": 0.0,
+   "capital_final_p25": 0.0,
+   "capital_final_max": 0.0,
+   "ciclos": 3365
+  },
+  {
+   "lado": "short",
+   "niveis": 6,
+   "distancia_dobrar_pct": 1.0,
+   "alvo_pct": 1.0,
+   "moedas": 60,
+   "quebraram_pct": 100.0,
+   "quebras_por_ano": {
+    "2023": 53,
+    "2024": 7
+   },
+   "capital_final_mediana": 0.0,
+   "capital_final_media": 0.0,
+   "capital_final_p25": 0.0,
+   "capital_final_max": 0.0,
+   "ciclos": 1963
+  },
+  {
+   "lado": "short",
+   "niveis": 6,
+   "distancia_dobrar_pct": 2.0,
+   "alvo_pct": 0.5,
+   "moedas": 60,
+   "quebraram_pct": 100.0,
+   "quebras_por_ano": {
+    "2023": 39,
+    "2024": 21
+   },
+   "capital_final_mediana": 0.0,
+   "capital_final_media": 0.0,
+   "capital_final_p25": 0.0,
+   "capital_final_max": 0.0,
+   "ciclos": 6892
+  },
+  {
+   "lado": "short",
+   "niveis": 6,
+   "distancia_dobrar_pct": 2.0,
+   "alvo_pct": 1.0,
+   "moedas": 60,
+   "quebraram_pct": 100.0,
+   "quebras_por_ano": {
+    "2023": 42,
+    "2024": 18
+   },
+   "capital_final_mediana": 0.0,
+   "capital_final_media": 0.0,
+   "capital_final_p25": 0.0,
+   "capital_final_max": 0.0,
+   "ciclos": 4602
+  }
+ ]
+}
