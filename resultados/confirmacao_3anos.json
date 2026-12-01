@@ -421,7 +421,7 @@
   "fim": "2026-10-31T20:00:00"
  },
  "versao": "confirmacao 3 anos v1",
- "gerado_em": "2026-12-01T17:01:25.023271",
+ "gerado_em": "2026-12-01T17:06:50.208342",
  "regra_primaria": {
   "janela_dias": 14,
   "segura_h": 24,
