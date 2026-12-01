@@ -156,6 +156,7 @@ details p{margin:6px 4px;line-height:1.4}
 .controls select{width:100%;padding:12px 14px;border:1px solid transparent;border-radius:16px;background:var(--field);color:var(--tx);font:inherit;font-size:1.05rem;font-weight:600;appearance:none}
 .metab{margin-bottom:6px}.chk{flex:0 0 auto;min-width:84px;align-items:flex-start}.chk input{width:26px;height:26px;padding:0}.controls label.chk span{font-size:.8rem}.sec{background:transparent;border:1px solid var(--ln,#555);color:inherit;width:100%;padding:12px;border-radius:12px;font-size:1rem}select option{background:#1E2329;color:#EAECEF}@media (prefers-color-scheme:light){select option{background:#fff;color:#1E2329}}select{color-scheme:dark light}
 #placar{font-size:1rem;line-height:1.5;margin-bottom:12px}.tot{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:10px}.tot b{font-size:1.9rem;letter-spacing:-.03em;font-variant-numeric:tabular-nums}.tot small{color:var(--mut)}.pos{display:flex;align-items:center;gap:10px;padding:10px 0;border-top:1px solid var(--edge)}.pos .t{flex:1;min-width:0}.pos .t small{display:block;color:var(--mut)}.pos .pv{text-align:right;font-variant-numeric:tabular-nums;font-weight:700;transition:color .3s}.pos .pv small{display:block;font-weight:500;color:var(--mut)}.up{color:var(--grn)}.dn{color:var(--red)}.fl-up{animation:fu .8s}.fl-dn{animation:fd .8s}@keyframes fu{from{background:rgba(14,203,129,.35)}to{background:transparent}}@keyframes fd{from{background:rgba(246,70,93,.35)}to{background:transparent}}.hist{color:var(--mut);font-size:.9rem;padding-top:10px;border-top:1px solid var(--edge)}
+.acts{display:flex;flex-direction:column;gap:4px}.acts button{font:inherit;font-size:.75rem;padding:4px 10px;border-radius:10px;border:1px solid var(--edge);background:var(--field);color:var(--tx)}#man{margin-top:6px}#man summary{cursor:pointer;color:var(--mut);padding:6px 0}
 </style>
 </head>
 <body>
@@ -192,6 +193,17 @@ details p{margin:6px 4px;line-height:1.4}
   <section class="glass">
     <h2>Placar de validação</h2>
     <div id="placar"></div>
+    <details id="man"><summary>Registrar / editar operação</summary>
+      <div class="controls" style="margin-top:10px">
+        <label>Moeda<input id="m_s" placeholder="ex.: TRUMP" autocapitalize="characters"></label>
+        <label>Lado<select id="m_l"><option value="long">Long</option><option value="short">Short</option></select></label>
+      </div>
+      <div class="controls" style="margin-top:10px">
+        <label>Preço de entrada<input id="m_e" type="number" step="any" inputmode="decimal"></label>
+        <label>Alavancagem<input id="m_a" type="number" step="1" min="1" max="125" inputmode="decimal" value="20"></label>
+      </div>
+      <div style="margin-top:10px;display:flex;gap:8px"><button class="soft" id="m_ok" type="button">Adicionar</button><button class="soft" id="m_x" type="button" style="display:none">Cancelar</button></div>
+    </details>
     <button class="soft" id="limpar">Apagar histórico</button>
   </section>
 
@@ -536,7 +548,7 @@ function abrirBinance(ev, symbol){
 async function conferir(){
   const a = load(); let mudou = false;
   for(const s of a){
-    if(s.res || Date.now() - s.t < 60*60*1000) continue;
+    if(s.res || s.man || Date.now() - s.t < 60*60*1000) continue;
     try{
       const lg = s.side === "long";
       const k = await get(`/fapi/v1/klines?symbol=${s.symbol}&interval=1m&startTime=${s.t}&limit=60`);
@@ -569,13 +581,14 @@ function placar(){
   abertas.slice().reverse().forEach(s => {
     const p = PRECOS[s.symbol], r = p ? pnl(s, p) : null; if(r) totAb += r.mg;
     const mins = Math.max(0, 60 - Math.floor((Date.now() - s.t) / 60000)), b = s.symbol.replace("USDT", "");
-    html += `<div class="pos" data-k="${s.t}"><div class="coin">${b.slice(0,2)}</div><div class="t"><b>${b} · ${LADO[s.side || "short"]} ${s.lev}x</b><small>entrada ${s.entrada} · ${mins} min</small></div>
-      <div class="pv ${r ? (r.mg >= 0 ? "up" : "dn") : ""}">${r ? (r.mg >= 0 ? "+" : "") + r.mg.toFixed(1) + "%" : "…"}<small>${r && cap ? (r.mg >= 0 ? "+" : "−") + Math.abs(val(s, r.mg)).toFixed(2) + " USDT" : (r ? "na margem" : "")}</small></div></div>`;
+    html += `<div class="pos" data-k="${s.t}"><div class="coin">${b.slice(0,2)}</div><div class="t"><b>${b} · ${LADO[s.side || "short"]} ${s.lev}x</b><small>entrada ${s.entrada}${s.man ? " · manual" : " · " + mins + " min"}</small></div>
+      <div class="pv ${r ? (r.mg >= 0 ? "up" : "dn") : ""}">${r ? (r.mg >= 0 ? "+" : "") + r.mg.toFixed(1) + "%" : "…"}<small>${r && cap ? (r.mg >= 0 ? "+" : "−") + Math.abs(val(s, r.mg)).toFixed(2) + " USDT" : (r ? "na margem" : "")}</small></div>
+      <div class="acts"><button type="button" data-ed="${s.t}">Editar</button><button type="button" data-fe="${s.t}">Fechar</button></div></div>`;
   });
   const fx = fim.reduce((q, s) => q + s.res.pct * s.lev, 0), n = t => fim.filter(s => s.res.tipo === t).length;
   const tot = totAb + fx;
   const head = `<div class="tot"><div><small>Resultado total (na margem)</small><br><b class="${tot >= 0 ? "up" : "dn"}" id="totv">${tot >= 0 ? "+" : ""}${tot.toFixed(1)}%</b></div><small>${abertas.length} abertas · ${fim.length} fechadas</small></div>`;
-  const hist = fim.length ? `<div class="hist">Fechadas: TP <b class="up">${n("TP")}</b> · SL <b class="dn">${n("SL")}</b> · Expiradas ${n("Expirou")}</div>` : "";
+  const hist = fim.length ? `<div class="hist">Fechadas: TP <b class="up">${n("TP")}</b> · SL <b class="dn">${n("SL")}</b> · Expiradas ${n("Expirou")} · Manuais ${n("Manual")}</div>` : "";
   $("placar").innerHTML = head + html + hist;
 }
 async function vivo(){
@@ -589,13 +602,30 @@ async function vivo(){
 }
 setInterval(vivo, 3000); setInterval(() => { if(!document.hidden) conferir(); }, 60000);
 
+let EDIT = null;
+function manLimpar(){ EDIT = null; $("m_s").value = ""; $("m_e").value = ""; $("m_ok").textContent = "Adicionar"; $("m_x").style.display = "none"; }
+$("m_x").onclick = manLimpar;
+$("m_ok").onclick = () => {
+  const sym = ($("m_s").value || "").toUpperCase().replace(/[^A-Z0-9]/g, "").replace(/USDT$/, "") + "USDT", ent = +$("m_e").value, lev = +$("m_a").value;
+  if(sym === "USDT" || !(ent > 0) || !(lev >= 1)){ toast("Preencha moeda, preço de entrada e alavancagem."); return; }
+  const a = load();
+  if(EDIT){ const x = a.find(q => q.t === EDIT); if(x){ Object.assign(x, { symbol: sym, side: $("m_l").value, entrada: ent, lev }); } }
+  else a.push({ symbol: sym, side: $("m_l").value, lev, entrada: ent, tp: +$("tp").value || 0.6, sl: +$("sl").value || 5, t: Date.now(), score: 0, man: true, res: null });
+  save(a); manLimpar(); placar(); vivo();
+};
+$("placar").addEventListener("click", e => {
+  const ed = e.target.closest("[data-ed]"), fe = e.target.closest("[data-fe]");
+  const a = load();
+  if(ed){ const x = a.find(q => String(q.t) === ed.dataset.ed); if(!x) return; EDIT = x.t; $("m_s").value = x.symbol.replace("USDT", ""); $("m_l").value = x.side; $("m_e").value = x.entrada; $("m_a").value = x.lev; $("m_ok").textContent = "Salvar"; $("m_x").style.display = ""; $("man").open = true; $("man").scrollIntoView({ block: "center" }); }
+  if(fe){ const x = a.find(q => String(q.t) === fe.dataset.fe), p = x && PRECOS[x.symbol]; if(!x) return; if(!p){ toast("Ainda sem preço ao vivo. Tente em alguns segundos."); return; } x.res = { tipo: "Manual", pct: pnl(x, p).px }; save(a); placar(); }
+});
 $("go").onclick = rodar;
 $("limpar").onclick = () => { if(confirm("Apagar todo o histórico do placar?")){ save([]); placar(); } };
 placar(); conferir(); vivo();
 
 (function(){ const c = cfg(); if(c.cap) $("cap").value = c.cap; $("mg").value = c.mg; $("lv").value = c.lv; $("mt").value = c.mt; $("no").value = c.no; $("mm").checked = !!c.mm;
   ["cap", "mg", "lv", "mt", "no", "mm"].forEach(id => $(id).addEventListener("change", salvarCfg)); })();
-const VERSAO = "v17 · 01/12/2026";
+const VERSAO = "v18 · 01/12/2026";
 $("versao").textContent = "Versão " + VERSAO;
 
 // ---- Instalação (PWA) ----
