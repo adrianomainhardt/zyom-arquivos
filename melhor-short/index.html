@@ -157,9 +157,9 @@ const clamp = (x, a, b) => Math.max(a, Math.min(b, x));
 const fmt = n => n >= 100 ? n.toFixed(2) : n >= 1 ? n.toFixed(4) : n.toPrecision(4);
 const pct = n => (n >= 0 ? "+" : "") + n.toFixed(2) + "%";
 const link = s => `https://www.binance.com/pt-BR/futures/${s}`;
-const TRADFI_CONHECIDOS = ["XAUUSDT", "XAGUSDT", "SOXLUSDT", "KORUUSDT", "SPCXUSDT"];
+const TRADFI_CONHECIDOS = ["XAUUSDT", "XAGUSDT", "SOXLUSDT", "KORUUSDT", "SPCXUSDT", "PAXGUSDT", "XAUTUSDT", "USDCUSDT", "BTCDOMUSDT"];   // ouro, prata, ações/ETFs, tokens de ouro, stablecoin e índice
 let _tradfi = null;
-// Contratos TradFi (ouro, prata, ações/ETFs) seguem o mercado tradicional, não o BTC: ficam fora da análise
+// Contratos que não seguem o mercado cripto (ouro, prata, ações/ETFs, stablecoins) ficam fora da análise
 async function tradfiSet(){
   if(_tradfi) return _tradfi;
   const set = new Set(TRADFI_CONHECIDOS);
@@ -416,7 +416,7 @@ $("go").onclick = rodar;
 $("limpar").onclick = () => { if(confirm("Apagar todo o histórico do placar?")){ save([]); placar(); } };
 placar(); conferir();
 
-const VERSAO = "v5 · 01/12/2026";
+const VERSAO = "v6 · 01/12/2026";
 $("versao").textContent = "Versão " + VERSAO;
 
 // ---- Instalação (PWA) ----
