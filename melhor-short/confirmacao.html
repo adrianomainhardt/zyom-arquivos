@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Teste de confirmação · Melhor Entrada</title>
+<meta name="theme-color" content="#0B0E11">
+<link rel="icon" type="image/svg+xml" href="icons/ico_ZyomB.svg">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<style>
+:root{--bg:#0B0E11;--tx:#EAECEF;--mut:#848E9C;--glass:rgba(255,255,255,.07);--edge:rgba(255,255,255,.14);--hi:rgba(255,255,255,.22);--field:rgba(255,255,255,.07);--shadow:0 24px 60px rgba(0,0,0,.5);--yel:#FCD535;--red:#F6465D;--grn:#0ECB81;--ink:#1E2329}
+@media (prefers-color-scheme:light){:root{--bg:#F2F3F5;--tx:#1E2329;--mut:#707A8A;--glass:rgba(255,255,255,.62);--edge:rgba(255,255,255,.95);--hi:#fff;--field:rgba(30,35,41,.06);--shadow:0 24px 60px rgba(30,35,41,.12);--red:#E0293F;--grn:#0AA66B}}
+*{box-sizing:border-box}
+html{background:var(--bg)}
+body{margin:0;color:var(--tx);min-height:100vh;font:16px/1.45 -apple-system,BlinkMacSystemFont,"SF Pro Display","Segoe UI",Roboto,sans-serif;letter-spacing:-.01em;padding:max(20px,env(safe-area-inset-top)) 16px max(40px,env(safe-area-inset-bottom))}
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(60% 38% at 12% 0%,rgba(252,213,53,.30),transparent 70%),radial-gradient(50% 36% at 100% 32%,rgba(14,203,129,.17),transparent 70%),radial-gradient(60% 40% at 0% 100%,rgba(246,70,93,.16),transparent 70%)}
+main{max-width:560px;margin:0 auto}
+h1{font-size:1.75rem;font-weight:700;margin:8px 6px 4px;letter-spacing:-.03em}
+.sub{color:var(--mut);margin:0 6px 16px;font-size:.95rem}
+.glass{background:var(--glass);-webkit-backdrop-filter:blur(28px) saturate(180%);backdrop-filter:blur(28px) saturate(180%);border:1px solid var(--edge);border-radius:28px;box-shadow:var(--shadow),inset 0 1px 0 var(--hi);padding:20px;margin-bottom:14px}
+label.f{display:flex;flex-direction:column;gap:6px;font-size:.8rem;color:var(--mut)}
+select{width:100%;padding:12px 14px;border:1px solid transparent;border-radius:16px;background:var(--field);color:var(--tx);font:inherit;font-weight:600}
+button{display:inline-flex;align-items:center;justify-content:center;width:100%;margin-top:14px;padding:14px 22px;border:0;border-radius:999px;font:inherit;font-weight:700;background:var(--yel);color:var(--ink);cursor:pointer;box-shadow:0 8px 24px rgba(252,213,53,.28)}
+button.soft{background:var(--field);color:var(--tx);border:1px solid var(--edge);box-shadow:none}
+button:disabled{opacity:.55;cursor:wait}
+button:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid var(--yel);outline-offset:2px}
+#msg{color:var(--mut);font-size:.88rem;min-height:1.3em;margin:12px 4px 0}
+h2{font-size:1.05rem;margin:0 0 4px;font-weight:700}
+.g{color:var(--grn)}.r{color:var(--red)}
+.note{font-size:.84rem;color:var(--mut);line-height:1.5}
+.big{font-size:2rem;font-weight:800;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0}
+.grid div{background:var(--field);border-radius:16px;padding:10px}
+.grid small{display:block;color:var(--mut);font-size:.74rem}
+.grid b{font-variant-numeric:tabular-nums}
+.lin{display:flex;gap:10px;align-items:center;padding:10px 0;border-top:1px solid var(--edge)}
+.lin .lt{flex:1;min-width:0}.lin .lt b{display:block;font-size:.92rem}.lin small{color:var(--mut);font-size:.76rem;line-height:1.35;display:block}
+.ln{font-weight:700;text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.pill{padding:4px 10px;border-radius:999px;font-weight:700;font-size:.72rem;background:var(--field);color:var(--mut);white-space:nowrap}
+.pill.ok{background:rgba(14,203,129,.16);color:var(--grn)}.pill.no{background:rgba(246,70,93,.16);color:var(--red)}
+a{color:var(--yel)}
+textarea{width:100%;height:120px;margin-top:10px;border-radius:12px;border:1px solid var(--edge);background:var(--field);color:var(--tx);font:12px monospace;padding:8px}
+</style>
+</head>
+<body>
+<main>
+  <h1>Teste de confirmação</h1>
+  <p class="sub">Ranking de momento entre moedas: compra as que mais subiram, vende as que mais caíram.</p>
+
+  <section class="glass">
+    <div class="note" style="margin-bottom:12px"><b>Regra fixada antes do teste:</b> olhar os últimos <b>14 dias</b>, comprar as 8 que mais subiram e vender as 8 que mais caíram, segurar <b>24 horas</b>. Só essa combinação decide "confirmado" ou não. As demais aparecem como contexto.</div>
+    <label class="f">Período<select id="dias"><option value="180">Últimos 180 dias</option><option value="365" selected>Últimos 365 dias</option></select></label>
+    <button id="go">Rodar teste de confirmação</button>
+    <div id="msg"></div>
+  </section>
+
+  <div id="out"></div>
+  <section class="glass note" id="rod" style="display:none">
+    <button id="baixar" style="margin-top:0">Baixar todos os resultados (.json)</button>
+    <button id="copiar" class="soft">Copiar resultados</button>
+    <textarea id="txt" style="display:none" readonly></textarea>
+    <p>Envie o arquivo (ou cole o texto) no chat para eu analisar.</p>
+  </section>
+  <section class="glass note">
+    <b>Como ler:</b> resultados por operação, em % do valor total exposto (metade comprado, metade vendido). "n" conta entradas em períodos sem sobreposição. "Placebo" é o mesmo teste com moedas sorteadas: deve dar perto de zero, e serve para checar se o teste não inventa lucro.<br><br>
+    <b>Limites:</b> a lista de moedas é a das mais negociadas <i>hoje</i>, o que favorece um pouco o resultado (moedas que quebraram ficaram de fora). Não entra deslizamento, por isso mostro o resultado também com custo extra. Estimar a margem de erro com dados sobrepostos é aproximado.
+    <br><br><a href="./">Voltar ao app</a>
+  </section>
+</main>
+
+<script>
+const API = "https://fapi.binance.com", DIA = 86400000, MIN_VOL = 30e6, NSYM = 60;
+const FORA = ["XAUUSDT", "XAGUSDT", "PAXGUSDT", "XAUTUSDT", "SOXLUSDT", "KORUUSDT", "SPCXUSDT", "USDCUSDT", "BTCDOMUSDT", "FDUSDUSDT"];
+const LBS = [10, 14, 21, 30], HOLDS = [2, 6, 18];          // janela em dias; segurar em velas de 4h (8h, 24h, 72h)
+const PRIM = { lb: 14, h: 6 };
+const CUSTOS = [{ n: "só taxa (0,08%)", c: 0.08 }, { n: "taxa + deslizamento leve (0,16%)", c: 0.16 }, { n: "taxa + deslizamento forte (0,24%)", c: 0.24 }];
+const $ = id => document.getElementById(id), sleep = ms => new Promise(r => setTimeout(r, ms));
+const avg = a => a.reduce((x, y) => x + y, 0) / a.length;
+let RES = null, ult = 0;
+
+async function get(path){
+  const w = Math.max(0, ult + 200 - Date.now()); ult = Date.now() + w; if(w) await sleep(w);
+  const r = await fetch(API + path);
+  if(r.status === 429 || r.status === 418) throw new Error("limite de pedidos da Binance. Espere 2 minutos e tente de novo");
+  if(!r.ok) throw new Error("Binance respondeu " + r.status);
+  return r.json();
+}
+async function candles(sym, iv, total){
+  let out = [], end = Date.now();
+  while(out.length < total){
+    const lim = Math.min(1000, total - out.length);
+    const k = await get(`/fapi/v1/klines?symbol=${sym}&interval=${iv}&limit=${lim}&endTime=${end}`);
+    if(!k.length) break;
+    out = k.concat(out); end = k[0][0] - 1;
+    if(k.length < lim) break;
+  }
+  return out.slice(0, -1);
+}
+function rng(seed){ let s = seed >>> 0; return () => { s = (s + 0x6D2B79F5) >>> 0; let t = s; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; }
+
+function calcular(S, D){
+  const syms = Object.keys(S), T = S.BTCUSDT.t, nT = T.length, btc = S.BTCUSDT.c, rand = rng(20261201);
+  const maps = {}; syms.forEach(s => { const m = new Map(); S[s].t.forEach((t, i) => m.set(t, i)); maps[s] = m; });
+  const tEnd = T[nT - 1], t0 = tEnd - D * DIA, acc = {}, plac = [];
+  const start = Math.max(...LBS) * 6;
+  for(let ti = start; ti < nT; ti++){
+    const t = T[ti]; if(t < t0) continue;
+    const idx = syms.map(s => maps[s].get(t)), b14 = btc[ti] / btc[ti - 84] - 1, reg = b14 > 0.05 ? "subindo" : b14 < -0.05 ? "caindo" : "lateral";
+    LBS.forEach(lb => {
+      const L = lb * 6, cand = [];
+      syms.forEach((s, k) => { const i = idx[k]; if(i !== undefined && i >= L) cand.push({ k, i, r: S[s].c[i] / S[s].c[i - L] - 1 }); });
+      if(cand.length < 20) return;
+      const sorted = cand.slice().sort((a, b) => a.r - b.r), q = Math.min(8, Math.floor(cand.length * 0.2)), lose = sorted.slice(0, q), win = sorted.slice(-q);
+      HOLDS.forEach(h => {
+        const f = x => { const c = S[syms[x.k]].c; return x.i + h < c.length ? c[x.i + h] / c[x.i] - 1 : null; };
+        const a = win.map(f), b = lose.map(f); if(a.includes(null) || b.includes(null)) return;
+        (acc[lb + "|" + h] || (acc[lb + "|" + h] = [])).push({ t, reg, g: (avg(a) - avg(b)) / 2 * 100 });
+        if(lb === PRIM.lb && h === PRIM.h){
+          const sh = cand.slice(); for(let z = sh.length - 1; z > 0; z--){ const j = Math.floor(rand() * (z + 1)); [sh[z], sh[j]] = [sh[j], sh[z]]; }
+          const pa = sh.slice(0, q).map(f), pb = sh.slice(q, 2 * q).map(f);
+          if(!pa.includes(null) && !pb.includes(null)) plac.push((avg(pa) - avg(pb)) / 2 * 100);
+        }
+      });
+    });
+  }
+  const cortes = [t0 + (tEnd - t0) / 3, t0 + 2 * (tEnd - t0) / 3];
+  const stats = (list, h, z) => {
+    const n = list.length, neff = Math.max(n / h, 1), m = avg(list.map(x => x.g)), sd = Math.sqrt(Math.max(avg(list.map(x => x.g * x.g)) - m * m, 0)), ic = z * sd / Math.sqrt(neff);
+    const terc = [0, 1, 2].map(k => { const x = list.filter(y => k === 0 ? y.t < cortes[0] : k === 1 ? (y.t >= cortes[0] && y.t < cortes[1]) : y.t >= cortes[1]); return x.length ? avg(x.map(y => y.g)) : null; });
+    const reg = {}; ["subindo", "lateral", "caindo"].forEach(r => { const x = list.filter(y => y.reg === r); reg[r] = x.length ? { n: Math.round(x.length / h), media_bruta_pct: avg(x.map(y => y.g)) } : null; });
+    return { n, n_independente: Math.round(neff), bruto: m, ic, terc, reg };
+  };
+  const veredito = (s, c) => {
+    const net = s.bruto - c, tn = s.terc.map(x => x == null ? null : x - c);
+    if(s.n_independente < 30) return "Poucos dados";
+    if(net - s.ic > 0 && tn.every(x => x != null && x > 0)) return "Vantagem provável";
+    if(net + s.ic < 0) return "Sem vantagem (perde)";
+    return "Inconclusivo";
+  };
+  const grade = [];
+  Object.entries(acc).forEach(([key, list]) => {
+    const [lb, h] = key.split("|").map(Number), prim = lb === PRIM.lb && h === PRIM.h, s = stats(list, h, prim ? 1.96 : 2.64);
+    grade.push({ janela_dias: lb, segura_h: h * 4, primaria: prim, n_independente: s.n_independente, bruto_pct: s.bruto, ic95_pct: s.ic,
+      liquido_pct: CUSTOS.map(c => s.bruto - c.c), tercos_bruto_pct: s.terc, por_regime_btc: s.reg, veredito_so_taxa: veredito(s, 0.08), veredito_deslizamento_leve: veredito(s, 0.16) });
+  });
+  const pm = plac.length ? avg(plac) : null, psd = plac.length ? Math.sqrt(Math.max(avg(plac.map(x => x * x)) - pm * pm, 0)) : null;
+  return { grade, placebo: pm == null ? null : { n: plac.length, bruto_pct: pm, ic95_pct: 1.96 * psd / Math.sqrt(Math.max(plac.length / PRIM.h, 1)) }, periodo: { ini: t0, fim: tEnd } };
+}
+
+async function rodar(){
+  const btn = $("go"), msg = $("msg"), D = +$("dias").value;
+  btn.disabled = true; $("out").innerHTML = ""; $("rod").style.display = "none"; $("txt").style.display = "none";
+  try{
+    msg.textContent = "Buscando a lista de moedas…";
+    const tk = await get("/fapi/v1/ticker/24hr");
+    const lista = tk.filter(t => t.symbol.endsWith("USDT") && !t.symbol.includes("_") && !FORA.includes(t.symbol) && +t.quoteVolume > MIN_VOL)
+                    .sort((a, b) => b.quoteVolume - a.quoteVolume).slice(0, NSYM).map(t => t.symbol);
+    if(!lista.includes("BTCUSDT")) lista.unshift("BTCUSDT");
+    const S = {}; let feitos = 0, falhas = 0;
+    for(let q = 0; q < lista.length; q += 4){
+      await Promise.all(lista.slice(q, q + 4).map(async s => {
+        try{ const k = await candles(s, "4h", D * 6 + 200); if(k.length > 200) S[s] = { t: k.map(x => x[0]), c: k.map(x => +x[4]) }; else falhas++; }
+        catch(e){ if(String(e.message).includes("limite")) throw e; falhas++; }
+        msg.textContent = `Baixando histórico… ${++feitos} de ${lista.length}`;
+      }));
+    }
+    if(!S.BTCUSDT) throw new Error("não consegui o histórico do BTC");
+    msg.textContent = "Calculando…"; await sleep(30);
+    const r = calcular(S, D), c = S.BTCUSDT.c, ch = (c[c.length - 1] / c[Math.max(0, c.length - D * 6)] - 1) * 100;
+    RES = { versao: "confirmacao v1 · 01/12/2026", gerado_em: new Date().toISOString(), regra_primaria: { janela_dias: PRIM.lb, segura_h: PRIM.h * 4, longs: 8, shorts: 8 },
+      parametros: { dias: D, moedas: Object.keys(S).length, sem_dados: falhas, custos: CUSTOS },
+      btc_variacao_periodo_pct: ch, ...r,
+      observacao: "bruto = media por operacao antes de custos; liquido = bruto menos custo; ic95 = margem de erro (z=1,96 na primaria, 2,64 nas demais por multiplicidade); tercos = bruto no 1o, 2o e 3o terco do periodo; veredito exige liquido-ic>0 e os 3 tercos positivos." };
+    msg.textContent = "Concluído às " + new Date().toLocaleTimeString("pt-BR");
+    mostrar();
+  }catch(e){ msg.textContent = "Não consegui concluir: " + e.message; }
+  btn.disabled = false;
+}
+
+const f2 = x => x == null ? "–" : (x >= 0 ? "+" : "") + x.toFixed(2) + "%", cl = x => x == null ? "" : x >= 0 ? "g" : "r";
+const pc = v => v === "Vantagem provável" ? "ok" : v.startsWith("Sem") ? "no" : "";
+function mostrar(){
+  const P = RES.grade.find(x => x.primaria), pl = RES.placebo;
+  let h = `<section class="glass"><h2>Resultado da regra fixada</h2><div class="note">14 dias de janela, segura 24h · ${RES.parametros.moedas} moedas · BTC variou <b class="${cl(RES.btc_variacao_periodo_pct)}">${f2(RES.btc_variacao_periodo_pct)}</b> no período.</div>`;
+  if(!P) h += `<div class="note">Dados insuficientes para a regra principal.</div>`;
+  else{
+    h += `<div class="big ${cl(P.liquido_pct[0])}" style="margin-top:8px">${f2(P.liquido_pct[0])}</div>
+      <div class="note">média por operação, depois da taxa · margem de erro ± ${P.ic95_pct.toFixed(2)} · n ${P.n_independente}</div>
+      <div style="margin-top:8px"><span class="pill ${pc(P.veredito_so_taxa)}">${P.veredito_so_taxa}</span></div>
+      <div class="grid"><div><small>1º terço</small><b class="${cl(P.tercos_bruto_pct[0])}">${f2(P.tercos_bruto_pct[0])}</b></div><div><small>2º terço</small><b class="${cl(P.tercos_bruto_pct[1])}">${f2(P.tercos_bruto_pct[1])}</b></div><div><small>3º terço</small><b class="${cl(P.tercos_bruto_pct[2])}">${f2(P.tercos_bruto_pct[2])}</b></div></div>
+      <div class="note">Com custo extra: ${CUSTOS.slice(1).map((c, i) => `${c.n} <b class="${cl(P.liquido_pct[i+1])}">${f2(P.liquido_pct[i+1])}</b>`).join(" · ")}<br>
+      Por mercado do BTC (bruto): ${["subindo", "lateral", "caindo"].map(r => `${r} <b class="${cl(P.por_regime_btc[r] && P.por_regime_btc[r].media_bruta_pct)}">${P.por_regime_btc[r] ? f2(P.por_regime_btc[r].media_bruta_pct) : "–"}</b> (n ${P.por_regime_btc[r] ? P.por_regime_btc[r].n : 0})`).join(" · ")}<br>
+      Placebo (moedas sorteadas): <b>${pl ? f2(pl.bruto_pct) : "–"}</b> ${pl ? `± ${pl.ic95_pct.toFixed(2)}` : ""}</div>`;
+  }
+  h += `</section><section class="glass"><h2>Outras combinações (contexto)</h2><div class="note">Critério mais rígido, porque testar várias combinações aumenta a chance de achar uma boa por sorte. Média líquida só com taxa.</div>`;
+  RES.grade.filter(x => !x.primaria).sort((a, b) => b.liquido_pct[0] - a.liquido_pct[0]).forEach(r => {
+    h += `<div class="lin"><div class="lt"><b>Janela ${r.janela_dias} dias · segura ${r.segura_h}h</b><small>n ${r.n_independente} · terços ${r.tercos_bruto_pct.map(f2).join(" / ")}</small></div>
+      <div class="ln ${cl(r.liquido_pct[0])}">${f2(r.liquido_pct[0])}<small>± ${r.ic95_pct.toFixed(2)}</small></div><span class="pill ${pc(r.veredito_so_taxa)}">${r.veredito_so_taxa}</span></div>`;
+  });
+  $("out").innerHTML = h + `</section>`; $("rod").style.display = "block";
+}
+function baixar(){
+  const blob = new Blob([JSON.stringify(RES)], { type: "application/json" }), a = document.createElement("a");
+  a.href = URL.createObjectURL(blob); a.download = "confirmacao-" + new Date().toISOString().slice(0, 16).replace(/[:T]/g, "-") + ".json";
+  document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 3000);
+}
+async function copiar(){
+  const t = JSON.stringify(RES);
+  try{ await navigator.clipboard.writeText(t); $("msg").textContent = "Resultados copiados. Cole no chat."; }
+  catch(e){ $("txt").style.display = "block"; $("txt").value = t; $("txt").select(); $("msg").textContent = "Selecione tudo no quadro abaixo e copie."; }
+}
+$("go").onclick = rodar; $("baixar").onclick = baixar; $("copiar").onclick = copiar;
+</script>
+</body>
+</html>

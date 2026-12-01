@@ -143,7 +143,7 @@ h2{font-size:1.05rem;margin:0 0 10px;font-weight:700}
     <button class="soft" id="limpar">Apagar histórico</button>
   </section>
 
-  <p class="foot">Ferramenta de análise, não garantia de lucro. Confira o placar antes de usar dinheiro real.<br><span id="versao"></span></p>
+  <p class="foot">Ferramenta de análise, não garantia de lucro. Confira o placar antes de usar dinheiro real.<br><a href="backtest.html" style="color:var(--yel);font-weight:600">Abrir o laboratório de testes</a><br><a href="confirmacao.html" style="color:var(--yel);font-weight:600">Abrir o teste de confirmação</a><br><span id="versao"></span></p>
 </main>
 <div id="toast" role="status" aria-live="polite"></div>
 
@@ -416,7 +416,7 @@ $("go").onclick = rodar;
 $("limpar").onclick = () => { if(confirm("Apagar todo o histórico do placar?")){ save([]); placar(); } };
 placar(); conferir();
 
-const VERSAO = "v6 · 01/12/2026";
+const VERSAO = "v9 · 01/12/2026";
 $("versao").textContent = "Versão " + VERSAO;
 
 // ---- Instalação (PWA) ----
