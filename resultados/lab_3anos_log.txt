@@ -1,0 +1,11 @@
+moedas 60 com funding 60
+FUND 72 expl 0.134 hold 0.237 liq.16 0.077 ± 0.388 achou False conf False
+FUND 24 expl 0.049 hold 0.066 liq.16 -0.094 ± 0.122 achou False conf False
+MOM14d 24 expl 0.121 hold 0.064 liq.16 -0.096 ± 0.142 achou False conf False
+MOM14d 72 expl 0.361 hold 0.042 liq.16 -0.118 ± 0.464 achou False conf False
+REV1d 8 expl 0.006 hold -0.024 liq.16 -0.184 ± 0.05 achou False conf False
+REV7d 8 expl -0.025 hold -0.026 liq.16 -0.186 ± 0.047 achou False conf False
+REV3d 8 expl 0.005 hold -0.042 liq.16 -0.202 ± 0.051 achou False conf False
+REV7d 24 expl -0.078 hold -0.097 liq.16 -0.257 ± 0.144 achou False conf False
+REV1d 24 expl 0.015 hold -0.1 liq.16 -0.26 ± 0.146 achou False conf False
+REV3d 24 expl -0.007 hold -0.13 liq.16 -0.29 ± 0.154 achou False conf False
