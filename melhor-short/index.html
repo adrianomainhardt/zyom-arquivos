@@ -154,13 +154,14 @@ details summary::after{content:" ›";color:var(--mut)}
 details[open] summary::after{content:" ⌄"}
 details p{margin:6px 4px;line-height:1.4}
 .controls select{width:100%;padding:12px 14px;border:1px solid transparent;border-radius:16px;background:var(--field);color:var(--tx);font:inherit;font-size:1.05rem;font-weight:600;appearance:none}
-.metab{margin-bottom:6px}.chk{flex:0 0 auto;min-width:84px;align-items:flex-start}.chk input{width:26px;height:26px;padding:0}.controls label.chk span{font-size:.8rem}.sec{background:transparent;border:1px solid var(--ln,#555);color:inherit;width:100%;padding:12px;border-radius:12px;font-size:1rem}</style>
+.metab{margin-bottom:6px}.chk{flex:0 0 auto;min-width:84px;align-items:flex-start}.chk input{width:26px;height:26px;padding:0}.controls label.chk span{font-size:.8rem}.sec{background:transparent;border:1px solid var(--ln,#555);color:inherit;width:100%;padding:12px;border-radius:12px;font-size:1rem}select option{background:#1E2329;color:#EAECEF}@media (prefers-color-scheme:light){select option{background:#fff;color:#1E2329}}select{color-scheme:dark light}
+#placar{font-size:1rem;line-height:1.5;margin-bottom:12px}.tot{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:10px}.tot b{font-size:1.9rem;letter-spacing:-.03em;font-variant-numeric:tabular-nums}.tot small{color:var(--mut)}.pos{display:flex;align-items:center;gap:10px;padding:10px 0;border-top:1px solid var(--edge)}.pos .t{flex:1;min-width:0}.pos .t small{display:block;color:var(--mut)}.pos .pv{text-align:right;font-variant-numeric:tabular-nums;font-weight:700;transition:color .3s}.pos .pv small{display:block;font-weight:500;color:var(--mut)}.up{color:var(--grn)}.dn{color:var(--red)}.fl-up{animation:fu .8s}.fl-dn{animation:fd .8s}@keyframes fu{from{background:rgba(14,203,129,.35)}to{background:transparent}}@keyframes fd{from{background:rgba(246,70,93,.35)}to{background:transparent}}.hist{color:var(--mut);font-size:.9rem;padding-top:10px;border-top:1px solid var(--edge)}
+</style>
 </head>
 <body>
 <main>
   <header>
     <h1>Melhor Entrada</h1>
-    <p class="sub">Binance Futuros · Long e Short a favor da tendência do BTC</p>
   </header>
 
   <button id="instalar" class="soft">Instalar como app</button>
@@ -191,11 +192,10 @@ details p{margin:6px 4px;line-height:1.4}
   <section class="glass">
     <h2>Placar de validação</h2>
     <div id="placar"></div>
-    <p class="note">Cada indicação registrada (Long ou Short) é conferida depois de 60 minutos: bateu TP, bateu SL ou expirou. O resultado já desconta 0,08% de taxas. Se os dois forem tocados na mesma vela, conta como SL.</p>
     <button class="soft" id="limpar">Apagar histórico</button>
   </section>
 
-  <p class="foot">Ferramenta de análise, não garantia de lucro. Confira o placar antes de usar dinheiro real.<br><a href="backtest.html" style="color:var(--yel);font-weight:600">Abrir o laboratório de testes</a><br><a href="confirmacao.html" style="color:var(--yel);font-weight:600">Abrir o teste de confirmação</a><br><span id="versao"></span></p>
+  <p class="foot" id="versao"></p>
 </main>
 <div id="toast" role="status" aria-live="polite"></div>
 
@@ -556,27 +556,44 @@ async function conferir(){
   placar();
 }
 
+const PRECOS = {}, ANT = {};
+function pnl(s, p){ const lg = s.side === "long", v = (lg ? p / s.entrada - 1 : s.entrada / p - 1) * 100 - FEE; return { px: v, mg: v * s.lev }; }
 function placar(){
-  const a = load(), f = a.filter(s => s.res), p = a.length - f.length;
-  if(!a.length){ $("placar").textContent = "Nenhuma indicação registrada ainda."; return; }
-  const lado = side => {
-    const x = f.filter(s => (s.side || "short") === side);
-    if(!x.length) return "";
-    const n = t => x.filter(s => s.res.tipo === t).length;
-    const soma = x.reduce((q, s) => q + s.res.pct, 0);
-    return `<b>${LADO[side]}</b> · ${x.length} conferidas · TP <b class="g">${n("TP")}</b> · SL <b class="r">${n("SL")}</b> · Exp. ${n("Expirou")} · <b class="${soma >= 0 ? "g" : "r"}">${soma.toFixed(2)}%</b><br>`;
-  };
-  $("placar").innerHTML = (lado("short") + lado("long") || "Nenhuma indicação conferida ainda.<br>") +
-    `Aguardando os 60 min: <b>${p}</b>`;
+  const a = load(); const cap = +($("cap").value) || cfg().cap, mgp = (+($("mg").value) || cfg().mg) / 100;
+  if(!a.length){ $("placar").innerHTML = `<small style="color:var(--mut)">Registre uma indicação para acompanhar ao vivo.</small>`; return; }
+  const abertas = a.filter(s => !s.res), fim = a.filter(s => s.res);
+  const val = (s, r) => r * (cap ? cap * mgp / 100 : 0);
+  let totAb = 0, html = "";
+  abertas.slice().reverse().forEach(s => {
+    const p = PRECOS[s.symbol], r = p ? pnl(s, p) : null; if(r) totAb += r.mg;
+    const mins = Math.max(0, 60 - Math.floor((Date.now() - s.t) / 60000)), b = s.symbol.replace("USDT", "");
+    html += `<div class="pos" data-k="${s.t}"><div class="coin">${b.slice(0,2)}</div><div class="t"><b>${b} · ${LADO[s.side || "short"]} ${s.lev}x</b><small>entrada ${s.entrada} · ${mins} min</small></div>
+      <div class="pv ${r ? (r.mg >= 0 ? "up" : "dn") : ""}">${r ? (r.mg >= 0 ? "+" : "") + r.mg.toFixed(1) + "%" : "…"}<small>${r && cap ? (r.mg >= 0 ? "+" : "−") + Math.abs(val(s, r.mg)).toFixed(2) + " USDT" : (r ? "na margem" : "")}</small></div></div>`;
+  });
+  const fx = fim.reduce((q, s) => q + s.res.pct * s.lev, 0), n = t => fim.filter(s => s.res.tipo === t).length;
+  const tot = totAb + fx;
+  const head = `<div class="tot"><div><small>Resultado total (na margem)</small><br><b class="${tot >= 0 ? "up" : "dn"}" id="totv">${tot >= 0 ? "+" : ""}${tot.toFixed(1)}%</b></div><small>${abertas.length} abertas · ${fim.length} fechadas</small></div>`;
+  const hist = fim.length ? `<div class="hist">Fechadas: TP <b class="up">${n("TP")}</b> · SL <b class="dn">${n("SL")}</b> · Expiradas ${n("Expirou")}</div>` : "";
+  $("placar").innerHTML = head + html + hist;
 }
+async function vivo(){
+  const ab = load().filter(s => !s.res); if(!ab.length) return;
+  try{
+    const t = await get("/fapi/v1/ticker/price"); const set = new Set(ab.map(s => s.symbol));
+    t.forEach(x => { if(set.has(x.symbol)){ ANT[x.symbol] = PRECOS[x.symbol]; PRECOS[x.symbol] = +x.price; } });
+    placar();
+    ab.forEach(s => { const a0 = ANT[s.symbol], p = PRECOS[s.symbol]; if(a0 && p !== a0){ const el = document.querySelector(`.pos[data-k="${s.t}"]`); if(el){ const c = (s.side === "long") === (p > a0) ? "fl-up" : "fl-dn"; el.classList.add(c); setTimeout(() => el.classList.remove(c), 800); } } });
+  }catch(e){}
+}
+setInterval(vivo, 3000); setInterval(() => { if(!document.hidden) conferir(); }, 60000);
 
 $("go").onclick = rodar;
 $("limpar").onclick = () => { if(confirm("Apagar todo o histórico do placar?")){ save([]); placar(); } };
-placar(); conferir();
+placar(); conferir(); vivo();
 
 (function(){ const c = cfg(); if(c.cap) $("cap").value = c.cap; $("mg").value = c.mg; $("lv").value = c.lv; $("mt").value = c.mt; $("no").value = c.no; $("mm").checked = !!c.mm;
   ["cap", "mg", "lv", "mt", "no", "mm"].forEach(id => $(id).addEventListener("change", salvarCfg)); })();
-const VERSAO = "v14 · 01/12/2026";
+const VERSAO = "v15 · 01/12/2026";
 $("versao").textContent = "Versão " + VERSAO;
 
 // ---- Instalação (PWA) ----
