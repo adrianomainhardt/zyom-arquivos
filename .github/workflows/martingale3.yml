@@ -1,0 +1,24 @@
+name: Martingale 1 minuto
+on:
+  push:
+    paths: ['jobs/martingale3/**', '.github/workflows/martingale3.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  rodar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install numpy pandas numba
+      - name: Rodar a simulacao
+        run: python jobs/martingale3/mart3.py 2>&1 | tee /tmp/log.txt
+      - name: Gravar resultado no repositorio
+        if: always()
+        run: |
+          mkdir -p resultados && cp /tmp/log.txt resultados/martingale_1min_log.txt || true
+          git config user.name "github-actions[bot]"; git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add resultados
+          git commit -m "Resultado do martingale 1 minuto" || exit 0
+          git pull --rebase origin main && git push
