@@ -143,7 +143,7 @@ h2{font-size:1.05rem;margin:0 0 10px;font-weight:700}
     <button class="soft" id="limpar">Apagar histórico</button>
   </section>
 
-  <p class="foot">Ferramenta de análise, não garantia de lucro. Confira o placar antes de usar dinheiro real.</p>
+  <p class="foot">Ferramenta de análise, não garantia de lucro. Confira o placar antes de usar dinheiro real.<br><span id="versao"></span></p>
 </main>
 <div id="toast" role="status" aria-live="polite"></div>
 
@@ -416,9 +416,12 @@ $("go").onclick = rodar;
 $("limpar").onclick = () => { if(confirm("Apagar todo o histórico do placar?")){ save([]); placar(); } };
 placar(); conferir();
 
+const VERSAO = "v5 · 01/12/2026";
+$("versao").textContent = "Versão " + VERSAO;
+
 // ---- Instalação (PWA) ----
 if("serviceWorker" in navigator && location.protocol.startsWith("http")){
-  navigator.serviceWorker.register("sw.js").catch(() => {});
+  navigator.serviceWorker.register("sw.js", { updateViaCache: "none" }).catch(() => {});
 }
 let promptInstalar = null;
 const jaInstalado = matchMedia("(display-mode: standalone)").matches || navigator.standalone;
