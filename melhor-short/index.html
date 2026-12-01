@@ -355,7 +355,7 @@ async function rodar(){
     if(META){
       const lev = levSug(), mg = +$("mg").value || 10, N = +$("no").value || 2, mt = +$("mt").value || 4;
       const need = (mt / N) / (lev * mg / 100), tpEff = Math.round((need + FEE) * 100) / 100; $("tp").value = tpEff;
-      const dl = liqDist(lev), ganhoCap = (tpEff - FEE) * lev * mg / 100;
+      const dl0 = liqDist(lev), dl = Math.min(+$("sl").value || 5, dl0), ganhoCap = (tpEff - FEE) * lev * mg / 100, perdaCap = Math.min((dl + FEE) * lev * mg / 100, mg);
       const fino = lev > 20;
       const amp = t => (+t.highPrice - +t.lowPrice) / (+t.lastPrice || 1);
       const top = lista.slice().sort((a, b) => amp(b) - amp(a)).slice(0, 12);
@@ -364,7 +364,7 @@ async function rodar(){
       const cm = (k, sd) => fino ? chanceMeta(k, sd, tpEff, dl, 96, 2) : chanceMeta(k, sd, tpEff, dl), pool = [];
       top.forEach((t, i) => { if(!ks[i]) return; const ja = res.find(x => x.symbol === t.symbol); if(!ja || !perm.includes(ja.side)) return;
         const side = ja.side, opp = side === "long" ? "short" : "long", md = cm(ks[i], side), mo = cm(ks[i], opp); if(!md) return;
-        pool.push(Object.assign({}, ja, md, { oppHit: mo ? mo.hit : undefined, evCap: md.hit / 100 * ganhoCap - md.liq / 100 * mg })); });
+        pool.push(Object.assign({}, ja, md, { oppHit: mo ? mo.hit : undefined, evCap: md.hit / 100 * ganhoCap - md.liq / 100 * perdaCap, ganhoCap, perdaCap, stopAdv: dl < dl0 })); });
       lista2 = pool.sort((a, b) => b.evCap - a.evCap);
     }
     msg.textContent = "Atualizado às " + new Date().toLocaleTimeString("pt-BR");
@@ -449,8 +449,9 @@ function planoHTML(m, lev, tp, sl){ lev = +lev;
   const grupo = GRANDES.includes(m.symbol) ? "moedas grandes" : "outras moedas";
   const metaHTML = m.hit === undefined ? "" : `<div class="fatos metab">
       <div><small>Meta no preço</small><b>${lg ? "+" : "−"}${tp.toFixed(2)}%</b></div>
-      <div><small>Bate a meta em 24h</small><b class="g">${f1(m.hit)}</b></div>
-      <div><small>Liquida antes</small><b class="r">${f1(m.liq)}</b></div></div>
+      <div><small>Bate a meta antes</small><b class="g">${f1(m.hit)}</b></div>
+      <div><small>${m.stopAdv ? "Stop antes" : "Liquida antes"}</small><b class="r">${f1(m.liq)}</b></div></div>
+      <p class="dica ${m.hit < m.perdaCap / (m.ganhoCap + m.perdaCap) * 100 ? "r" : ""}">Para lucrar no longo prazo com este alvo e este stop, o alvo precisa ser batido em pelo menos <b>${f1(m.perdaCap / (m.ganhoCap + m.perdaCap) * 100)}</b> das vezes. No histórico foi ${f1(m.hit)}.</p>
       ${m.oppHit !== undefined ? `<p class="dica">Do lado oposto (${lg ? "Short" : "Long"}) o preço bateu a mesma meta em ${f1(m.oppHit)} das vezes. ${Math.abs(m.hit - m.oppHit) < 15 ? "A diferença é pequena: o histórico não mostra vantagem para este lado." : "A diferença vem da tendência dos últimos dias e pode não se repetir."}</p>` : ""}
       <p class="dica">Medido ${lev > 20 ? "nos últimos 15 dias (velas de 15 min)" : "nos últimos 30 dias"} desta moeda, ${lg ? "Long" : "Short"}, com ${lev}x. A moeda oscila ${m.vol1h.toFixed(2)}% por hora.</p>`;
   return `<div class="plano">
@@ -637,7 +638,7 @@ placar(); conferir(); vivo();
 
 (function(){ const c = cfg(); if(c.cap) $("cap").value = c.cap; $("mg").value = c.mg; $("lv").value = c.lv; $("mt").value = c.mt; $("no").value = c.no; $("mm").checked = !!c.mm;
   ["cap", "mg", "lv", "mt", "no", "mm"].forEach(id => $(id).addEventListener("change", salvarCfg)); })();
-const VERSAO = "v20 · 01/12/2026";
+const VERSAO = "v21 · 01/12/2026";
 $("versao").textContent = "Versão " + VERSAO;
 
 // ---- Instalação (PWA) ----
