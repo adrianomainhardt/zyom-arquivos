@@ -1,0 +1,28 @@
+name: Monitor cascata (teste sem dinheiro)
+on:
+  schedule:
+    - cron: '*/5 * * * *'
+  push:
+    paths: ['jobs/monitor/**', '.github/workflows/monitor-cascata.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: monitor-cascata
+  cancel-in-progress: false
+jobs:
+  rodar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install numpy
+      - name: Procurar sinais e fechar operacoes de teste
+        run: python jobs/monitor/monitor.py
+      - name: Gravar no repositorio
+        run: |
+          git config user.name "github-actions[bot]"; git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add resultados/cascata_ao_vivo.csv resultados/cascata_ao_vivo_resumo.json
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m "Monitor cascata: atualiza registro de teste"
+          for i in 1 2 3; do git pull --rebase origin main && git push && break || sleep 5; done
