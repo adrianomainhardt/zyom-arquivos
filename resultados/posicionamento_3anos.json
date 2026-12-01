@@ -1,0 +1,168 @@
+{
+ "resultados": [
+  {
+   "estrategia": "FUND",
+   "segura_h": 72,
+   "exploracao": {
+    "n_independente": 238,
+    "bruto_pct": 0.11368851427811472,
+    "ic95_pct": 0.32616205790327774,
+    "preco_pct": 0.07129830827655984,
+    "funding_pct": 0.0423902060015549,
+    "liquido_pct": [
+     0.033688514278114715,
+     -0.04631148572188529,
+     -0.12631148572188527
+    ],
+    "por_regime_btc": {
+     "subindo": {
+      "n": 82,
+      "media_pct": 0.04262459826450174
+     },
+     "lateral": {
+      "n": 112,
+      "media_pct": 0.10034673005649297
+     },
+     "caindo": {
+      "n": 44,
+      "media_pct": 0.2807138907444983
+     }
+    }
+   },
+   "holdout": {
+    "n_independente": 121,
+    "bruto_pct": 0.04207873715604088,
+    "ic95_pct": 0.3174863023504206,
+    "preco_pct": -0.01567289160603843,
+    "funding_pct": 0.05775162876207929,
+    "liquido_pct": [
+     -0.03792126284395912,
+     -0.11792126284395912,
+     -0.1979212628439591
+    ],
+    "por_regime_btc": {
+     "subindo": {
+      "n": 26,
+      "media_pct": -0.06551638013648543
+     },
+     "lateral": {
+      "n": 64,
+      "media_pct": -0.011504574430943338
+     },
+     "caindo": {
+      "n": 31,
+      "media_pct": 0.2424343880828496
+     }
+    }
+   },
+   "achou_na_exploracao": false,
+   "confirmou_no_holdout": false,
+   "positivo_em_todos_os_regimes_holdout": false
+  },
+  {
+   "estrategia": "FUND",
+   "segura_h": 24,
+   "exploracao": {
+    "n_independente": 714,
+    "bruto_pct": 0.04860331662084693,
+    "ic95_pct": 0.10670730356734928,
+    "preco_pct": 0.03413515181726886,
+    "funding_pct": 0.014468164803578083,
+    "liquido_pct": [
+     -0.03139668337915307,
+     -0.11139668337915307,
+     -0.19139668337915305
+    ],
+    "por_regime_btc": {
+     "subindo": {
+      "n": 246,
+      "media_pct": 0.04546119043888371
+     },
+     "lateral": {
+      "n": 337,
+      "media_pct": 0.03705387332273113
+     },
+     "caindo": {
+      "n": 132,
+      "media_pct": 0.084060935155559
+     }
+    }
+   },
+   "holdout": {
+    "n_independente": 364,
+    "bruto_pct": 0.013787126746809425,
+    "ic95_pct": 0.10619925280889443,
+    "preco_pct": -0.006198639523213195,
+    "funding_pct": 0.01998576627002262,
+    "liquido_pct": [
+     -0.06621287325319057,
+     -0.14621287325319057,
+     -0.22621287325319056
+    ],
+    "por_regime_btc": {
+     "subindo": {
+      "n": 77,
+      "media_pct": -0.027824162980883103
+     },
+     "lateral": {
+      "n": 193,
+      "media_pct": -0.012144587415493787
+     },
+     "caindo": {
+      "n": 94,
+      "media_pct": 0.10159284840551648
+     }
+    }
+   },
+   "achou_na_exploracao": false,
+   "confirmou_no_holdout": false,
+   "positivo_em_todos_os_regimes_holdout": false
+  }
+ ],
+ "moedas": 30,
+ "cobertura_velas_com_metricas": {
+  "BTCUSDT": 0,
+  "ETHUSDT": 0,
+  "BNBUSDT": 0,
+  "SOLUSDT": 0,
+  "XRPUSDT": 0,
+  "DOGEUSDT": 0,
+  "ADAUSDT": 0,
+  "TRXUSDT": 0,
+  "AVAXUSDT": 0,
+  "LINKUSDT": 0,
+  "DOTUSDT": 0,
+  "LTCUSDT": 0,
+  "BCHUSDT": 0,
+  "ATOMUSDT": 0,
+  "UNIUSDT": 0,
+  "ETCUSDT": 0,
+  "XLMUSDT": 0,
+  "NEARUSDT": 0,
+  "FILUSDT": 0,
+  "APTUSDT": 0,
+  "ARBUSDT": 0,
+  "OPUSDT": 0,
+  "INJUSDT": 0,
+  "SUIUSDT": 0,
+  "AAVEUSDT": 0,
+  "MKRUSDT": 0,
+  "RUNEUSDT": 0,
+  "FTMUSDT": 0,
+  "SANDUSDT": 0,
+  "MANAUSDT": 0
+ },
+ "periodo": {
+  "ini": "2023-11-01T20:00:00+00:00",
+  "corte": "2025-10-31T20:00:00+00:00",
+  "fim": "2026-10-31T20:00:00+00:00"
+ },
+ "versao": "posicionamento 3 anos v1",
+ "gerado_em": "2026-12-01T17:26:45.656758+00:00",
+ "custos_pct": [
+  0.08,
+  0.16,
+  0.24
+ ],
+ "aviso": "30 moedas grandes (lista fixa atual, vi\u00e9s de sobreviv\u00eancia); explora\u00e7\u00e3o=2 primeiros anos z=3,0; holdout=\u00faltimo ano z=1,96"
+}

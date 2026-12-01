@@ -1,0 +1,4 @@
+sonda BTC metricas: 0 velas []
+moedas 30 com metricas 0
+FUND 72 expl 0.114 hold 0.042 liq.16 -0.118 ± 0.317 achou False conf False
+FUND 24 expl 0.049 hold 0.014 liq.16 -0.146 ± 0.106 achou False conf False
