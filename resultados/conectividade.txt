@@ -1,5 +1,5 @@
-Gerado em (UTC): 2026-12-01T17:27:11Z
-IP de saida: 172.214.45.245
+Gerado em (UTC): 2026-12-01T19:08:05Z
+IP de saida: 3.41.210.116
 
 https://fapi.binance.com/fapi/v1/ping
   -> 451 224B
@@ -40,6 +40,30 @@ https://data.binance.vision/?prefix=data/futures/um/daily/metrics/BTCUSDT/&delim
 https://s3-ap-northeast-1.amazonaws.com/data.binance.vision?delimiter=/&prefix=data/futures/um/daily/metrics/BTCUSDT/
   -> 200 348647B
   -> <?xml version="1.0" encoding="UTF-8"?> <ListBucketResult xmlns="http://s3.amazonaws.com/doc/2006-03-01/"><Name>data.binance.vision</Name><Prefix>data/futures/um
-https://data.binance.vision/data/futures/um/monthly/premiumIndexKlines/BTCUSDT/4h/BTCUSDT-4h-2026-10.zip
-  -> 200 4582B
-  -> PK..........i]l..H$...-B......BTCUSDT-4h-2026-10.csvUT......j...jux.............u[[.$9n....d$A..i.$Y...F..jF2.^...#.S....B%........?~.........x..._...._........
+https://www.okx.com/api/v5/market/candles?instId=BTC-USDT-SWAP&bar=1m&limit=3
+  -> 200 315B
+  -> {"code":"0","data":[["1796152080000","60755.1","60771.2","60755.1","60764.2","564.94","5.6494","343264.6438","0"],["1796152020000","60765.4","60765.4","60747","
+https://api.gateio.ws/api/v4/futures/usdt/candlesticks?contract=BTC_USDT&interval=1m&limit=3
+  -> 200 315B
+  -> [{"o":"60768","v":289213,"t":1796151960,"c":"60766.3","l":"60747.4","h":"60783.5","sum":"1757518.15629"},{"o":"60766.4","v":289752,"t":1796152020,"c":"60759.5",
+https://api.kucoin.com/api/v1/timestamp
+  -> 200 38B
+  -> {"code":"200000","data":1796152089469}
+https://api.bitget.com/api/v2/public/time
+  -> 200 98B
+  -> {"code":"00000","msg":"success","requestTime":1796152089678,"data":{"serverTime":"1796152089678"}}
+https://api.kraken.com/0/public/Time
+  -> 200 87B
+  -> {"error":[],"result":{"unixtime":1796152089,"rfc1123":"Tue, 01 Dec 26 19:08:09 +0000"}}
+https://api.exchange.coinbase.com/time
+  -> 200 57B
+  -> {"iso":"2026-12-01T19:08:09.935Z","epoch":1796152089.935}
+https://api.mexc.com/api/v3/time
+  -> 200 28B
+  -> {"serverTime":1796152090089}
+https://contract.mexc.com/api/v1/contract/ping
+  -> 200 46B
+  -> {"success":true,"code":0,"data":1796152090327}
+https://fapi.binance.com/fapi/v1/ping
+  -> 451 224B
+  -> {   "code": 0,   "msg": "Service unavailable from a restricted location according to 'b. Eligibility' in https://www.binance.com/en/terms. Please contact custom
