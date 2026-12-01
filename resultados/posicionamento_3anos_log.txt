@@ -2,9 +2,9 @@ sonda BTC metricas: 7 velas [(1702238400000, (3642739017.8784, 1.27305854, 1.065
 moedas 30 com metricas 30
 OI_SOBE 72 expl -0.099 hold 0.205 liq.16 0.045 ± 0.354 achou False conf False
 MULTIDAO_CONTRA 72 expl 0.264 hold 0.112 liq.16 -0.048 ± 0.235 achou False conf False
-OI_SOBE 24 expl -0.038 hold 0.09 liq.16 -0.07 ± 0.126 achou False conf False
+OI_SOBE 24 expl -0.039 hold 0.09 liq.16 -0.07 ± 0.126 achou False conf False
 FUND+MULTIDAO 72 expl 0.322 hold 0.07 liq.16 -0.09 ± 0.265 achou False conf False
-FLUXO_COMPRA 24 expl 0.026 hold 0.055 liq.16 -0.105 ± 0.083 achou False conf False
+FLUXO_COMPRA 24 expl 0.027 hold 0.055 liq.16 -0.105 ± 0.083 achou False conf False
 FUND 72 expl 0.114 hold 0.042 liq.16 -0.118 ± 0.317 achou False conf False
 FUND+MULTIDAO 24 expl 0.134 hold 0.02 liq.16 -0.14 ± 0.102 achou False conf False
 MULTIDAO_CONTRA 24 expl 0.095 hold 0.017 liq.16 -0.143 ± 0.079 achou False conf False
@@ -12,7 +12,7 @@ FUND 24 expl 0.049 hold 0.014 liq.16 -0.146 ± 0.106 achou False conf False
 FLUXO_COMPRA 72 expl 0.054 hold 0.008 liq.16 -0.152 ± 0.298 achou False conf False
 FLUXO_CONTRA 72 expl -0.054 hold -0.008 liq.16 -0.168 ± 0.298 achou False conf False
 GRANDES_VS_MULTIDAO 24 expl 0.024 hold -0.013 liq.16 -0.173 ± 0.096 achou False conf False
-FLUXO_CONTRA 24 expl -0.026 hold -0.055 liq.16 -0.215 ± 0.083 achou False conf False
+FLUXO_CONTRA 24 expl -0.027 hold -0.055 liq.16 -0.215 ± 0.083 achou False conf False
 GRANDES_VS_MULTIDAO 72 expl 0.027 hold -0.077 liq.16 -0.237 ± 0.291 achou False conf False
-OI_SOBE_CONTRA 24 expl 0.038 hold -0.09 liq.16 -0.25 ± 0.126 achou False conf False
+OI_SOBE_CONTRA 24 expl 0.039 hold -0.09 liq.16 -0.25 ± 0.126 achou False conf False
 OI_SOBE_CONTRA 72 expl 0.099 hold -0.205 liq.16 -0.365 ± 0.354 achou False conf False
