@@ -1,0 +1,30 @@
+{
+ "semanas": 159,
+ "moedas": 60,
+ "carry_top5": {
+  "retorno_semanal_pct_do_valor": 0.17250714088050312,
+  "anualizado_pct_do_valor": 8.970371325786163,
+  "anualizado_pct_do_capital_total": 4.485185662893081,
+  "semanas_negativas_pct": 16.9811320754717,
+  "pior_semana_pct": -0.453866,
+  "por_ano": {
+   "2023": 11.641649500000002,
+   "2024": 7.586885,
+   "2025": 9.02710718490566,
+   "2026": 10.004372695652172
+  }
+ },
+ "carry_btc": {
+  "anualizado_pct_do_valor": 7.282815849056604,
+  "anualizado_pct_do_capital_total": 3.641407924528302,
+  "por_ano": {
+   "2023": 15.915542499999999,
+   "2024": 11.703905000000002,
+   "2025": 5.121113056603773,
+   "2026": 3.2743766956521747
+  }
+ },
+ "versao": "carry v1",
+ "gerado_em": "2026-12-01T19:36:27.423580+00:00",
+ "aviso": "funding hist\u00f3rico de 60 perp\u00e9tuos atuais (vi\u00e9s de sobreviv\u00eancia); custo 0,30% por moeda nova (4 ordens); ignora risco de base, margem do perp\u00e9tuo e risco da corretora; capital total = valor no spot + margem 1x no perp\u00e9tuo"
+}
