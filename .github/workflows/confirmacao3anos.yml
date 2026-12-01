@@ -1,0 +1,24 @@
+name: Confirmacao 3 anos
+on:
+  push:
+    paths: ['jobs/confirmacao3anos/**', '.github/workflows/confirmacao3anos.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  rodar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install numpy
+      - name: Rodar o teste
+        run: python jobs/confirmacao3anos/confirmacao.py 2>&1 | tee resultados_log.txt
+      - name: Gravar resultado no repositorio
+        if: always()
+        run: |
+          mkdir -p resultados && cp resultados_log.txt resultados/confirmacao_3anos_log.txt || true
+          git config user.name "github-actions[bot]"; git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add resultados
+          git commit -m "Resultado da confirmacao de 3 anos" || exit 0
+          git pull --rebase origin main && git push
