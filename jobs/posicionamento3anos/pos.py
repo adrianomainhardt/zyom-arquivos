@@ -11,6 +11,7 @@ warnings.filterwarnings("ignore")
 H4 = 14400000; DIA = 86400000; CUSTOS = [0.08, 0.16, 0.24]
 MURL = "https://data.binance.vision/data/futures/um/daily/metrics/{s}/{s}-metrics-{d}.zip"
 NCOINS = 30
+ERRO = []
 
 def baixar_m(a):
     s, d = a
@@ -27,13 +28,14 @@ def baixar_m(a):
                 hh, mm, ss = p[ix["create_time"]].split(" ")[1].split(":")
                 t = base_t + (int(hh) * 3600 + int(mm) * 60 + int(ss)) * 1000
                 tc = -(-t // H4) * H4 - H4                      # vela de 4h cujo fechamento é >= t
-                try: v = (float(p[ix["sum_open_interest_value"]]), float(p[ix["sum_toptrader_long_short_ratio"]]), float(p[ix["sum_long_short_ratio"]]), float(p[ix["sum_taker_long_short_vol_ratio"]]))
+                try: v = (float(p[ix["sum_open_interest_value"]]), float(p[ix["sum_toptrader_long_short_ratio"]]), float(p[ix["count_long_short_ratio"]]), float(p[ix["sum_taker_long_short_vol_ratio"]]))
                 except ValueError: continue
                 if tc not in out or t >= out[tc][0]: out[tc] = (t, v)
             return s, {k: v[1] for k, v in out.items()}
         except urllib.error.HTTPError as e:
             if e.code == 404: return s, {}
-        except Exception: pass
+        except Exception as e:
+            if not ERRO: ERRO.append(repr(e)); print("erro de leitura (primeiro):", repr(e), flush=True)
     return s, {}
 
 def carregar_m(syms, d_ini, d_fim):
