@@ -113,7 +113,7 @@ h2{font-size:1.05rem;margin:0 0 10px;font-weight:700}
 .lev small{display:block;color:var(--mut);font-size:.75rem}
 .lev b{font-size:1.7rem;font-weight:800;color:var(--yel);letter-spacing:-.03em;line-height:1.1}
 .levtxt{font-size:.82rem;color:var(--mut);line-height:1.35}
-.rk{width:100%;border-collapse:collapse;margin:8px 0;font-size:13px}.rk th,.rk td{padding:4px 6px;text-align:center;border-bottom:1px solid rgba(255,255,255,.1)}.rk th{opacity:.7;font-weight:500}</style>
+.rk{width:100%;border-collapse:collapse;margin:8px 0;font-size:13px}.rk th,.rk td{padding:4px 6px;text-align:center;border-bottom:1px solid rgba(255,255,255,.1)}.rk th{opacity:.7;font-weight:500}.rk tr.me{background:rgba(252,213,53,.14)}.controls select{background:rgba(255,255,255,.08);color:inherit;border:1px solid rgba(255,255,255,.18);border-radius:12px;padding:10px;font-size:16px}</style>
 </head>
 <body>
 <main>
@@ -129,6 +129,11 @@ h2{font-size:1.05rem;margin:0 0 10px;font-weight:700}
     <div class="controls">
       <label>TP (% no preço)<input id="tp" type="number" step="0.1" value="0.6" inputmode="decimal"></label>
       <label>SL (% no preço)<input id="sl" type="number" step="0.1" value="5" inputmode="decimal"></label>
+    </div>
+    <div class="controls" style="margin-top:10px">
+      <label>Capital (USDT)<input id="cap" type="number" step="1" min="0" inputmode="decimal" placeholder="ex.: 50"></label>
+      <label>Margem por entrada (%)<input id="mg" type="number" step="1" min="1" max="100" value="10" inputmode="decimal"></label>
+      <label>Alavancagem<select id="lv"><option>2</option><option>3</option><option>4</option><option selected>5</option><option>6</option><option>7</option><option>8</option><option>9</option><option>10</option></select></label>
     </div>
     <div style="margin-top:14px"><button id="go" class="primary" style="width:100%">Analisar agora</button></div>
     <div id="msg"></div>
@@ -286,22 +291,48 @@ async function rodar(){
 
 const LADO = { short: "Short", long: "Long" };
 
-// Modo segurança (v10): a prioridade é não ser liquidado. A alavancagem sugerida é sempre 2x.
-// Tabela medida em 3 anos de velas de 4h (60 contratos, 2023-11 a 2026-10): % das entradas, em qualquer momento,
+// Risco medido em 3 anos de velas de 4h (60 contratos, 2023-11 a 2026-10): % das entradas, feitas em qualquer momento,
 // em que o preço teria ido contra a posição o bastante para liquidar dentro de 7, 14 e 30 dias (margem isolada, manutenção ~0,5%).
 const GRANDES = ["BTCUSDT", "ETHUSDT", "BNBUSDT", "SOLUSDT", "XRPUSDT"];
-const RISCO = {
-  grandes: { long:  { 7: { 2: .1, 3: 1.0, 5: 5.6, 10: 24 },  14: { 2: .3, 3: 2.8, 5: 12.6, 10: 38 }, 30: { 2: .8, 3: 7.8, 5: 25, 10: 53 } },
-             short: { 7: { 2: .7, 3: 1.9, 5: 6.3, 10: 26 },  14: { 2: 1.9, 3: 5.0, 5: 14, 10: 41 },  30: { 2: 6.6, 3: 14, 5: 29, 10: 59 } } },
-  outras:  { long:  { 7: { 2: .6, 3: 2.5, 5: 12, 10: 41 },   14: { 2: 1.3, 3: 7.0, 5: 25, 10: 57 },  30: { 2: 4.3, 3: 19, 5: 43, 10: 70 } },
-             short: { 7: { 2: 1.8, 3: 4.8, 5: 14, 10: 38 },  14: { 2: 5.0, 3: 11, 5: 26, 10: 52 },  30: { 2: 13, 3: 23, 5: 40, 10: 64 } } }
-};
-function levSug(m, sl){ return 2; }
-function tabelaRisco(m){
-  const t = RISCO[GRANDES.includes(m.symbol) ? "grandes" : "outras"][m.side], f = v => (v < 1 ? v.toFixed(1) : Math.round(v)) + "%";
+const RISCO = {"grandes":{"long":{"14":{"2":0.3,"3":2.8,"4":6.8,"5":12.6,"6":17.6,"8":28.3,"10":38.4},"30":{"2":0.8,"3":7.8,"4":16.7,"5":25.2,"6":31.9,"8":43.9,"10":53.4},"7":{"2":0.1,"3":1.0,"4":2.7,"5":5.6,"6":8.4,"8":16.0,"10":24.0}},"short":{"14":{"2":1.9,"3":5.0,"4":9.0,"5":14.0,"6":19.8,"8":31.6,"10":41.4},"30":{"2":6.6,"3":14.2,"4":22.0,"5":29.1,"6":36.2,"8":49.7,"10":58.6},"7":{"2":0.7,"3":1.9,"4":3.8,"5":6.3,"6":9.0,"8":17.6,"10":25.8}}},"outras":{"long":{"14":{"2":1.3,"3":7.0,"4":15.5,"5":25.0,"6":33.5,"8":47.1,"10":56.6},"30":{"2":4.3,"3":18.9,"4":32.6,"5":42.9,"6":50.8,"8":62.6,"10":70.1},"7":{"2":0.6,"3":2.5,"4":6.4,"5":11.8,"6":18.2,"8":31.0,"10":41.3}},"short":{"14":{"2":5.0,"3":11.2,"4":18.4,"5":25.6,"6":32.2,"8":43.0,"10":51.5},"30":{"2":12.7,"3":23.1,"4":32.6,"5":40.4,"6":46.9,"8":56.9,"10":64.3},"7":{"2":1.8,"3":4.8,"4":9.1,"5":14.0,"6":19.0,"8":28.9,"10":37.7}}}};
+const LEVS = [2, 3, 4, 5, 6, 8, 10];
+function cfg(){
+  let c = { cap: 0, mg: 10, lv: 5 };
+  try { Object.assign(c, JSON.parse(localStorage.getItem("cfg") || "{}")); } catch(e){}
+  return c;
+}
+function salvarCfg(){
+  try { localStorage.setItem("cfg", JSON.stringify({ cap: +$("cap").value || 0, mg: +$("mg").value || 10, lv: +$("lv").value || 5 })); } catch(e){}
+}
+function levSug(m, sl){ return clamp(+($("lv") && $("lv").value) || cfg().lv, 2, 10); }
+function pLiq(m, lev, dias){
+  const t = RISCO[GRANDES.includes(m.symbol) ? "grandes" : "outras"][m.side][dias];
+  let a = LEVS[0];
+  LEVS.forEach(l => { if(l <= lev) a = l; });
+  const b = LEVS.find(l => l >= lev) || LEVS[LEVS.length - 1];
+  return a === b ? t[a] : t[a] + (t[b] - t[a]) * (lev - a) / (b - a);
+}
+const f1 = v => (v < 1 ? v.toFixed(1) : Math.round(v)) + "%";
+function tabelaRisco(m, lev){
   let h = `<table class="rk"><tr><th>Alavancagem</th><th>7 dias</th><th>14 dias</th><th>30 dias</th></tr>`;
-  [2, 3, 5, 10].forEach(l => { h += `<tr><td><b>${l}x</b></td><td>${f(t[7][l])}</td><td>${f(t[14][l])}</td><td>${f(t[30][l])}</td></tr>`; });
+  [2, 3, 5, 10].concat([2, 3, 5, 10].includes(lev) ? [] : [lev]).sort((x, y) => x - y).forEach(l => {
+    h += `<tr${l === lev ? ' class="me"' : ""}><td><b>${l}x</b></td><td>${f1(pLiq(m, l, 7))}</td><td>${f1(pLiq(m, l, 14))}</td><td>${f1(pLiq(m, l, 30))}</td></tr>`;
+  });
   return h + `</table>`;
+}
+function painelCapital(m, lev, tp, sl){
+  const c = cfg(), cap = +($("cap").value) || c.cap, mg = +($("mg").value) || c.mg;
+  if(!(cap > 0)) return `<div class="levtxt"><b>Seu capital:</b> digite o capital em USDT lá em cima para eu calcular a margem, o tamanho da posição, o lucro e a perda desta entrada.</div>`;
+  const margem = cap * mg / 100, pos = margem * lev, dLiq = liqDist(lev);
+  const lucro = pos * (tp - FEE) / 100, perdaSL = Math.min(pos * (sl + FEE) / 100, margem), liquidaAntes = sl >= dLiq;
+  const n = Math.max(1, Math.floor(100 / mg)), u = x => x.toFixed(2);
+  return `<div class="levtxt"><b>Sua entrada com ${u(cap)} USDT:</b>
+    <table class="rk"><tr><td>Margem (${mg}% do capital)</td><td><b>${u(margem)} USDT</b></td></tr>
+    <tr><td>Tamanho da posição (${lev}x)</td><td><b>${u(pos)} USDT</b>${pos < 5 ? ' <span class="r">abaixo do mínimo comum de ~5 USDT por ordem</span>' : ""}</td></tr>
+    <tr><td>Se bater o TP (${tp}%)</td><td><b class="g">+${u(lucro)} USDT</b></td></tr>
+    <tr><td>${liquidaAntes ? "Liquidação vem antes do SL" : "Se bater o SL (" + sl + "%)"}</td><td><b class="r">−${u(liquidaAntes ? margem : perdaSL)} USDT</b></td></tr>
+    <tr><td>Chance de liquidar em 7 / 14 / 30 dias</td><td><b>${f1(pLiq(m, lev, 7))} / ${f1(pLiq(m, lev, 14))} / ${f1(pLiq(m, lev, 30))}</b></td></tr></table>
+    Com margem isolada, o máximo que você perde numa entrada é a margem (${u(margem)} USDT). Mantenha no máximo <b>${n}</b> entrada(s) abertas ao mesmo tempo: as criptos caem juntas, e ${n} liquidações seguidas zeram o capital. Quanto maior a alavancagem, menor deve ser a margem.</div>`;
 }
 const liqDist = lev => Math.max(100 / lev - 0.5, 0);   // distância aproximada até a liquidação (margem isolada)
 
@@ -335,9 +366,10 @@ function mostrar(cands, reg){
         <div><small>SL ${sl}%</small><b class="r">${fmt(stop)}</b></div>
       </div>
       <div class="lev">
-        <div><small>Alavancagem sugerida</small><b>${lev}x</b></div>
-        <div class="levtxt">Liquidação a cerca de ${liqDist(lev).toFixed(0)}% do preço contra você. Chance histórica de ter sido liquidado, por prazo e alavancagem (${GRANDES.includes(m.symbol) ? "moedas grandes" : "outras moedas"}, ${lg ? "Long" : "Short"}):${tabelaRisco(m)}
-          <b>Proteção:</b> use margem isolada; no máximo ~10% do capital por entrada e ~3 entradas abertas ao mesmo tempo (as criptos caem e sobem juntas). Se ficar contra, não conte com a volta: nos 3 anos, depois de 10% contra, só ${lg ? "25%" : "42%"} das posições ${lg ? "Long" : "Short"} terminaram no lucro em 30 dias (média ${lg ? "−9%" : "−13%"}). Se precisar segurar, adicionar margem baixa a alavancagem real.</div>
+        <div><small>Sua alavancagem</small><b>${lev}x</b></div>
+        <div class="levtxt">Liquidação a cerca de ${liqDist(lev).toFixed(0)}% do preço contra você. Chance histórica de ter sido liquidado (${GRANDES.includes(m.symbol) ? "moedas grandes" : "outras moedas"}, ${lg ? "Long" : "Short"}):${tabelaRisco(m, lev)}
+          Se ficar contra, não conte com a volta: nos 3 anos, depois de 10% contra, só ${lg ? "25%" : "42%"} das posições ${lg ? "Long" : "Short"} terminaram no lucro em 30 dias (média ${lg ? "−9%" : "−13%"}). Adicionar margem baixa a alavancagem real.</div>
+      ${painelCapital(m, lev, tp, sl)}
       </div>
       <div class="chips">${m.motivos.map(x => `<span>${x}</span>`).join("")}</div>
       <div class="actions">
@@ -427,7 +459,9 @@ $("go").onclick = rodar;
 $("limpar").onclick = () => { if(confirm("Apagar todo o histórico do placar?")){ save([]); placar(); } };
 placar(); conferir();
 
-const VERSAO = "v10 · 01/12/2026";
+(function(){ const c = cfg(); if(c.cap) $("cap").value = c.cap; $("mg").value = c.mg; $("lv").value = c.lv;
+  ["cap", "mg", "lv"].forEach(id => $(id).addEventListener("change", salvarCfg)); })();
+const VERSAO = "v11 · 01/12/2026";
 $("versao").textContent = "Versão " + VERSAO;
 
 // ---- Instalação (PWA) ----
