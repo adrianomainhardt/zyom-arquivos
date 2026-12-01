@@ -32,7 +32,14 @@ jobs:
               "https://data-api.binance.vision/api/v3/ping" \
               "https://api.bybit.com/v5/market/time" \
               "https://data.binance.vision/data/futures/um/monthly/klines/BTCUSDT/4h/BTCUSDT-4h-2026-10.zip" \
-              "https://data.binance.vision/data/futures/um/daily/klines/BTCUSDT/4h/BTCUSDT-4h-2026-11-29.zip" ; do
+              "https://data.binance.vision/data/futures/um/daily/klines/BTCUSDT/4h/BTCUSDT-4h-2026-11-29.zip" \
+              "https://data.binance.vision/data/futures/um/daily/metrics/BTCUSDT/BTCUSDT-metrics-2026-11-29.zip" \
+              "https://data.binance.vision/data/futures/um/daily/metrics/BTCUSDT/BTCUSDT-metrics-2025-06-10.zip" \
+              "https://data.binance.vision/data/futures/um/daily/metrics/BTCUSDT/BTCUSDT-metrics-2024-06-10.zip" \
+              "https://data.binance.vision/data/futures/um/daily/metrics/BTCUSDT/BTCUSDT-metrics-2023-12-10.zip" \
+              "https://data.binance.vision/?prefix=data/futures/um/daily/metrics/BTCUSDT/&delimiter=/" \
+              "https://s3-ap-northeast-1.amazonaws.com/data.binance.vision?delimiter=/&prefix=data/futures/um/daily/metrics/BTCUSDT/" \
+              "https://data.binance.vision/data/futures/um/monthly/premiumIndexKlines/BTCUSDT/4h/BTCUSDT-4h-2026-10.zip" ; do
               code=$(curl -s -m 25 -L -o /tmp/body -w '%{http_code} %{size_download}B' "$u" || echo "erro-de-rede")
               echo "$u"
               echo "  -> $code"
