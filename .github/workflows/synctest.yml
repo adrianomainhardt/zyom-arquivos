@@ -1,0 +1,37 @@
+name: Teste da copia de teste do Zyom
+
+on:
+  push:
+    paths:
+      - 'jobs/synctest/**'
+      - '.github/workflows/synctest.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  testar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Chamar a copia de teste
+        run: |
+          mkdir -p resultados
+          U=https://zyom-teste.adrianomainhardt.workers.dev
+          {
+            echo "HOME: $(curl -s -m 20 -o /tmp/h.html -w '%{http_code} %{size_download}b' $U/)"
+            echo "TITULO: $(grep -o '<title>[^<]*' /tmp/h.html | head -1)"
+            echo "SESSAO: $(curl -s -m 20 -w ' [%{http_code}]' $U/api/auth/session | cut -c1-200)"
+            echo "API SEM LOGIN: $(curl -s -m 20 -o /dev/null -w '%{http_code}' $U/api/binance-futures/scan)"
+          } > resultados/zyom_teste.txt
+          cat resultados/zyom_teste.txt
+      - name: Salvar
+        run: |
+          git config user.name "github-actions"
+          git config user.email "actions@github.com"
+          git add resultados/zyom_teste.txt
+          git commit -m "Resultado do teste da copia Zyom" || true
+          git pull --rebase -q || true
+          git push || true
