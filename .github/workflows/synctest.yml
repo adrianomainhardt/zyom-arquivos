@@ -1,0 +1,37 @@
+name: Teste da sincronizacao
+
+on:
+  push:
+    paths:
+      - 'jobs/synctest/**'
+      - '.github/workflows/synctest.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  testar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Testar o servico de sincronizacao
+        run: |
+          mkdir -p resultados
+          U=https://melhor-sync.adrianomainhardt.workers.dev/s/teste0000000000000000abc
+          {
+            echo "GET inicial: $(curl -s -m 15 -w ' [%{http_code}]' $U)"
+            echo "PUT: $(curl -s -m 15 -w ' [%{http_code}]' -X PUT -H 'content-type: application/json' -d '{"sinais":[],"clr":1}' $U)"
+            echo "GET depois: $(curl -s -m 15 -w ' [%{http_code}]' $U)"
+            echo "CORS: $(curl -s -m 15 -i -X OPTIONS -H 'Origin: https://adrianomainhardt.github.io' $U | grep -i 'access-control-allow-origin' || echo ausente)"
+          } > resultados/sync_teste.txt
+          cat resultados/sync_teste.txt
+      - name: Salvar
+        run: |
+          git config user.name "github-actions"
+          git config user.email "actions@github.com"
+          git add resultados/sync_teste.txt
+          git commit -m "Resultado do teste da sincronizacao" || true
+          git pull --rebase -q || true
+          git push || true
