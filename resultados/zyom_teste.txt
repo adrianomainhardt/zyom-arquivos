@@ -1,0 +1,4 @@
+HOME: 200 11769b
+TITULO: <title>Zyom
+SESSAO: {"authenticated":false,"setupRequired":true,"activationConfigured":true,"email":"adrianomainhardt@gmail.com","mode":"binance"} [200]
+API SEM LOGIN: 401
