@@ -228,7 +228,7 @@ const $ = id => document.getElementById(id);
 const clamp = (x, a, b) => Math.max(a, Math.min(b, x));
 const fmt = n => n >= 100 ? n.toFixed(2) : n >= 1 ? n.toFixed(4) : n.toPrecision(4);
 const pct = n => (n >= 0 ? "+" : "") + n.toFixed(2) + "%";
-const link = s => `https://www.binance.com/pt-BR/futures/${s}`;
+const link = s => `https://www.binance.com/en/futures/${s}`;
 const TRADFI_CONHECIDOS = ["XAUUSDT", "XAGUSDT", "SOXLUSDT", "KORUUSDT", "SPCXUSDT", "PAXGUSDT", "XAUTUSDT", "USDCUSDT", "BTCDOMUSDT"];   // ouro, prata, ações/ETFs, tokens de ouro, stablecoin e índice
 let _tradfi = null;
 // Contratos que não seguem o mercado cripto (ouro, prata, ações/ETFs, stablecoins) ficam fora da análise
@@ -573,7 +573,6 @@ function mostrar(cands, reg){
   document.querySelectorAll(".rb").forEach(b => b.addEventListener("click", () => {
     $("lv").value = b.dataset.lv; salvarCfg(); const y = window.scrollY; mostrar(...window._args); window.scrollTo(0, y);
   }));
-  document.querySelectorAll("a.bin").forEach(a => a.addEventListener("click", e => abrirBinance(e, a.dataset.sym)));
   if($("reg")) $("reg").onclick = () => {
     const a = load(); a.push({ ...window._ultimo, res: null }); save(a);
     $("reg").textContent = "Registrado"; $("reg").disabled = true; placar();
@@ -692,7 +691,7 @@ placar(); conferir(); vivo(); sincroniza(); preencher();
 
 (function(){ const c = cfg(); if(c.cap) $("cap").value = c.cap; $("mg").value = c.mg; $("lv").value = c.lv; $("mt").value = c.mt; $("no").value = c.no; $("mm").checked = !!c.mm;
   ["cap", "mg", "lv", "mt", "no", "mm"].forEach(id => $(id).addEventListener("change", salvarCfg)); })();
-const VERSAO = "v23 · 02/12/2026";
+const VERSAO = "v24 · 02/12/2026";
 $("versao").textContent = "Versão " + VERSAO;
 
 // ---- Instalação (PWA) ----
