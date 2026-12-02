@@ -551,7 +551,7 @@ function mostrar(cands, reg){
       ${planoHTML(m, lev, tp, sl)}
       <div class="chips">${m.motivos.map(x => `<span>${x}</span>`).join("")}</div>
       <div class="actions">
-        <a class="btn primary bin" data-sym="${m.symbol}" href="${link(m.symbol)}">Abrir ${base} na Binance</a>
+        <a class="btn primary bin" data-sym="${m.symbol}" target="_blank" rel="noopener noreferrer" href="${link(m.symbol)}">Abrir ${base} na Binance</a>
         <button class="soft" id="reg">Registrar no placar</button>
       </div>
     </section>`;
@@ -567,7 +567,7 @@ function mostrar(cands, reg){
   if(resto.length){
     html += `<section class="glass"><h2>${tem ? "Próximas candidatas" : "Mais próximas (ainda sem nota suficiente)"}</h2>` +
       resto.map(x => { const b = x.symbol.replace("USDT", ""); return `
-        <a class="item bin" data-sym="${x.symbol}" href="${link(x.symbol)}">
+        <a class="item bin" data-sym="${x.symbol}" target="_blank" rel="noopener noreferrer" href="${link(x.symbol)}">
           <div class="coin">${b.slice(0,2)}</div>
           <div class="t"><b>${b} · ${LADO[x.side]}</b><small>${levSug(x, sl)}x · ${x.hit !== undefined ? "bate " + f1(x.hit) + " · liquida " + f1(x.liq) : "RSI 5m " + x.rsi.toFixed(0)} · 24h ${x.ch24.toFixed(1)}%</small></div>
           <span class="pill ${x.side === "long" ? "long" : ""}">${x.score}</span><span class="chev">›</span>
@@ -696,7 +696,7 @@ placar(); conferir(); vivo(); sincroniza(); preencher();
 
 (function(){ const c = cfg(); if(c.cap) $("cap").value = c.cap; $("mg").value = c.mg; $("lv").value = c.lv; $("mt").value = c.mt; $("no").value = c.no; $("mm").checked = !!c.mm;
   ["cap", "mg", "lv", "mt", "no", "mm"].forEach(id => $(id).addEventListener("change", salvarCfg)); })();
-const VERSAO = "v25 · 02/12/2026";
+const VERSAO = "v26 · 02/12/2026";
 $("versao").textContent = "Versão " + VERSAO;
 
 // ---- Instalação (PWA) ----
