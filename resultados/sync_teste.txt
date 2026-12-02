@@ -1,0 +1,4 @@
+GET inicial: null [200]
+PUT: ok [200]
+GET depois: {"sinais":[],"clr":1} [200]
+CORS: access-control-allow-origin: *
