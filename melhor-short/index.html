@@ -157,6 +157,7 @@ details p{margin:6px 4px;line-height:1.4}
 .metab{margin-bottom:6px}.chk{flex:0 0 auto;min-width:84px;align-items:flex-start}.chk input{width:26px;height:26px;padding:0}.controls label.chk span{font-size:.8rem}.sec{background:transparent;border:1px solid var(--ln,#555);color:inherit;width:100%;padding:12px;border-radius:12px;font-size:1rem}select option{background:#1E2329;color:#EAECEF}@media (prefers-color-scheme:light){select option{background:#fff;color:#1E2329}}select{color-scheme:dark light}
 #placar{font-size:1rem;line-height:1.5;margin-bottom:12px}.tot{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:10px}.tot b{font-size:1.9rem;letter-spacing:-.03em;font-variant-numeric:tabular-nums}.tot small{color:var(--mut)}.pos{display:flex;align-items:center;gap:10px;padding:10px 0;border-top:1px solid var(--edge)}.pos .t{flex:1;min-width:0}.pos .t small{display:block;color:var(--mut)}.pos .pv{text-align:right;font-variant-numeric:tabular-nums;font-weight:700;transition:color .3s}.pos .pv small{display:block;font-weight:500;color:var(--mut)}.up{color:var(--grn)}.dn{color:var(--red)}.fl-up{animation:fu .8s}.fl-dn{animation:fd .8s}@keyframes fu{from{background:rgba(14,203,129,.35)}to{background:transparent}}@keyframes fd{from{background:rgba(246,70,93,.35)}to{background:transparent}}.hist{color:var(--mut);font-size:.9rem;padding-top:10px;border-top:1px solid var(--edge)}
 .acts{display:flex;flex-direction:column;gap:4px}.acts button{font:inherit;font-size:.75rem;padding:4px 10px;border-radius:10px;border:1px solid var(--edge);background:var(--field);color:var(--tx)}#man{margin-top:6px}#man summary{cursor:pointer;color:var(--mut);padding:6px 0}
+.at{width:100%;border-collapse:collapse;text-align:center;font-variant-numeric:tabular-nums}.at th,.at td{padding:8px 4px;border-top:1px solid var(--edge)}.at th{color:var(--mut);font-weight:600;text-align:left}.at tr:first-child th,.at tr:first-child td{border-top:0;text-align:center}.at th:first-child{text-align:left}
 </style>
 </head>
 <body>
@@ -189,6 +190,11 @@ details p{margin:6px 4px;line-height:1.4}
   </section>
 
   <div id="out"></div>
+
+  <section class="glass">
+    <h2>Teste automático</h2>
+    <div id="auto"></div>
+  </section>
 
   <section class="glass">
     <h2>Placar de validação</h2>
@@ -490,6 +496,7 @@ function mostrar(cands, reg){
     </section>`;
 
   const m = cands[0], tem = m && m.score >= (META ? 55 : MIN_SCORE);
+  if(tem) autoLog(m);
   if(tem){
     const lg = m.side === "long";
     const alvo = m.preco * (1 + (lg ? tp : -tp) / 100), stop = m.preco * (1 + (lg ? -sl : sl) / 100);
@@ -613,7 +620,7 @@ async function vivo(){
     ab.forEach(s => { const a0 = ANT[s.symbol], p = PRECOS[s.symbol]; if(a0 && p !== a0){ const el = document.querySelector(`.pos[data-k="${s.t}"]`); if(el){ const c = (s.side === "long") === (p > a0) ? "fl-up" : "fl-dn"; el.classList.add(c); setTimeout(() => el.classList.remove(c), 800); } } });
   }catch(e){}
 }
-setInterval(vivo, 3000); setInterval(() => { if(!document.hidden) conferir(); }, 60000);
+setInterval(vivo, 3000); setInterval(() => { if(!document.hidden){ conferir(); autoConferir(); } }, 60000);
 
 let EDIT = null;
 function manLimpar(){ EDIT = null; $("m_s").value = ""; $("m_e").value = ""; $("m_ok").textContent = "Adicionar"; $("m_x").style.display = "none"; }
@@ -632,13 +639,56 @@ $("placar").addEventListener("click", e => {
   if(ed){ const x = a.find(q => String(q.t) === ed.dataset.ed); if(!x) return; EDIT = x.t; $("m_s").value = x.symbol.replace("USDT", ""); $("m_l").value = x.side; $("m_e").value = x.entrada; $("m_a").value = x.lev; $("m_ok").textContent = "Salvar"; $("m_x").style.display = ""; $("man").open = true; $("man").scrollIntoView({ block: "center" }); }
   if(fe){ const x = a.find(q => String(q.t) === fe.dataset.fe), p = x && PRECOS[x.symbol]; if(!x) return; if(!p){ toast("Ainda sem preço ao vivo. Tente em alguns segundos."); return; } x.res = { tipo: "Manual", pct: pnl(x, p).px }; save(a); placar(); }
 });
+
+// ---- Teste automático: toda indicação mostrada é registrada e conferida depois em 1h, 4h e 24h (sem escolha minha) ----
+function aLoad(){ try { return JSON.parse(localStorage.getItem("auto") || "[]"); } catch(e){ return []; } }
+function aSave(a){ try { localStorage.setItem("auto", JSON.stringify(a.slice(-400))); } catch(e){} }
+function autoLog(m){
+  const a = aLoad(), agora = Date.now();
+  if(a.some(x => x.symbol === m.symbol && x.side === m.side && agora - x.t < 60 * 60 * 1000)) return;
+  a.push({ t: agora, symbol: m.symbol, side: m.side, entrada: m.preco, lev: levSug(m, +$("sl").value), tp: +$("tp").value || 0.6, sl: +$("sl").value || 5, score: m.score, meta: !!META, r: {} });
+  aSave(a); autoView();
+}
+const HZ = [["h1", 1], ["h4", 4], ["h24", 24]];
+async function autoConferir(){
+  const a = aLoad(); let mudou = false;
+  for(const s of a){
+    const falta = HZ.filter(([k, h]) => !s.r[k] && Date.now() - s.t >= h * 3600000);
+    if(!falta.length) continue;
+    try{
+      const lg = s.side === "long", k = await get(`/fapi/v1/klines?symbol=${s.symbol}&interval=1m&startTime=${s.t}&limit=1500`);
+      const alvo = s.entrada * (1 + (lg ? s.tp : -s.tp) / 100), stop = s.entrada * (1 + (lg ? -s.sl : s.sl) / 100);
+      for(const [kk, h] of falta){
+        const fimT = s.t + h * 3600000, seg = k.filter(v => +v[0] < fimT); if(!seg.length) continue;
+        let r = null;
+        for(const v of seg){ const hi = +v[2], lo = +v[3];
+          if(lg ? lo <= stop : hi >= stop){ r = { tipo: "SL", pct: -s.sl - FEE }; break; }
+          if(lg ? hi >= alvo : lo <= alvo){ r = { tipo: "TP", pct: s.tp - FEE }; break; } }
+        if(!r){ const fim = +seg[seg.length - 1][4]; r = { tipo: "Exp", pct: (lg ? fim / s.entrada - 1 : s.entrada / fim - 1) * 100 - FEE }; }
+        s.r[kk] = r; mudou = true;
+      }
+    }catch(e){}
+  }
+  if(mudou) aSave(a);
+  autoView();
+}
+function autoView(){
+  const a = aLoad(), el = $("auto"); if(!el) return;
+  if(!a.length){ el.innerHTML = `<small style="color:var(--mut)">Cada indicação que o app mostrar fica registrada aqui e é conferida depois, sem você precisar tocar em nada.</small>`; return; }
+  const lin = (nome, f) => HZ.map(([k]) => { const g = a.filter(x => f(x) && x.r[k]); if(!g.length) return `<td>–</td>`;
+    const tp = g.filter(x => x.r[k].tipo === "TP").length, med = g.reduce((q, x) => q + x.r[k].pct * x.lev, 0) / g.length;
+    return `<td><b>${Math.round(tp / g.length * 100)}%</b> <small>${g.length}</small><br><small class="${med >= 0 ? "up" : "dn"}">${med >= 0 ? "+" : ""}${med.toFixed(1)}%</small></td>`; }).join("");
+  el.innerHTML = `<table class="at"><tr><th></th><th>1h</th><th>4h</th><th>24h</th></tr>
+    <tr><th>Long</th>${lin("l", x => x.side === "long")}</tr><tr><th>Short</th>${lin("s", x => x.side === "short")}</tr><tr><th>Todas</th>${lin("t", x => true)}</tr></table>
+    <p class="dica">Em cada célula: % que bateu o alvo antes do stop, nº de indicações e resultado médio na margem (já com taxa). ${a.length} registradas.</p>`;
+}
 $("go").onclick = rodar;
 $("limpar").onclick = () => { if(confirm("Apagar todo o histórico do placar?")){ save([]); placar(); } };
-placar(); conferir(); vivo();
+placar(); conferir(); vivo(); autoView(); autoConferir();
 
 (function(){ const c = cfg(); if(c.cap) $("cap").value = c.cap; $("mg").value = c.mg; $("lv").value = c.lv; $("mt").value = c.mt; $("no").value = c.no; $("mm").checked = !!c.mm;
   ["cap", "mg", "lv", "mt", "no", "mm"].forEach(id => $(id).addEventListener("change", salvarCfg)); })();
-const VERSAO = "v21 · 01/12/2026";
+const VERSAO = "v22 · 02/12/2026";
 $("versao").textContent = "Versão " + VERSAO;
 
 // ---- Instalação (PWA) ----
